@@ -6,8 +6,13 @@
   <title>NEXGENACC - Shop Bán & Thuê Acc Game, Cày Thuê Tự Động</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <script>
+    const SUPABASE_URL = 'https://cwfekbtvdlzxpditzgsw.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_70tMYy68b6uIx31G9GcLXA_VWUcXFZ5';
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
     tailwind.config = {
       darkMode: 'class',
       theme: {
@@ -73,7 +78,7 @@
           <div class="w-6 h-6 rounded-lg bg-gradient-to-br from-purple-500 to-cyan-500 flex items-center justify-center text-xs font-black text-white" id="header-avatar">N</div>
           <div class="hidden sm:block text-left">
             <div id="header-username" class="text-xs font-bold text-white leading-none">GamerVIP</div>
-            <div class="text-[9px] text-emerald-400 font-semibold mt-0.5">Thành viên VIP</div>
+            <div id="header-auth-badge" class="text-[9px] text-amber-400 font-semibold mt-0.5">Khách / Chưa Auth</div>
           </div>
         </button>
       </div>
@@ -123,7 +128,7 @@
   <!-- NỘI DUNG CHÍNH -->
   <main class="max-w-7xl w-full mx-auto px-3 sm:px-5 pt-4 flex-1">
 
-    <!-- MÀN HÌNH CHÍNH: CÁC MỤC TO 4, 5, 7, 8 Ở NGOÀI (ẤN VÀO MỚI MỞ KHO ACC / TÍNH NĂNG) -->
+    <!-- MÀN HÌNH CHÍNH: CÁC MỤC TO 4, 5, 7, 8 Ở NGOÀI -->
     <section id="sec-home" class="app-section space-y-6">
       <div class="rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-900 via-[#0d172a] to-purple-950/40 p-4 sm:p-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
@@ -143,9 +148,8 @@
           </div>
         </div>
 
-        <!-- 4 MỤC TO NỔI BẬT Ở NGOÀI: 4, 5, 7, 8 (2 mục ngang trên mỗi hàng ở mobile) -->
+        <!-- 4 MỤC TO NỔI BẬT Ở NGOÀI: 4, 5, 7, 8 (2 cột ngang trên mỗi hàng ở mobile) -->
         <div class="grid grid-cols-2 gap-3 sm:gap-4">
-          <!-- MỤC 4 TO -->
           <button onclick="switchSection('free')" class="text-left bg-gradient-to-br from-emerald-950/90 to-slate-900 hover:from-emerald-900/80 border-2 border-emerald-500/40 hover:border-emerald-400 rounded-2xl p-4 sm:p-6 transition group shadow-lg">
             <div class="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center mb-3 group-hover:scale-105 transition">
               <i data-lucide="gift" class="w-6 h-6"></i>
@@ -155,7 +159,6 @@
             <div class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-emerald-400">Bấm để mở →</div>
           </button>
 
-          <!-- MỤC 5 TO -->
           <button onclick="switchSection('wheel')" class="text-left bg-gradient-to-br from-amber-950/80 to-slate-900 hover:from-amber-900/70 border-2 border-amber-500/40 hover:border-amber-400 rounded-2xl p-4 sm:p-6 transition group shadow-lg">
             <div class="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center mb-3 group-hover:scale-105 transition">
               <i data-lucide="disc" class="w-6 h-6"></i>
@@ -165,7 +168,6 @@
             <div class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-amber-400">Bấm để mở →</div>
           </button>
 
-          <!-- MỤC 7 TO -->
           <button onclick="switchSection('boost')" class="text-left bg-gradient-to-br from-rose-950/80 to-slate-900 hover:from-rose-900/70 border-2 border-rose-500/40 hover:border-rose-400 rounded-2xl p-4 sm:p-6 transition group shadow-lg">
             <div class="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-rose-500/20 border border-rose-400/40 text-rose-300 flex items-center justify-center mb-3 group-hover:scale-105 transition">
               <i data-lucide="swords" class="w-6 h-6"></i>
@@ -175,7 +177,6 @@
             <div class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-rose-400">Bấm để mở →</div>
           </button>
 
-          <!-- MỤC 8 TO -->
           <button onclick="switchSection('topup')" class="text-left bg-gradient-to-br from-cyan-950/80 to-slate-900 hover:from-cyan-900/70 border-2 border-cyan-500/40 hover:border-cyan-400 rounded-2xl p-4 sm:p-6 transition group shadow-lg">
             <div class="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 flex items-center justify-center mb-3 group-hover:scale-105 transition">
               <i data-lucide="wallet" class="w-6 h-6"></i>
@@ -188,10 +189,10 @@
       </div>
     </section>
 
-    <!-- 2. TÀI KHOẢN NGƯỜI DÙNG -->
+    <!-- 2. TÀI KHOẢN NGƯỜI DÙNG + ĐĂNG NHẬP / ĐĂNG KÝ SUPABASE -->
     <section id="sec-profile" class="app-section hidden space-y-5">
-      <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 sm:p-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-800">
+      <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
           <div class="flex items-center gap-3.5">
             <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center text-2xl font-black text-white shadow-lg" id="profile-avatar">N</div>
             <div>
@@ -199,7 +200,10 @@
                 <h2 class="text-lg sm:text-xl font-black text-white" id="profile-name">GamerVIP</h2>
                 <button onclick="editUsername()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-0.5 rounded border border-slate-700">Đổi tên</button>
               </div>
-              <p class="text-xs text-slate-400 mt-0.5">ID: <span class="font-mono text-cyan-400">#NX88921</span></p>
+              <p class="text-xs text-slate-400 mt-0.5">
+                Trạng thái: <span id="auth-status-text" class="text-amber-400 font-semibold">Chưa đăng nhập Supabase</span>
+                <span id="auth-user-email" class="font-mono text-cyan-400 ml-1"></span>
+              </p>
             </div>
           </div>
           <div class="grid grid-cols-2 gap-2.5 sm:w-auto">
@@ -214,7 +218,26 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 pt-4">
+        <!-- Khung Đăng nhập / Đăng ký / Đăng xuất Supabase -->
+        <div id="auth-guest-box" class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-3">
+          <div class="text-xs font-extrabold text-cyan-300">Đăng nhập / Đăng ký tài khoản Supabase (cwfekbtvdlzxpditzgsw)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="auth-email" type="email" placeholder="Email đăng nhập" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-cyan-400">
+            <input id="auth-password" type="password" placeholder="Mật khẩu (tối thiểu 6 ký tự)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-cyan-400">
+            <input id="auth-username" type="text" placeholder="Tên hiển thị (khi đăng ký)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-cyan-400">
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="loginSupabase()" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold py-2 rounded-xl text-xs transition">Đăng Nhập</button>
+            <button onclick="signupSupabase()" class="bg-purple-600 hover:bg-purple-500 text-white font-extrabold py-2 rounded-xl text-xs transition">Đăng Ký Tài Khoản</button>
+          </div>
+        </div>
+
+        <div id="auth-logged-box" class="hidden flex items-center justify-between bg-emerald-950/30 border border-emerald-500/30 rounded-xl px-3.5 py-2.5 text-xs">
+          <span class="text-emerald-300 font-semibold">Đã kết nối phiên đăng nhập Supabase.</span>
+          <button onclick="logoutSupabase()" class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-3 py-1.5 rounded-lg">Đăng Xuất</button>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 pt-2">
           <div class="bg-slate-900/70 border border-slate-800 p-3 rounded-xl">
             <div class="text-[11px] text-slate-400">Acc đã mua / Free</div>
             <div class="text-lg font-black text-white mt-0.5" id="stat-bought">0</div>
@@ -300,7 +323,6 @@
           </div>
         </div>
 
-        <!-- Form nhập mã code của Admin -->
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-slate-950/70 border border-slate-800 p-3 rounded-xl">
           <input id="admin-free-code" type="text" placeholder="Nhập mã code của Admin (VD: ADMINFREE)" class="sm:col-span-8 bg-slate-900 border border-slate-700 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-mono text-white outline-none uppercase">
           <button onclick="redeemAdminFreeCode()" class="sm:col-span-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-2.5 px-4 rounded-xl text-xs sm:text-sm transition">
@@ -308,7 +330,6 @@
           </button>
         </div>
 
-        <!-- Khu vực lượt quay random ẩn (chỉ mở khi có lượt từ mã code Admin) -->
         <div id="hidden-random-box" class="bg-slate-950/90 border border-dashed border-emerald-500/40 rounded-2xl p-4 sm:p-5 text-center space-y-3">
           <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Khu Vực Quay Random Acc Free Ẩn</div>
           <p id="hidden-random-status" class="text-xs sm:text-sm text-amber-300 font-semibold">🔒 Chưa có lượt quay random ẩn. Hãy nhập mã code của Admin ở trên!</p>
@@ -319,7 +340,6 @@
         </div>
       </div>
 
-      <!-- Danh sách acc free (chỉ hiện sau khi mở khóa bằng mã code Admin) -->
       <div id="free-locked-notice" class="bg-cardbg border border-slate-800 rounded-2xl p-6 text-center text-xs text-slate-400">
         Danh sách Acc Free được ẩn mặc định. Nhập mã code của Admin để mở lượt quay random!
       </div>
@@ -528,7 +548,6 @@
   </nav>
 
   <script>
-    // Mã code của Admin để mở lượt quay random acc free ẩn (mỗi mã cấp số lượt quay)
     const ADMIN_FREE_CODES = {
       'ADMINFREE': 2,
       'NEXGENFREE': 3,
@@ -587,9 +606,11 @@
       history: [{ time: 'Hôm nay', text: 'Khởi tạo tài khoản & tặng 500.000đ', amount: '+500.000đ', positive: true }]
     };
 
-    let state = JSON.parse(localStorage.getItem('nexgenacc_state_v4')) || DEFAULT_STATE;
+    let state = JSON.parse(localStorage.getItem('nexgenacc_state_v5')) || DEFAULT_STATE;
+    let currentUser = null;
+
     function saveState() {
-      localStorage.setItem('nexgenacc_state_v4', JSON.stringify(state));
+      localStorage.setItem('nexgenacc_state_v5', JSON.stringify(state));
       updateUI();
     }
 
@@ -601,6 +622,76 @@
       toast.classList.remove('hidden');
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    async function syncProfileFromSupabase(user) {
+      if (!user) {
+        currentUser = null;
+        updateUI();
+        return;
+      }
+      currentUser = user;
+      const { data, error } = await sb
+        .from('profiles')
+        .select('id, username, balance, free_spins, hidden_free_spins')
+        .eq('id', user.id)
+        .maybeSingle();
+
+      if (!error && data) {
+        state.username = data.username || state.username;
+        state.balance = Number(data.balance ?? state.balance);
+        state.freeSpins = Number(data.free_spins ?? state.freeSpins);
+        state.hiddenFreeSpins = Number(data.hidden_free_spins ?? state.hiddenFreeSpins);
+        saveState();
+      } else {
+        updateUI();
+      }
+    }
+
+    async function logTransactionSupabase(type, amount, description) {
+      if (!currentUser) return;
+      try {
+        await sb.from('transactions').insert({
+          user_id: currentUser.id,
+          type,
+          amount,
+          description
+        });
+      } catch (_) {}
+    }
+
+    async function loginSupabase() {
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+      if (!email || !password) { showToast('Nhập Email và Mật khẩu!'); return; }
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) { showToast('Đăng nhập lỗi: ' + error.message); return; }
+      await syncProfileFromSupabase(data.user);
+      showToast('Đăng nhập Supabase thành công!');
+    }
+
+    async function signupSupabase() {
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+      const username = document.getElementById('auth-username').value.trim() || ('gamer_' + Math.floor(1000 + Math.random() * 9000));
+      if (!email || password.length < 6) { showToast('Nhập Email và mật khẩu >= 6 ký tự!'); return; }
+      const { data, error } = await sb.auth.signUp({
+        email,
+        password,
+        options: { data: { username } }
+      });
+      if (error) { showToast('Đăng ký lỗi: ' + error.message); return; }
+      state.username = username;
+      saveState();
+      if (data.user) await syncProfileFromSupabase(data.user);
+      showToast('Đăng ký thành công! Kiểm tra email (nếu bật xác nhận) hoặc đăng nhập.');
+    }
+
+    async function logoutSupabase() {
+      await sb.auth.signOut();
+      currentUser = null;
+      updateUI();
+      showToast('Đã đăng xuất Supabase.');
     }
 
     function switchSection(sec) {
@@ -616,7 +707,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // MỤC 4: NHẬP MÃ CODE ADMIN & QUAY RANDOM ẨN
     function redeemAdminFreeCode() {
       const input = document.getElementById('admin-free-code');
       const code = input.value.trim().toUpperCase();
@@ -651,6 +741,7 @@
       state.inventory.unshift(item);
       state.history.unshift({ time: 'Vừa xong', text: `Quay random Free Acc ẩn: ${picked.title}`, amount: '0đ', positive: true });
       saveState();
+      logTransactionSupabase('free_random', 0, `Quay random Free Acc ẩn: ${picked.title}`);
 
       const resBox = document.getElementById('rolled-free-result');
       resBox.classList.remove('hidden');
@@ -785,7 +876,9 @@
         if (idx !== '') state.vouchers.splice(Number(idx), 1);
         state.inventory.unshift({ uid: 'INV-' + Date.now(), kind: 'BUY', game: acc.game, title: acc.title, user: acc.user, pass: acc.pass });
         state.history.unshift({ time: 'Vừa xong', text: `Mua ${acc.title}`, amount: '-' + fmtMoney(final), positive: false });
-        saveState(); closeModal(); showToast('Mua Acc thành công!'); switchSection('profile');
+        saveState();
+        logTransactionSupabase('buy_acc', -final, `Mua ${acc.title}`);
+        closeModal(); showToast('Mua Acc thành công!'); switchSection('profile');
       };
       document.getElementById('action-modal').classList.remove('hidden');
     }
@@ -835,7 +928,9 @@
         state.balance -= total;
         state.inventory.unshift({ uid: 'RNT-' + Date.now(), kind: 'RENT', game: acc.game, title: acc.title, user: acc.user, pass: acc.pass, cookie: acc.cookie, ratePerHour: acc.ratePerHour, expiresAt: Date.now() + hours * 3600 * 1000 });
         state.history.unshift({ time: 'Vừa xong', text: `Thuê ${hours}h: ${acc.title}`, amount: '-' + fmtMoney(total), positive: false });
-        saveState(); closeModal(); showToast(`Thuê ${hours} giờ thành công!`); switchSection('profile');
+        saveState();
+        logTransactionSupabase('rent_acc', -total, `Thuê ${hours}h: ${acc.title}`);
+        closeModal(); showToast(`Thuê ${hours} giờ thành công!`); switchSection('profile');
       };
       document.getElementById('action-modal').classList.remove('hidden');
     }
@@ -856,7 +951,9 @@
       state.balance -= cost;
       item.expiresAt = Math.max(Date.now(), item.expiresAt) + 3600 * 1000;
       state.history.unshift({ time: 'Vừa xong', text: `Gia hạn +1h: ${item.title}`, amount: '-' + fmtMoney(cost), positive: false });
-      saveState(); showToast('Đã gia hạn thêm +1 giờ!');
+      saveState();
+      logTransactionSupabase('extend_rent', -cost, `Gia hạn +1h: ${item.title}`);
+      showToast('Đã gia hạn thêm +1 giờ!');
     }
 
     function openBoostModal(id) {
@@ -884,7 +981,9 @@
         if (state.balance < b.price) { closeModal(); showToast('Số dư không đủ!'); switchSection('topup'); return; }
         state.balance -= b.price;
         state.history.unshift({ time: 'Vừa xong', text: `Cày thuê [${b.game}]: ${b.title} (${u})`, amount: '-' + fmtMoney(b.price), positive: false, isBoost: true });
-        saveState(); closeModal(); showToast('Đã gửi đơn cày thuê!'); switchSection('profile');
+        saveState();
+        logTransactionSupabase('boost_order', -b.price, `Cày thuê [${b.game}]: ${b.title}`);
+        closeModal(); showToast('Đã gửi đơn cày thuê!'); switchSection('profile');
       };
       document.getElementById('action-modal').classList.remove('hidden');
     }
@@ -936,6 +1035,7 @@
             state.balance += prize.value;
             state.history.unshift({ time: 'Vừa xong', text: `Vòng quay: ${prize.label}`, amount: '+' + fmtMoney(prize.value), positive: true });
             document.getElementById('wheel-log').textContent = `Trúng ${prize.label} (đã cộng ví)!`;
+            logTransactionSupabase('wheel_cash', prize.value, `Vòng quay trúng ${prize.label}`);
           } else {
             state.vouchers.unshift({ id: 'VC-' + Math.floor(1000 + Math.random() * 9000), label: `Voucher ${prize.label}`, type: prize.type, value: prize.value });
             document.getElementById('wheel-log').textContent = `Trúng Voucher ${prize.label}!`;
@@ -951,7 +1051,9 @@
       const totalAdd = Math.round(amount * 1.1);
       state.balance += totalAdd; state.totalTopup += totalAdd;
       state.history.unshift({ time: 'Vừa xong', text: `Nạp ${fmtMoney(amount)} (${method} +10%)`, amount: '+' + fmtMoney(totalAdd), positive: true });
-      saveState(); showToast(`Cộng ${fmtMoney(totalAdd)} vào ví!`);
+      saveState();
+      logTransactionSupabase('topup', totalAdd, `Nạp ${fmtMoney(amount)} (${method} +10%)`);
+      showToast(`Cộng ${fmtMoney(totalAdd)} vào ví!`);
     }
 
     function submitScratchCard() {
@@ -964,7 +1066,9 @@
       state.balance += received; state.totalTopup += received;
       state.history.unshift({ time: 'Vừa xong', text: `Thẻ ${telco} ${fmtMoney(amount)}`, amount: '+' + fmtMoney(received), positive: true });
       document.getElementById('card-serial').value = ''; document.getElementById('card-pin').value = '';
-      saveState(); showToast(`Nạp thẻ thành công +${fmtMoney(received)}!`);
+      saveState();
+      logTransactionSupabase('topup_card', received, `Thẻ ${telco} ${fmtMoney(amount)}`);
+      showToast(`Nạp thẻ thành công +${fmtMoney(received)}!`);
     }
 
     function editUsername() {
@@ -985,7 +1089,30 @@
       document.getElementById('profile-avatar').textContent = initial;
       document.getElementById('wheel-spins-left').textContent = state.freeSpins;
 
-      // Update hidden free spin UI
+      const authBadge = document.getElementById('header-auth-badge');
+      const authStatus = document.getElementById('auth-status-text');
+      const authEmail = document.getElementById('auth-user-email');
+      const guestBox = document.getElementById('auth-guest-box');
+      const loggedBox = document.getElementById('auth-logged-box');
+
+      if (currentUser) {
+        authBadge.textContent = 'Supabase Auth';
+        authBadge.className = 'text-[9px] text-emerald-400 font-semibold mt-0.5';
+        authStatus.textContent = 'Đã đăng nhập Supabase';
+        authStatus.className = 'text-emerald-400 font-semibold';
+        authEmail.textContent = `(${currentUser.email})`;
+        guestBox.classList.add('hidden');
+        loggedBox.classList.remove('hidden');
+      } else {
+        authBadge.textContent = 'Khách / Chưa Auth';
+        authBadge.className = 'text-[9px] text-amber-400 font-semibold mt-0.5';
+        authStatus.textContent = 'Chưa đăng nhập Supabase';
+        authStatus.className = 'text-amber-400 font-semibold';
+        authEmail.textContent = '';
+        guestBox.classList.remove('hidden');
+        loggedBox.classList.add('hidden');
+      }
+
       document.getElementById('hidden-free-spins').textContent = state.hiddenFreeSpins;
       const rollBtn = document.getElementById('btn-roll-hidden-free');
       const statusEl = document.getElementById('hidden-random-status');
@@ -1083,7 +1210,21 @@
       });
     }, 1000);
 
-    renderBuyGrid(); renderRentGrid(); renderBoostGrid(); drawWheel(); updateUI(); lucide.createIcons();
+    (async () => {
+      renderBuyGrid();
+      renderRentGrid();
+      renderBoostGrid();
+      drawWheel();
+      updateUI();
+      lucide.createIcons();
+
+      const { data: { session } } = await sb.auth.getSession();
+      if (session?.user) await syncProfileFromSupabase(session.user);
+
+      sb.auth.onAuthStateChange((_event, sess) => {
+        syncProfileFromSupabase(sess?.user || null);
+      });
+    })();
   </script>
 </body>
 </html>
