@@ -148,7 +148,6 @@
           </div>
         </div>
 
-        <!-- 4 MỤC TO NỔI BẬT Ở NGOÀI: 4, 5, 7, 8 -->
         <div class="grid grid-cols-2 gap-3 sm:gap-4">
           <button onclick="switchSection('free')" class="text-left bg-gradient-to-br from-emerald-950/90 to-slate-900 hover:from-emerald-900/80 border-2 border-emerald-500/40 hover:border-emerald-400 rounded-2xl p-4 sm:p-6 transition group shadow-lg">
             <div class="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center mb-3 group-hover:scale-105 transition">
@@ -218,7 +217,6 @@
           </div>
         </div>
 
-        <!-- Khung Đăng nhập riêng & Đăng ký riêng của Minh Cày Thuê -->
         <div id="auth-guest-box" class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 sm:p-4 space-y-3">
           <div class="grid grid-cols-2 gap-2 bg-slate-900 p-1 rounded-xl border border-slate-800">
             <button id="tab-auth-login" onclick="setAuthMode('login')" class="py-2 rounded-lg text-xs font-black bg-cyan-500 text-slate-950 transition">
@@ -254,7 +252,7 @@
         </div>
 
         <div id="auth-logged-box" class="hidden flex items-center justify-between bg-emerald-950/30 border border-emerald-500/30 rounded-xl px-3.5 py-2.5 text-xs">
-          <span class="text-emerald-300 font-semibold">Đã đăng nhập tài khoản Minh Cày Thuê.</span>
+          <span class="text-emerald-300 font-semibold">Đã đồng bộ dữ liệu theo tài khoản Supabase.</span>
           <button onclick="logoutSupabase()" class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-3 py-1.5 rounded-lg">Đăng Xuất</button>
         </div>
 
@@ -433,7 +431,7 @@
       </div>
     </section>
 
-    <!-- 8. NẠP TIỀN: CHỌN 1 TRONG 2 CÁCH (CHỌN CÁCH 1 THÌ ẨN CÁCH 2, CHỌN CÁCH 2 THÌ ẨN CÁCH 1) -->
+    <!-- 8. NẠP TIỀN -->
     <section id="sec-topup" class="app-section hidden space-y-4">
       <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -448,7 +446,6 @@
           </a>
         </div>
 
-        <!-- 2 NÚT CHỌN CÁCH NẠP: CHỌN CÁCH NÀO THÌ HIỆN CÁCH ĐÓ VÀ ẨN CÁCH CÒN LẠI -->
         <div class="grid grid-cols-2 gap-3">
           <button id="btn-choose-method-1" type="button" onclick="selectTopupMethod('bank')" class="p-3.5 rounded-2xl border-2 border-cyan-500 bg-cyan-500/15 text-left transition">
             <div class="flex items-center justify-between">
@@ -467,7 +464,6 @@
           </button>
         </div>
 
-        <!-- CÁCH 1: NẠP QUA NGÂN HÀNG (KHI CHỌN CÁCH 1 THÌ ẨN CÁCH 2) -->
         <div id="topup-panel-bank" class="bg-slate-950/80 border border-cyan-500/30 rounded-2xl p-4 sm:p-5 space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-sm sm:text-base font-black text-cyan-300">Cách 1: Nạp Qua Ngân Hàng</h3>
@@ -500,7 +496,6 @@
             </div>
           </div>
 
-          <!-- Ô hiển thị Nội dung để người dùng ghi trên ngân hàng (giống mẫu ảnh) -->
           <div class="bg-[#0b1220] border border-slate-700/90 rounded-2xl p-3.5 sm:p-4 space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-xs text-slate-400 font-medium">Nội dung (ghi y hệt trên app ngân hàng)</span>
@@ -519,7 +514,6 @@
           <div id="bank-status-box" class="hidden rounded-xl p-3 text-xs space-y-1.5 border"></div>
         </div>
 
-        <!-- CÁCH 2: NẠP CARD (KHI CHỌN CÁCH 2 THÌ ẨN CÁCH 1) -->
         <div id="topup-panel-card" class="hidden bg-slate-950/80 border border-purple-500/30 rounded-2xl p-4 sm:p-5 space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-sm sm:text-base font-black text-purple-300">Cách 2: Nạp Card</h3>
@@ -672,25 +666,83 @@
       { label: 'Giảm 25K', type: 'fixed', value: 25000, color: '#14b8a6' }
     ];
 
-    const DEFAULT_STATE = {
-      username: 'MinhGamer',
-      balance: 0,
-      totalTopup: 0,
-      freeSpins: 3,
-      hiddenFreeSpins: 0,
-      usedAdminCodes: [],
-      usedBankCodes: [],
-      unlockedFreePool: [],
-      inventory: [],
-      vouchers: [{ id: 'VC-MINH20', label: 'Giảm 20% Đơn Đầu', type: 'percent', value: 20 }],
-      history: [{ time: 'Hôm nay', text: 'Khởi tạo tài khoản Minh Cày Thuê (Số dư: 0đ)', amount: '0đ', positive: true }]
-    };
+    function makeDefaultState(username = 'MinhGamer') {
+      return {
+        username,
+        balance: 0,
+        totalTopup: 0,
+        freeSpins: 3,
+        hiddenFreeSpins: 0,
+        usedAdminCodes: [],
+        usedBankCodes: [],
+        unlockedFreePool: [],
+        inventory: [],
+        vouchers: [{ id: 'VC-MINH20', label: 'Giảm 20% Đơn Đầu', type: 'percent', value: 20 }],
+        history: [{ time: 'Hôm nay', text: 'Khởi tạo tài khoản Minh Cày Thuê (Số dư: 0đ)', amount: '0đ', positive: true }]
+      };
+    }
 
-    let state = JSON.parse(localStorage.getItem('minhcaythue_state_v4')) || DEFAULT_STATE;
+    let state = JSON.parse(localStorage.getItem('minhcaythue_guest_state')) || makeDefaultState();
     let currentUser = null;
+    let isSyncingCloud = false;
+
+    function normalizeState(raw, fallbackName = 'MinhGamer') {
+      const base = makeDefaultState(fallbackName);
+      if (!raw || typeof raw !== 'object') return base;
+      return {
+        username: typeof raw.username === 'string' && raw.username.trim() ? raw.username.trim() : base.username,
+        balance: Number(raw.balance ?? 0),
+        totalTopup: Number(raw.totalTopup ?? 0),
+        freeSpins: Number(raw.freeSpins ?? 3),
+        hiddenFreeSpins: Number(raw.hiddenFreeSpins ?? 0),
+        usedAdminCodes: Array.isArray(raw.usedAdminCodes) ? raw.usedAdminCodes : [],
+        usedBankCodes: Array.isArray(raw.usedBankCodes) ? raw.usedBankCodes : [],
+        unlockedFreePool: Array.isArray(raw.unlockedFreePool) ? raw.unlockedFreePool : [],
+        inventory: Array.isArray(raw.inventory) ? raw.inventory : [],
+        vouchers: Array.isArray(raw.vouchers) ? raw.vouchers : base.vouchers,
+        history: Array.isArray(raw.history) && raw.history.length > 0 ? raw.history : base.history
+      };
+    }
+
+    async function pushAccountDataToSupabase() {
+      if (!currentUser || isSyncingCloud) return;
+      const payload = {
+        username: state.username,
+        balance: Number(state.balance || 0),
+        free_spins: Number(state.freeSpins || 0),
+        hidden_free_spins: Number(state.hiddenFreeSpins || 0),
+        user_data: {
+          username: state.username,
+          balance: Number(state.balance || 0),
+          totalTopup: Number(state.totalTopup || 0),
+          freeSpins: Number(state.freeSpins || 0),
+          hiddenFreeSpins: Number(state.hiddenFreeSpins || 0),
+          usedAdminCodes: state.usedAdminCodes,
+          usedBankCodes: state.usedBankCodes,
+          unlockedFreePool: state.unlockedFreePool,
+          inventory: state.inventory,
+          vouchers: state.vouchers,
+          history: state.history
+        }
+      };
+
+      const { error } = await sb
+        .from('profiles')
+        .update(payload)
+        .eq('id', currentUser.id);
+
+      if (error) {
+        console.warn('Lỗi lưu user_data lên Supabase:', error.message);
+      }
+    }
 
     function saveState() {
-      localStorage.setItem('minhcaythue_state_v4', JSON.stringify(state));
+      if (currentUser) {
+        localStorage.setItem(`minhcaythue_acc_${currentUser.id}`, JSON.stringify(state));
+        pushAccountDataToSupabase();
+      } else {
+        localStorage.setItem('minhcaythue_guest_state', JSON.stringify(state));
+      }
       updateUI();
     }
 
@@ -765,31 +817,53 @@
     async function syncProfileFromSupabase(user) {
       if (!user) {
         currentUser = null;
+        state = JSON.parse(localStorage.getItem('minhcaythue_guest_state')) || makeDefaultState();
         updateUI();
         return;
       }
+
+      isSyncingCloud = true;
       currentUser = user;
+
       const gmailInput = document.getElementById('bank-gmail');
-      if (gmailInput && !gmailInput.value) {
+      if (gmailInput) {
         gmailInput.value = user.email || '';
         updateBankContentBox();
       }
 
       const { data, error } = await sb
         .from('profiles')
-        .select('id, username, balance, free_spins, hidden_free_spins')
+        .select('id, username, balance, free_spins, hidden_free_spins, user_data')
         .eq('id', user.id)
         .maybeSingle();
 
-      if (!error && data) {
-        state.username = data.username || state.username;
-        state.balance = Number(data.balance ?? 0);
-        state.freeSpins = Number(data.free_spins ?? state.freeSpins);
-        state.hiddenFreeSpins = Number(data.hidden_free_spins ?? state.hiddenFreeSpins);
-        saveState();
-      } else {
-        updateUI();
+      const fallbackName =
+        data?.username ||
+        user.user_metadata?.username ||
+        (user.email ? user.email.split('@')[0] : 'MinhGamer');
+
+      const cachedLocal = JSON.parse(localStorage.getItem(`minhcaythue_acc_${user.id}`) || 'null');
+      const cloudData = (data?.user_data && Object.keys(data.user_data).length > 0) ? data.user_data : cachedLocal;
+
+      state = normalizeState(cloudData, fallbackName);
+      if (data && typeof data.balance !== 'undefined') {
+        state.balance = Number(data.balance ?? state.balance);
       }
+      if (data && typeof data.free_spins !== 'undefined') {
+        state.freeSpins = Number(data.free_spins ?? state.freeSpins);
+      }
+      if (data && typeof data.hidden_free_spins !== 'undefined') {
+        state.hiddenFreeSpins = Number(data.hidden_free_spins ?? state.hiddenFreeSpins);
+      }
+
+      localStorage.setItem(`minhcaythue_acc_${user.id}`, JSON.stringify(state));
+      isSyncingCloud = false;
+
+      if (!error && data && (!data.user_data || Object.keys(data.user_data).length === 0)) {
+        await pushAccountDataToSupabase();
+      }
+
+      updateUI();
     }
 
     async function logTransactionSupabase(type, amount, description) {
@@ -811,7 +885,7 @@
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
       if (error) { showToast('Đăng nhập thất bại: ' + error.message); return; }
       await syncProfileFromSupabase(data.user);
-      showToast('Đăng nhập thành công!');
+      showToast('Đã tải dữ liệu tài khoản từ Supabase!');
     }
 
     async function signupSupabase() {
@@ -825,17 +899,20 @@
         options: { data: { username } }
       });
       if (error) { showToast('Đăng ký thất bại: ' + error.message); return; }
-      state.username = username;
-      state.balance = 0;
-      state.totalTopup = 0;
-      saveState();
-      if (data.user) await syncProfileFromSupabase(data.user);
+      if (data.user) {
+        currentUser = data.user;
+        state = makeDefaultState(username);
+        saveState();
+        await syncProfileFromSupabase(data.user);
+      }
       showToast('Đăng ký thành công! Số dư khởi tạo: 0đ.');
     }
 
     async function logoutSupabase() {
+      await pushAccountDataToSupabase();
       await sb.auth.signOut();
       currentUser = null;
+      state = JSON.parse(localStorage.getItem('minhcaythue_guest_state')) || makeDefaultState();
       updateUI();
       showToast('Đã đăng xuất.');
     }
@@ -960,7 +1037,7 @@
       resBox.innerHTML = `
         <div class="font-black text-emerald-300">🎉 Bạn quay trúng: ${picked.title} (${picked.game})</div>
         <div class="font-mono text-white">TK: <strong>${picked.user}</strong> | MK: <strong class="text-cyan-300">${picked.pass}</strong></div>
-        <div class="text-[11px] text-slate-400">Đã tự động lưu vào Mục 2 (Tài khoản).</div>
+        <div class="text-[11px] text-slate-400">Đã lưu vào kho của tài khoản.</div>
       `;
       showToast(`Quay trúng: ${picked.title}!`);
     }
