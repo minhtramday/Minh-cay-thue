@@ -1,1902 +1,444 @@
 <!DOCTYPE html>
-<html lang="vi" class="dark">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Minh Cày Thuê - Shop Bán & Thuê Acc Game, Cày Thuê Tự Động</title>
+  <title>Vòng Quay Voucher - Minh Cày Thuê</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <script>
-    const SUPABASE_URL = 'https://cwfekbtvdlzxpditzgsw.supabase.co';
-    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_70tMYy68b6uIx31G9GcLXA_VWUcXFZ5';
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Be Vietnam Pro"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            darkbg: '#090D16',
-            cardbg: '#111827',
-            cardhover: '#1A2336',
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
-    body { background-color: #090D16; color: #F8FAFC; overflow-x: hidden; }
-    .glass { background: rgba(17, 24, 39, 0.88); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
-    @keyframes pulse-fast { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
-    .animate-pulse-fast { animation: pulse-fast 1.5s infinite; }
-    .tab-btn.active { background: linear-gradient(135deg, #06b6d4, #2563eb); color: #fff; box-shadow: 0 4px 15px rgba(6, 182, 212, 0.35); border-color: transparent; }
+    body {
+      background: radial-gradient(circle at top, #1e1b4b 0%, #090d16 65%);
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .wheel-pointer {
+      width: 0;
+      height: 0;
+      border-left: 16px solid transparent;
+      border-right: 16px solid transparent;
+      border-top: 32px solid #facc15;
+      filter: drop-shadow(0 4px 10px rgba(250, 204, 21, 0.55));
+    }
+    .wheel-canvas {
+      transition: transform 4.5s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-cyan-500 selection:text-slate-950 pb-20 md:pb-6">
-
-  <!-- HEADER KHUNG GIAO DIỆN WEB -->
-  <header class="sticky top-0 z-40 glass border-b border-slate-800/90">
-    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2 cursor-pointer" onclick="switchSection('home')">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-400 to-purple-600 flex items-center justify-center shadow-lg shadow-cyan-500/25 shrink-0">
-          <i data-lucide="gamepad-2" class="w-5 h-5 text-slate-950 stroke-[2.5]"></i>
+<body class="min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="border-b border-slate-800/80 bg-slate-950/70 backdrop-blur sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-amber-300 font-bold">
+          <i class="fa-solid fa-ticket"></i>
         </div>
         <div>
-          <span class="font-black text-sm sm:text-lg tracking-tight bg-gradient-to-r from-cyan-300 via-white to-purple-400 bg-clip-text text-transparent block leading-none">MINH CÀY THUÊ</span>
-          <span class="text-[9px] text-slate-400 font-semibold tracking-wider uppercase">Bán • Thuê • Cày Thuê</span>
+          <h1 class="font-bold text-base sm:text-lg leading-tight">Vòng Quay Voucher</h1>
+          <p class="text-xs text-slate-400">Minh Cày Thuê • Nhập code nhận lượt quay hên xui</p>
         </div>
       </div>
 
-      <!-- Menu PC -->
-      <nav class="hidden lg:flex items-center gap-1 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
-        <button onclick="switchSection('profile')" data-nav="profile" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-indigo-300 hover:text-white transition">Tài khoản</button>
-        <button onclick="switchSection('buy')" data-nav="buy" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-cyan-300 hover:text-white transition">Mua acc</button>
-        <button onclick="switchSection('free')" data-nav="free" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-emerald-400 hover:text-emerald-300 transition">Free acc</button>
-        <button onclick="switchSection('wheel')" data-nav="wheel" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-amber-400 hover:text-amber-300 transition">Vòng quay</button>
-        <button onclick="switchSection('rent')" data-nav="rent" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-purple-400 hover:text-purple-300 transition">Thuê acc</button>
-        <button onclick="switchSection('boost')" data-nav="boost" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-rose-400 hover:text-rose-300 transition">Cày thuê</button>
-        <button onclick="switchSection('topup')" data-nav="topup" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-teal-400 hover:text-teal-300 transition">Nạp tiền</button>
-        <button id="nav-admin-pc" onclick="switchSection('admin')" data-nav="admin" class="hidden tab-btn px-2.5 py-1.5 rounded-lg text-xs font-black text-amber-300 bg-amber-500/15 border border-amber-500/40 hover:text-white transition">Admin</button>
-      </nav>
-
-      <!-- Ví & Tài khoản -->
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <button onclick="switchSection('topup')" class="flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 px-2.5 py-1.5 rounded-xl transition">
-          <div class="text-left">
-            <div class="text-[9px] text-slate-400 leading-none">Số dư ví</div>
-            <div id="user-balance" class="font-mono font-bold text-xs sm:text-sm text-cyan-400">0đ</div>
-          </div>
-          <span class="w-5 h-5 rounded-md bg-cyan-500 text-slate-950 flex items-center justify-center font-black text-xs">+</span>
-        </button>
-
-        <button onclick="switchSection('profile')" class="flex items-center gap-1.5 bg-slate-800/90 hover:bg-slate-700 border border-slate-700 px-2.5 py-1.5 rounded-xl transition">
-          <div class="w-6 h-6 rounded-lg bg-gradient-to-br from-purple-500 to-cyan-500 flex items-center justify-center text-xs font-black text-white" id="header-avatar">M</div>
-          <div class="hidden sm:block text-left">
-            <div id="header-username" class="text-xs font-bold text-white leading-none">MinhGamer</div>
-            <div id="header-auth-badge" class="text-[9px] text-amber-400 font-semibold mt-0.5">Chưa đăng nhập</div>
-          </div>
-        </button>
+      <div class="flex items-center gap-2 bg-slate-900 border border-slate-700/80 px-3.5 py-2 rounded-xl">
+        <i class="fa-solid fa-rotate text-amber-400 text-sm"></i>
+        <span class="text-xs text-slate-300">Lượt quay hiện có:</span>
+        <span id="spin-count" class="font-extrabold text-amber-300 text-base">0</span>
       </div>
-    </div>
-
-    <div id="mobile-quick-pills" class="hidden">
-      <span id="owned-count">0</span>
-      <span id="rent-tab-count">0</span>
-      <button id="pill-admin" class="hidden"></button>
     </div>
   </header>
 
-  <!-- THANH ĐẾM NGƯỢC THỜI GIAN THUÊ ACC TRỰC TIẾP -->
-  <div id="active-rental-bar" class="hidden bg-gradient-to-r from-purple-950/90 via-slate-900 to-cyan-950/90 border-b border-purple-500/40 px-3 py-2">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
-      <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-fast"></span>
-        <span class="font-semibold text-purple-200">Đang thuê:</span>
-        <span id="live-rental-name" class="font-bold text-white"></span>
-        <span class="bg-slate-950/80 border border-purple-400/40 px-2 py-0.5 rounded font-mono text-cyan-300 font-bold" id="live-rental-timer">00:00:00</span>
-      </div>
-      <button onclick="switchSection('profile')" class="text-cyan-400 hover:underline font-bold">Lấy Pass/Cookie & Gia hạn →</button>
-    </div>
-  </div>
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <!-- Left: Wheel -->
+    <section class="lg:col-span-7 bg-slate-900/75 border border-slate-800 rounded-3xl p-6 flex flex-col items-center shadow-2xl">
+      <div class="relative flex flex-col items-center">
+        <div class="wheel-pointer -mb-3 z-10"></div>
 
-  <!-- NỘI DUNG CHÍNH -->
-  <main class="max-w-7xl w-full mx-auto px-3 sm:px-5 pt-4 flex-1 space-y-4">
-
-    <!-- Ô NHẬP CODE ĐA NĂNG ĐƯA RA NGOÀI (TẶNG VOUCHER / LƯỢT QUAY / MONEY) -->
-    <div class="bg-cardbg/95 border border-slate-800 rounded-2xl p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center gap-2.5">
-      <div class="flex items-center gap-2 shrink-0">
-        <span class="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 flex items-center justify-center">
-          <i data-lucide="ticket-percent" class="w-4 h-4"></i>
-        </span>
-        <div>
-          <div class="text-xs font-black text-white leading-none">Nhập Mã Code</div>
-          <div class="text-[10px] text-slate-400 mt-0.5">Nhận Voucher • Lượt quay • Money</div>
+        <div class="relative w-72 h-72 sm:w-80 sm:h-80 rounded-full p-2 bg-gradient-to-br from-amber-300 via-amber-500 to-orange-600 shadow-[0_0_40px_rgba(245,158,11,0.25)]">
+          <canvas id="wheelCanvas" width="400" height="400" class="wheel-canvas w-full h-full rounded-full bg-slate-950"></canvas>
+          <button
+            id="centerSpinBtn"
+            onclick="spinWheel()"
+            type="button"
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-slate-950 border-4 border-amber-400 text-amber-300 font-extrabold text-xs tracking-wide shadow-lg hover:scale-105 active:scale-95 transition cursor-pointer"
+          >
+            QUAY
+          </button>
         </div>
       </div>
-      <div class="flex-1 flex items-center gap-2">
-        <input id="global-gift-code" type="text" placeholder="Nhập mã code (VD: VOUCHER20, SPIN3, MONEY20K, ADMINFREE)" class="flex-1 bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs font-mono text-white outline-none uppercase">
-        <button type="button" onclick="redeemUniversalCode()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black px-4 py-2 rounded-xl text-xs shrink-0 transition">
-          Nhận Quà
-        </button>
-      </div>
-    </div>
 
-    <!-- MÀN HÌNH CHÍNH (XẾP 2 CỘT NGANG TRÊN MỌI MÀN HÌNH) -->
-    <section id="sec-home" class="app-section space-y-4">
-      <div class="grid grid-cols-2 gap-2.5 sm:gap-4">
-        <button onclick="switchSection('profile')" class="text-left bg-gradient-to-br from-indigo-950/85 to-slate-900 hover:from-indigo-900/75 border-2 border-indigo-500/40 hover:border-indigo-400 rounded-2xl p-3.5 sm:p-6 transition group shadow-lg">
-          <div class="flex items-center justify-between mb-2.5">
-            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 flex items-center justify-center group-hover:scale-105 transition">
-              <i data-lucide="user-circle" class="w-5 h-5 sm:w-6 sm:h-6"></i>
-            </div>
-            <span class="text-[11px] sm:text-xs font-mono font-bold bg-slate-950/80 border border-indigo-500/30 text-indigo-300 px-2 py-0.5 rounded-lg">Kho: <span id="home-owned-count">0</span></span>
-          </div>
-          <div class="text-base sm:text-2xl font-black text-white">Tài khoản</div>
-          <p class="text-[11px] sm:text-sm text-indigo-200/80 mt-1 line-clamp-2">Đăng nhập, quản lý ví & kho acc đã nhận.</p>
-          <div class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-indigo-300">Mở →</div>
-        </button>
-
-        <button onclick="switchSection('buy')" class="text-left bg-gradient-to-br from-cyan-950/85 to-slate-900 hover:from-cyan-900/75 border-2 border-cyan-500/40 hover:border-cyan-400 rounded-2xl p-3.5 sm:p-6 transition group shadow-lg">
-          <div class="flex items-center justify-between mb-2.5">
-            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 flex items-center justify-center group-hover:scale-105 transition">
-              <i data-lucide="shopping-bag" class="w-5 h-5 sm:w-6 sm:h-6"></i>
-            </div>
-            <span class="text-[11px] sm:text-xs font-mono font-bold bg-slate-950/80 border border-cyan-500/30 text-cyan-300 px-2 py-0.5 rounded-lg">Acc: <span id="home-buy-count">0</span></span>
-          </div>
-          <div class="text-base sm:text-2xl font-black text-white">Mua acc</div>
-          <p class="text-[11px] sm:text-sm text-cyan-200/80 mt-1 line-clamp-2">Acc trắng thông tin, giao tự động sau thanh toán.</p>
-          <div class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-cyan-300">Mở →</div>
-        </button>
-
-        <button onclick="switchSection('free')" class="text-left bg-gradient-to-br from-emerald-950/90 to-slate-900 hover:from-emerald-900/80 border-2 border-emerald-500/40 hover:border-emerald-400 rounded-2xl p-3.5 sm:p-6 transition group shadow-lg">
-          <div class="flex items-center justify-between mb-2.5">
-            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center group-hover:scale-105 transition">
-              <i data-lucide="gift" class="w-5 h-5 sm:w-6 sm:h-6"></i>
-            </div>
-            <span class="text-[11px] sm:text-xs font-mono font-bold bg-slate-950/80 border border-emerald-500/30 text-emerald-300 px-2 py-0.5 rounded-lg">Lượt: <span id="home-free-spins">0</span></span>
-          </div>
-          <div class="text-base sm:text-2xl font-black text-white">Free acc</div>
-          <p class="text-[11px] sm:text-sm text-emerald-200/80 mt-1 line-clamp-2">Dùng lượt quay random acc free ẩn.</p>
-          <div class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-emerald-300">Mở →</div>
-        </button>
-
-        <button onclick="switchSection('wheel')" class="text-left bg-gradient-to-br from-amber-950/80 to-slate-900 hover:from-amber-900/70 border-2 border-amber-500/40 hover:border-amber-400 rounded-2xl p-3.5 sm:p-6 transition group shadow-lg">
-          <div class="flex items-center justify-between mb-2.5">
-            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center group-hover:scale-105 transition">
-              <i data-lucide="disc" class="w-5 h-5 sm:w-6 sm:h-6"></i>
-            </div>
-            <span class="text-[11px] sm:text-xs font-mono font-bold bg-slate-950/80 border border-amber-500/30 text-amber-300 px-2 py-0.5 rounded-lg">Lượt: <span id="home-wheel-spins">3</span></span>
-          </div>
-          <div class="text-base sm:text-2xl font-black text-white">Vòng quay voucher</div>
-          <p class="text-[11px] sm:text-sm text-amber-200/80 mt-1 line-clamp-2">Quay mã giảm giá tới 50% & cộng thẳng ví.</p>
-          <div class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-amber-300">Mở →</div>
-        </button>
-
-        <button onclick="switchSection('rent')" class="text-left bg-gradient-to-br from-purple-950/85 to-slate-900 hover:from-purple-900/75 border-2 border-purple-500/40 hover:border-purple-400 rounded-2xl p-3.5 sm:p-6 transition group shadow-lg">
-          <div class="flex items-center justify-between mb-2.5">
-            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-purple-500/20 border border-purple-400/40 text-purple-300 flex items-center justify-center group-hover:scale-105 transition">
-              <i data-lucide="clock" class="w-5 h-5 sm:w-6 sm:h-6"></i>
-            </div>
-            <span class="text-[11px] sm:text-xs font-mono font-bold bg-slate-950/80 border border-purple-500/30 text-purple-300 px-2 py-0.5 rounded-lg">Acc: <span id="home-rent-count">0</span></span>
-          </div>
-          <div class="text-base sm:text-2xl font-black text-white">Thuê acc</div>
-          <p class="text-[11px] sm:text-sm text-purple-200/80 mt-1 line-clamp-2">Thuê acc theo giờ, cấp ngay thông tin & đếm giờ.</p>
-          <div class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-purple-300">Mở →</div>
-        </button>
-
-        <button onclick="switchSection('boost')" class="text-left bg-gradient-to-br from-rose-950/80 to-slate-900 hover:from-rose-900/70 border-2 border-rose-500/40 hover:border-rose-400 rounded-2xl p-3.5 sm:p-6 transition group shadow-lg">
-          <div class="flex items-center justify-between mb-2.5">
-            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-rose-500/20 border border-rose-400/40 text-rose-300 flex items-center justify-center group-hover:scale-105 transition">
-              <i data-lucide="swords" class="w-5 h-5 sm:w-6 sm:h-6"></i>
-            </div>
-            <span class="text-[11px] sm:text-xs font-mono font-bold bg-slate-950/80 border border-rose-500/30 text-rose-300 px-2 py-0.5 rounded-lg">Cày Thuê</span>
-          </div>
-          <div class="text-base sm:text-2xl font-black text-white">Cày thuê</div>
-          <p class="text-[11px] sm:text-sm text-rose-200/80 mt-1 line-clamp-2">Bảng gói cày thuê đa game & đặt đơn nhanh.</p>
-          <div class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-rose-300">Mở →</div>
-        </button>
-
-        <button id="home-topup-card" onclick="switchSection('topup')" class="hidden"></button>
-        <button id="home-admin-card" onclick="switchSection('admin')" class="hidden"></button>
-      </div>
-    </section>
-
-    <!-- TÀI KHOẢN -->
-    <section id="sec-profile" class="app-section hidden space-y-5">
-      <button type="button" onclick="switchSection('home')" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold transition">
-        ← Quay lại
+      <button
+        id="spinBtn"
+        onclick="spinWheel()"
+        type="button"
+        class="mt-6 w-full max-w-xs py-3.5 px-6 rounded-2xl font-bold text-slate-950 bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400 hover:brightness-105 disabled:opacity-45 disabled:cursor-not-allowed transition shadow-lg cursor-pointer"
+      >
+        <i class="fa-solid fa-dharmachakra mr-2"></i>Quay Voucher Ngay
       </button>
 
-      <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
-          <div class="flex items-center gap-3.5">
-            <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center text-2xl font-black text-white shadow-lg" id="profile-avatar">M</div>
-            <div>
-              <div class="flex items-center gap-2">
-                <h2 class="text-lg sm:text-xl font-black text-white" id="profile-name">MinhGamer</h2>
-                <button onclick="editUsername()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-0.5 rounded border border-slate-700">Đổi tên</button>
-              </div>
-              <p class="text-xs text-slate-400 mt-0.5">
-                <span id="auth-status-text" class="text-amber-400 font-semibold">Chưa đăng nhập</span>
-                <span id="auth-user-email" class="font-mono text-cyan-400 ml-1"></span>
-              </p>
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-2.5 sm:w-auto">
-            <div class="bg-slate-900 border border-slate-800 px-3.5 py-2 rounded-xl">
-              <div class="text-[10px] text-slate-400">Số dư hiện tại</div>
-              <div class="font-mono font-bold text-sm sm:text-base text-cyan-400" id="profile-balance">0đ</div>
-            </div>
-            <div class="bg-slate-900 border border-slate-800 px-3.5 py-2 rounded-xl">
-              <div class="text-[10px] text-slate-400">Tổng đã nạp</div>
-              <div class="font-mono font-bold text-sm sm:text-base text-emerald-400" id="profile-total-topup">0đ</div>
-            </div>
-          </div>
-        </div>
-
-        <div id="auth-guest-box" class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 sm:p-4 space-y-3">
-          <div class="grid grid-cols-2 gap-2 bg-slate-900 p-1 rounded-xl border border-slate-800">
-            <button id="tab-auth-login" onclick="setAuthMode('login')" class="py-2 rounded-lg text-xs font-black bg-cyan-500 text-slate-950 transition">
-              Đăng Nhập
-            </button>
-            <button id="tab-auth-register" onclick="setAuthMode('register')" class="py-2 rounded-lg text-xs font-black text-slate-300 hover:text-white transition">
-              Đăng Ký
-            </button>
-          </div>
-
-          <div id="form-login-box" class="space-y-2.5">
-            <div class="text-xs font-bold text-cyan-300">Đăng nhập tài khoản Minh Cày Thuê</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <input id="login-email" type="email" placeholder="Email của bạn" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-cyan-400">
-              <input id="login-password" type="password" placeholder="Mật khẩu" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-cyan-400">
-            </div>
-            <button onclick="loginSupabase()" class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black py-2.5 rounded-xl text-xs sm:text-sm transition">
-              Đăng Nhập Ngay
-            </button>
-          </div>
-
-          <div id="form-register-box" class="hidden space-y-2.5">
-            <div class="text-xs font-bold text-purple-300">Tạo tài khoản mới tại Minh Cày Thuê</div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <input id="reg-username" type="text" placeholder="Tên hiển thị (VD: MinhVIP)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-purple-400">
-              <input id="reg-email" type="email" placeholder="Email đăng ký" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-purple-400">
-              <input id="reg-password" type="password" placeholder="Mật khẩu (>= 6 ký tự)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-purple-400">
-            </div>
-            <button onclick="signupSupabase()" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-black py-2.5 rounded-xl text-xs sm:text-sm transition">
-              Đăng Ký Tài Khoản
-            </button>
-          </div>
-        </div>
-
-        <div id="auth-logged-box" class="hidden flex items-center justify-between bg-emerald-950/30 border border-emerald-500/30 rounded-xl px-3.5 py-2.5 text-xs">
-          <span class="text-emerald-300 font-semibold">Tài khoản đang hoạt động</span>
-          <button onclick="logoutSupabase()" class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-3 py-1.5 rounded-lg">Đăng Xuất</button>
-        </div>
-
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 pt-2">
-          <div class="bg-slate-900/70 border border-slate-800 p-3 rounded-xl">
-            <div class="text-[11px] text-slate-400">Acc đã mua / Free</div>
-            <div class="text-lg font-black text-white mt-0.5" id="stat-bought">0</div>
-          </div>
-          <div class="bg-slate-900/70 border border-slate-800 p-3 rounded-xl">
-            <div class="text-[11px] text-slate-400">Acc đang thuê</div>
-            <div class="text-lg font-black text-purple-400 mt-0.5" id="stat-rented">0</div>
-          </div>
-          <div class="bg-slate-900/70 border border-slate-800 p-3 rounded-xl">
-            <div class="text-[11px] text-slate-400">Voucher khả dụng</div>
-            <div class="text-lg font-black text-amber-400 mt-0.5" id="stat-vouchers">0</div>
-          </div>
-          <div class="bg-slate-900/70 border border-slate-800 p-3 rounded-xl">
-            <div class="text-[11px] text-slate-400">Đơn cày thuê</div>
-            <div class="text-lg font-black text-rose-400 mt-0.5" id="stat-boosts">0</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
-        <h3 class="font-extrabold text-base flex items-center gap-2 text-white">
-          <i data-lucide="backpack" class="w-4 h-4 text-cyan-400"></i> Kho Tài Khoản Đã Mua / Đang Thuê / Free
-        </h3>
-        <div id="inventory-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-      </div>
-
-      <div class="grid grid-cols-2 gap-3 sm:gap-4">
-        <div class="bg-cardbg border border-slate-800 rounded-2xl p-3.5 sm:p-4 space-y-3">
-          <h3 class="font-extrabold text-xs sm:text-sm flex items-center gap-2 text-cyan-300">
-            <i data-lucide="history" class="w-4 h-4"></i> Lịch sử mua hàng, thuê
-          </h3>
-          <div id="history-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
-        </div>
-        <div class="bg-cardbg border border-slate-800 rounded-2xl p-3.5 sm:p-4 space-y-3">
-          <h3 class="font-extrabold text-xs sm:text-sm flex items-center gap-2 text-amber-400">
-            <i data-lucide="ticket" class="w-4 h-4"></i> Kho Voucher Của Bạn
-          </h3>
-          <div id="voucher-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-60 overflow-y-auto pr-1"></div>
-        </div>
-      </div>
+      <p id="statusText" class="mt-3 text-xs sm:text-sm text-slate-400 text-center">
+        Hiện có <strong class="text-amber-300">0</strong> lượt quay. Hãy nhập code hợp lệ bên cạnh để thử vận may nhận lượt!
+      </p>
     </section>
 
-    <!-- MUA ACC -->
-    <section id="sec-buy" class="app-section hidden space-y-4">
-      <button type="button" onclick="switchSection('home')" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold transition">
-        ← Quay lại
-      </button>
-      <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h2 class="text-lg font-black text-white flex items-center gap-2">
-            <i data-lucide="shopping-bag" class="w-5 h-5 text-cyan-400"></i> Mua Acc Trắng Thông Tin
+    <!-- Right: Code Input & History -->
+    <aside class="lg:col-span-5 space-y-6">
+      <!-- Redeem Code Card -->
+      <div class="bg-slate-900/75 border border-slate-800 rounded-3xl p-6 shadow-xl">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="font-bold text-base flex items-center gap-2">
+            <i class="fa-solid fa-key text-amber-400"></i>
+            Nhập Code Nhận Lượt Quay
           </h2>
-          <p class="text-xs text-slate-400">Giao tự động 100% sau khi thanh toán • Hỗ trợ áp dụng Voucher</p>
+          <span class="text-[11px] px-2.5 py-1 rounded-full bg-amber-400/10 text-amber-300 border border-amber-400/25">
+            Hên xui theo code
+          </span>
         </div>
-        <div class="grid grid-cols-2 gap-2">
-          <select id="buy-game-filter" onchange="renderBuyGrid()" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white outline-none focus:border-cyan-400">
-            <option value="ALL">Tất cả Game</option>
-            <option value="Roblox">Roblox</option>
-            <option value="Liên Quân">Liên Quân</option>
-            <option value="Valorant">Valorant</option>
-            <option value="Steam">Steam</option>
-          </select>
-          <select id="buy-price-filter" onchange="renderBuyGrid()" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white outline-none focus:border-cyan-400">
-            <option value="ALL">Mọi mức giá</option>
-            <option value="UNDER100">Dưới 100.000đ</option>
-            <option value="100TO300">100k - 300k</option>
-            <option value="OVER300">Trên 300.000đ</option>
-          </select>
-        </div>
-      </div>
-      <div id="buy-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4"></div>
-    </section>
+        <p class="text-xs text-slate-400 mb-4 leading-relaxed">
+          Không có lượt quay tặng sẵn. Mỗi code hợp lệ chỉ dùng được <strong>1 lần</strong> trên trình duyệt này và có tỉ lệ hên xui trúng lượt quay (0, 1 hoặc 2 lượt).
+        </p>
 
-    <!-- FREE ACC -->
-    <section id="sec-free" class="app-section hidden space-y-4">
-      <button type="button" onclick="switchSection('home')" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold transition">
-        ← Quay lại
-      </button>
-      <div class="bg-gradient-to-r from-emerald-950/90 via-slate-900 to-teal-950/90 border border-emerald-500/40 rounded-2xl p-4 sm:p-6 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <form id="codeForm" onsubmit="handleRedeemCode(event)" class="space-y-3">
           <div>
-            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">FREE ACC • QUAY RANDOM ẨN</span>
-            <h2 class="text-lg sm:text-2xl font-black text-white mt-1.5">Quay Random Acc Free Ẩn</h2>
-            <p class="text-xs text-slate-300 mt-1">Nhập mã code ở thanh trên cùng để mở lượt quay random acc miễn phí.</p>
+            <label for="giftCodeInput" class="block text-xs font-medium text-slate-300 mb-1.5">
+              Mã Giftcode / Code sự kiện
+            </label>
+            <input
+              id="giftCodeInput"
+              type="text"
+              autocomplete="off"
+              placeholder="VD: MINHCAYTHUE, LUCKY2026, VIP100..."
+              class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-sm uppercase tracking-wider text-white placeholder:normal-case placeholder:tracking-normal"
+            />
           </div>
-          <div class="bg-slate-950/80 border border-emerald-500/40 px-4 py-2.5 rounded-xl text-center shrink-0">
-            <div class="text-[10px] text-slate-400">Lượt quay random ẩn</div>
-            <div class="font-mono font-black text-lg text-emerald-400" id="hidden-free-spins">0</div>
-          </div>
-        </div>
 
-        <div id="hidden-random-box" class="bg-slate-950/90 border border-dashed border-emerald-500/40 rounded-2xl p-4 sm:p-5 text-center space-y-3">
-          <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Khu Vực Quay Random Acc Free Ẩn</div>
-          <p id="hidden-random-status" class="text-xs sm:text-sm text-amber-300 font-semibold">🔒 Chưa có lượt quay random ẩn. Hãy nhập mã code ở ô trên cùng!</p>
-          <button id="btn-roll-hidden-free" onclick="rollHiddenFreeAcc()" disabled class="bg-slate-800 text-slate-500 cursor-not-allowed font-black py-2.5 px-6 rounded-xl text-xs sm:text-sm inline-flex items-center gap-2 transition">
-            <i data-lucide="shuffle" class="w-4 h-4"></i> Quay Random Acc Free Ngay
+          <button
+            type="submit"
+            class="w-full py-3 px-4 rounded-xl font-bold text-sm bg-indigo-500 hover:bg-indigo-400 text-white transition cursor-pointer"
+          >
+            <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Kích Hoạt Code
           </button>
-          <div id="rolled-free-result" class="hidden max-w-md mx-auto bg-emerald-950/50 border border-emerald-500/40 rounded-xl p-3.5 text-left text-xs space-y-1.5"></div>
-        </div>
-      </div>
+        </form>
 
-      <div id="free-locked-notice" class="bg-cardbg border border-slate-800 rounded-2xl p-6 text-center text-xs text-slate-400">
-        Danh sách Acc Free được ẩn mặc định. Nhập mã code để mở lượt quay random!
-      </div>
-      <div id="free-grid" class="hidden grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4"></div>
-    </section>
+        <div id="codeFeedback" class="mt-3 text-xs rounded-xl px-3.5 py-2.5 hidden"></div>
 
-    <!-- VÒNG QUAY VOUCHER -->
-    <section id="sec-wheel" class="app-section hidden space-y-4">
-      <button type="button" onclick="switchSection('home')" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold transition">
-        ← Quay lại
-      </button>
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center bg-cardbg border border-slate-800 rounded-2xl p-4 sm:p-6">
-        <div class="lg:col-span-6 flex flex-col items-center justify-center relative">
-          <div class="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center">
-            <div class="absolute -top-2 z-20 w-0 h-0 border-l-[14px] border-l-transparent border-r-[14px] border-r-transparent border-t-[26px] border-t-amber-400"></div>
-            <canvas id="wheel-canvas" width="320" height="320" class="w-full h-full rounded-full shadow-[0_0_35px_rgba(245,158,11,0.25)] border-4 border-amber-500/50"></canvas>
-            <button id="spin-btn" onclick="spinWheel()" class="absolute z-10 w-16 h-16 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-300 text-slate-950 font-black text-xs shadow-xl border-4 border-slate-900 hover:scale-105 active:scale-95 transition">
-              QUAY<br>NGAY
-            </button>
-          </div>
-        </div>
-        <div class="lg:col-span-6 space-y-4">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> VÒNG QUAY VOUCHER
-          </div>
-          <h2 class="text-xl sm:text-2xl font-black text-white">Quay Voucher Giảm Giá 50% & Tiền Mặt</h2>
-          <p class="text-xs sm:text-sm text-slate-300">
-            Bạn có <span id="wheel-spins-left" class="font-mono font-black text-amber-400 text-base">3</span> lượt quay miễn phí (hoặc 5.000đ/lượt thêm).
-          </p>
-          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
-            <div class="text-xs font-bold text-slate-300 mb-1">Kết quả quay:</div>
-            <div id="wheel-log" class="text-xs text-amber-300 font-semibold">Bấm "QUAY NGAY" ở giữa vòng quay!</div>
+        <!-- Gợi ý mã mẫu để test -->
+        <div class="mt-4 pt-4 border-t border-slate-800">
+          <p class="text-[11px] text-slate-400 mb-2">Mã mẫu để test nhanh (nhấn để điền):</p>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="fillSampleCode('MINHCAYTHUE')" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">MINHCAYTHUE</button>
+            <button type="button" onclick="fillSampleCode('LUCKY2026')" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">LUCKY2026</button>
+            <button type="button" onclick="fillSampleCode('VIPVOUCHER')" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">VIPVOUCHER</button>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- THUÊ ACC -->
-    <section id="sec-rent" class="app-section hidden space-y-4">
-      <button type="button" onclick="switchSection('home')" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold transition">
-        ← Quay lại
-      </button>
-      <div class="bg-gradient-to-r from-purple-950/90 via-slate-900 to-indigo-950/90 border border-purple-500/40 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h2 class="text-lg font-black text-white flex items-center gap-2">
-            <i data-lucide="clock" class="w-5 h-5 text-purple-400"></i> Thuê Acc Theo Giờ
+      <!-- History Card -->
+      <div class="bg-slate-900/75 border border-slate-800 rounded-3xl p-6 shadow-xl">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-bold text-base flex items-center gap-2">
+            <i class="fa-solid fa-clock-rotate-left text-emerald-400"></i>
+            Lịch Sử Voucher & Code
           </h2>
-          <p class="text-xs text-slate-300">Cấp ngay Tài khoản + Mật khẩu + Cookie Roblox • Đếm ngược thời gian thực</p>
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-          <select id="rent-game-filter" onchange="renderRentGrid()" class="bg-slate-900 border border-purple-500/40 rounded-xl px-3 py-2 text-xs font-bold text-white outline-none">
-            <option value="ALL">Tất cả Game</option>
-            <option value="Roblox">Roblox VIP</option>
-            <option value="Liên Quân">Liên Quân</option>
-            <option value="Valorant">Valorant</option>
-            <option value="Steam">Steam</option>
-          </select>
-          <button onclick="switchSection('profile')" class="bg-purple-600 hover:bg-purple-500 text-white px-3 py-2 rounded-xl text-xs font-bold">
-            Lịch sử mua hàng, thuê
+          <button type="button" onclick="clearHistory()" class="text-[11px] text-slate-400 hover:text-rose-400 cursor-pointer">
+            Xóa lịch sử
           </button>
         </div>
+        <ul id="historyList" class="space-y-2 max-h-60 overflow-y-auto pr-1 text-xs">
+          <li class="text-slate-500 text-center py-4">Chưa có lượt quay hoặc code nào được sử dụng.</li>
+        </ul>
       </div>
-      <div id="rent-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4"></div>
-    </section>
-
-    <!-- CÀY THUÊ -->
-    <section id="sec-boost" class="app-section hidden space-y-4">
-      <button type="button" onclick="switchSection('home')" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold transition">
-        ← Quay lại
-      </button>
-      <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 sm:p-5">
-        <div class="mb-4">
-          <h2 class="text-lg font-black text-white flex items-center gap-2">
-            <i data-lucide="swords" class="w-5 h-5 text-rose-400"></i> Dịch Vụ Cày Thuê
-          </h2>
-          <p class="text-xs text-slate-400">Cày tay 100%, giao nhận nhanh, theo dõi trạng thái đơn trực tiếp</p>
-        </div>
-        <div id="boost-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4"></div>
-      </div>
-    </section>
-
-    <!-- NẠP TIỀN -->
-    <section id="sec-topup" class="app-section hidden space-y-4">
-      <button type="button" onclick="switchSection('home')" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold transition">
-        ← Quay lại
-      </button>
-      <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h2 class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
-              <i data-lucide="wallet" class="w-5 h-5 text-cyan-400"></i> Nạp Tiền Vào Ví
-            </h2>
-            <p class="text-xs text-slate-400">Chọn 1 trong 2 cách nạp bên dưới để hiển thị form tương ứng</p>
-          </div>
-          <a href="https://discord.gg/YmrYuvKDj" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-indigo-600/20 hover:bg-indigo-600/35 border border-indigo-500/40 text-indigo-200 px-3 py-1.5 rounded-xl text-xs font-bold transition">
-            <i data-lucide="message-square" class="w-3.5 h-3.5"></i> Hỗ trợ Discord: discord.gg/YmrYuvKDj
-          </a>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <button id="btn-choose-method-1" type="button" onclick="selectTopupMethod('bank')" class="p-3.5 rounded-2xl border-2 border-cyan-500 bg-cyan-500/15 text-left transition">
-            <div class="flex items-center justify-between">
-              <span class="text-xs sm:text-sm font-black text-cyan-300">Cách 1: Ngân Hàng</span>
-              <i data-lucide="landmark" class="w-4 h-4 text-cyan-400"></i>
-            </div>
-            <p class="text-[11px] text-slate-300 mt-1">Chọn số tiền → hiện mã → ghi Gmail + mã trên ngân hàng</p>
-          </button>
-
-          <button id="btn-choose-method-2" type="button" onclick="selectTopupMethod('card')" class="p-3.5 rounded-2xl border border-slate-700 bg-slate-900/80 hover:border-purple-500/60 text-left transition">
-            <div class="flex items-center justify-between">
-              <span class="text-xs sm:text-sm font-black text-white">Cách 2: Nạp Card</span>
-              <i data-lucide="credit-card" class="w-4 h-4 text-purple-400"></i>
-            </div>
-            <p class="text-[11px] text-slate-400 mt-1">Chọn số tiền → chọn loại card → nhập seri & mã thẻ</p>
-          </button>
-        </div>
-
-        <div id="topup-panel-bank" class="bg-slate-950/80 border border-cyan-500/30 rounded-2xl p-4 sm:p-5 space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm sm:text-base font-black text-cyan-300">Cách 1: Nạp Qua Ngân Hàng</h3>
-            <span class="text-[11px] bg-cyan-500/15 text-cyan-300 px-2.5 py-1 rounded-lg font-bold">Ghi Gmail + Mã trên ngân hàng</span>
-          </div>
-
-          <div>
-            <div class="text-xs text-slate-300 font-semibold mb-2">1. Chọn số tiền cần nạp:</div>
-            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
-              <button type="button" onclick="selectBankAmount(20000, this)" class="bank-amt-btn bg-slate-900 border border-slate-700 hover:border-cyan-400 py-2 px-2 rounded-xl font-mono text-xs font-bold text-white transition">20.000đ</button>
-              <button type="button" onclick="selectBankAmount(50000, this)" class="bank-amt-btn bg-cyan-500/15 border-2 border-cyan-500 py-2 px-2 rounded-xl font-mono text-xs font-black text-cyan-300 transition">50.000đ</button>
-              <button type="button" onclick="selectBankAmount(100000, this)" class="bank-amt-btn bg-slate-900 border border-slate-700 hover:border-cyan-400 py-2 px-2 rounded-xl font-mono text-xs font-bold text-white transition">100.000đ</button>
-              <button type="button" onclick="selectBankAmount(200000, this)" class="bank-amt-btn bg-slate-900 border border-slate-700 hover:border-cyan-400 py-2 px-2 rounded-xl font-mono text-xs font-bold text-white transition">200.000đ</button>
-              <button type="button" onclick="selectBankAmount(500000, this)" class="bank-amt-btn bg-slate-900 border border-slate-700 hover:border-cyan-400 py-2 px-2 rounded-xl font-mono text-xs font-bold text-white transition">500.000đ</button>
-              <button type="button" onclick="selectBankAmount(1000000, this)" class="bank-amt-btn bg-slate-900 border border-slate-700 hover:border-cyan-400 py-2 px-2 rounded-xl font-mono text-xs font-bold text-white transition">1.000.000đ</button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="text-xs text-slate-300 font-semibold block mb-1">2. Nhập Gmail của bạn:</label>
-              <input id="bank-gmail" type="email" oninput="updateBankContentBox()" placeholder="tenban@gmail.com" class="w-full bg-slate-900 border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2 text-xs text-white outline-none">
-            </div>
-            <div>
-              <label class="text-xs text-slate-300 font-semibold block mb-1">3. Mã nạp cho mức tiền <span id="bank-selected-amount-label" class="font-mono text-cyan-400">50.000đ</span>:</label>
-              <div class="flex items-center gap-2 bg-slate-900 border border-amber-500/40 rounded-xl px-3 py-2">
-                <code id="bank-generated-code" class="font-mono font-black text-xs sm:text-sm text-amber-300 flex-1">Nap50k</code>
-                <button type="button" onclick="copyText(document.getElementById('bank-generated-code').textContent)" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-cyan-300 px-2 py-0.5 rounded font-bold">Copy mã</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-[#0b1220] border border-slate-700/90 rounded-2xl p-3.5 sm:p-4 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs text-slate-400 font-medium">Nội dung (ghi y hệt trên app ngân hàng)</span>
-              <button type="button" onclick="copyText(document.getElementById('bank-note-for-bank').textContent)" class="text-[11px] bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 px-2.5 py-0.5 rounded-lg font-bold">Copy nội dung</button>
-            </div>
-            <div id="bank-note-for-bank" class="font-mono text-sm sm:text-base font-bold text-white break-all">gmail@gmail.com Nap50k</div>
-            <div class="text-[11px] text-slate-400 pt-1 border-t border-slate-800/80">
-              TK nhận: <strong class="text-white">MB Bank • 999988886666</strong> • Số tiền: <strong id="bank-summary-amt" class="font-mono text-cyan-400">50.000đ</strong> • Hỗ trợ Discord: <a href="https://discord.gg/YmrYuvKDj" target="_blank" rel="noopener noreferrer" class="text-indigo-300 underline font-bold">discord.gg/YmrYuvKDj</a>
-            </div>
-          </div>
-
-          <button type="button" onclick="submitBankDeposit()" class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black py-2.5 rounded-xl text-xs sm:text-sm transition">
-            Tôi Đã Chuyển Khoản — Kiểm Tra Cộng Tiền
-          </button>
-
-          <div id="bank-status-box" class="hidden rounded-xl p-3 text-xs space-y-1.5 border"></div>
-        </div>
-
-        <div id="topup-panel-card" class="hidden bg-slate-950/80 border border-purple-500/30 rounded-2xl p-4 sm:p-5 space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm sm:text-base font-black text-purple-300">Cách 2: Nạp Card</h3>
-            <span class="text-[11px] bg-purple-500/15 text-purple-300 px-2.5 py-1 rounded-lg font-bold">Seri + Mã thẻ</span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="text-xs text-slate-300 font-semibold block mb-1">1. Chọn số tiền (mệnh giá card):</label>
-              <select id="card-amount" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white font-bold font-mono">
-                <option value="20000">20.000đ</option>
-                <option value="50000" selected>50.000đ</option>
-                <option value="100000">100.000đ</option>
-                <option value="200000">200.000đ</option>
-                <option value="500000">500.000đ</option>
-              </select>
-            </div>
-            <div>
-              <label class="text-xs text-slate-300 font-semibold block mb-1">2. Chọn loại card:</label>
-              <select id="card-telco" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white font-bold">
-                <option value="Viettel">Viettel</option>
-                <option value="Mobifone">Mobifone</option>
-                <option value="Vinaphone">Vinaphone</option>
-                <option value="Garena">Garena</option>
-                <option value="Zing">Zing</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="text-xs text-slate-300 font-semibold block mb-1">3. Nhập Seri card:</label>
-              <input id="card-serial" type="text" placeholder="Nhập số seri thẻ" class="w-full bg-slate-900 border border-slate-700 focus:border-purple-400 rounded-xl px-3 py-2.5 text-xs text-white font-mono outline-none">
-            </div>
-            <div>
-              <label class="text-xs text-slate-300 font-semibold block mb-1">4. Nhập Mã thẻ:</label>
-              <input id="card-pin" type="text" placeholder="Nhập mã thẻ cào" class="w-full bg-slate-900 border border-slate-700 focus:border-purple-400 rounded-xl px-3 py-2.5 text-xs text-white font-mono outline-none">
-            </div>
-          </div>
-
-          <button type="button" onclick="submitScratchCard()" class="w-full bg-gradient-to-r from-purple-600 to-cyan-500 hover:opacity-95 text-white font-extrabold py-2.5 rounded-xl text-xs sm:text-sm shadow-lg transition">
-            Gửi Card Ngay
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- QUẢN TRỊ ADMIN (CHỈ HIỆN CHO hc3321515@gmail.com) -->
-    <section id="sec-admin" class="app-section hidden space-y-5">
-      <button type="button" onclick="switchSection('home')" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold transition">
-        ← Quay lại
-      </button>
-      <div class="bg-cardbg border border-amber-500/40 rounded-2xl p-4 sm:p-6 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
-          <div>
-            <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">ADMIN PANEL</span>
-            <h2 class="text-lg sm:text-xl font-black text-white mt-1">Đăng Acc & Tạo Code Quà Tặng</h2>
-          </div>
-          <span class="text-xs font-mono text-emerald-400">Admin: hc3321515@gmail.com</span>
-        </div>
-
-        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 space-y-3">
-          <div class="text-xs font-extrabold text-cyan-300 uppercase">1. Đăng Acc Lên Kho</div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <select id="adm-acc-kind" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white">
-              <option value="BUY">Bán acc (BUY)</option>
-              <option value="RENT">Thuê acc theo giờ (RENT)</option>
-              <option value="FREE_HIDDEN">Free acc ẩn random (FREE_HIDDEN)</option>
-            </select>
-            <select id="adm-acc-game" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white">
-              <option value="Roblox">Roblox</option>
-              <option value="Liên Quân">Liên Quân</option>
-              <option value="Valorant">Valorant</option>
-              <option value="Steam">Steam</option>
-            </select>
-            <input id="adm-acc-price" type="number" placeholder="Giá bán hoặc Giá/giờ (VD: 150000)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
-          </div>
-          <input id="adm-acc-title" type="text" placeholder="Tiêu đề acc (VD: Blox Fruits Max Lv + Kitsune VV)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <input id="adm-acc-user" type="text" placeholder="Tài khoản game" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
-            <input id="adm-acc-pass" type="text" placeholder="Mật khẩu game" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
-            <input id="adm-acc-cookie" type="text" placeholder="Cookie (nếu có)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
-          </div>
-          <button type="button" onclick="adminCreateAccount()" class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black py-2.5 rounded-xl text-xs sm:text-sm transition">
-            Đăng Acc Lên Kho
-          </button>
-        </div>
-
-        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 space-y-3">
-          <div class="text-xs font-extrabold text-emerald-300 uppercase">2. Tạo Code (Voucher / Lượt Quay / Money)</div>
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
-            <input id="adm-code-name" type="text" placeholder="Mã code (VD: VIPMONEY50)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono uppercase">
-            <select id="adm-code-reward-type" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white">
-              <option value="free_spin">Lượt quay Free Acc</option>
-              <option value="wheel_spin">Lượt quay Vòng quay</option>
-              <option value="money">Money (tiền cộng ví)</option>
-              <option value="voucher_percent">Voucher giảm %</option>
-              <option value="voucher_fixed">Voucher giảm tiền</option>
-            </select>
-            <input id="adm-code-spins" type="number" min="1" value="2" placeholder="Giá trị (lượt / % / đ)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
-            <input id="adm-code-max" type="number" min="1" value="100" placeholder="Giới hạn lượt dùng" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
-          </div>
-          <button type="button" onclick="adminCreateFreeCode()" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-2.5 rounded-xl text-xs sm:text-sm transition">
-            Tạo Code Quà Tặng
-          </button>
-          <div id="adm-codes-list" class="space-y-1.5 pt-2"></div>
-        </div>
-
-        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 space-y-2.5">
-          <div class="text-xs font-extrabold text-amber-300 uppercase">3. Danh Sách Acc Đang Có Trên Hệ Thống</div>
-          <div id="adm-accounts-list" class="space-y-2 max-h-72 overflow-y-auto"></div>
-        </div>
-      </div>
-    </section>
-
+    </aside>
   </main>
 
-  <!-- QUẢNG CÁO Ở CUỐI WEB -->
-  <footer class="max-w-7xl w-full mx-auto px-3 sm:px-5 pt-4 pb-2 flex flex-col items-center justify-center gap-1.5">
-    <span class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Quảng cáo</span>
-    <div class="w-[320px] h-[50px] flex items-center justify-center overflow-hidden rounded-lg bg-slate-900/60 border border-slate-800/80">
-      <script>
-        atOptions = {
-          'key' : '313f6ae32e557fd46d9a8fa587025482',
-          'format' : 'iframe',
-          'height' : 50,
-          'width' : 320,
-          'params' : {}
-        };
-      </script>
-      <script data-cfasync="false" src="https://bauval.org/22/313f6ae32e557fd46d9a8fa587025482"></script>
-    </div>
-  </footer>
-
-  <!-- MODAL -->
-  <div id="action-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-4 sm:p-5 space-y-4 shadow-2xl">
-      <div class="flex items-start justify-between gap-2">
-        <div>
-          <span id="modal-badge" class="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300">XÁC NHẬN</span>
-          <h3 id="modal-title" class="text-base sm:text-lg font-black text-white mt-1">Tên sản phẩm</h3>
-        </div>
-        <button onclick="closeModal()" class="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
+  <!-- Result Modal -->
+  <div id="resultModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-slate-900 border border-amber-400/40 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-400/15 text-amber-300 flex items-center justify-center text-2xl mb-3">
+        <i class="fa-solid fa-gift"></i>
       </div>
-      <div id="modal-body" class="space-y-3 text-xs"></div>
-      <div class="grid grid-cols-2 gap-2.5 pt-2">
-        <button onclick="closeModal()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-2.5 rounded-xl text-xs">Hủy bỏ</button>
-        <button id="modal-confirm-btn" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black py-2.5 rounded-xl text-xs shadow-lg">Xác nhận</button>
-      </div>
+      <h3 class="font-extrabold text-lg text-white">Kết Quả Vòng Quay</h3>
+      <p id="modalRewardText" class="mt-2 text-amber-300 font-bold text-base"></p>
+      <p id="modalSubText" class="mt-1 text-xs text-slate-400"></p>
+      <button
+        type="button"
+        onclick="closeResultModal()"
+        class="mt-5 w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm cursor-pointer"
+      >
+        Đóng lại
+      </button>
     </div>
   </div>
-
-  <!-- TOAST -->
-  <div id="toast" class="fixed bottom-16 md:bottom-6 right-4 z-50 hidden max-w-xs bg-slate-900 border border-cyan-500/60 text-white px-4 py-3 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2.5">
-    <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 shrink-0"></i>
-    <span id="toast-msg">Thành công!</span>
-  </div>
-
-  <!-- MOBILE BOTTOM NAV -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 glass border-t border-slate-800 grid grid-cols-5 py-1.5 px-1">
-    <button onclick="switchSection('home')" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-white">
-      <i data-lucide="home" class="w-4 h-4"></i> Trang chủ
-    </button>
-    <button onclick="switchSection('buy')" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-cyan-400">
-      <i data-lucide="shopping-bag" class="w-4 h-4"></i> Mua acc
-    </button>
-    <button onclick="switchSection('rent')" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-purple-400">
-      <i data-lucide="clock" class="w-4 h-4"></i> Thuê acc
-    </button>
-    <button onclick="switchSection('free')" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-emerald-400">
-      <i data-lucide="gift" class="w-4 h-4"></i> Free acc
-    </button>
-    <button onclick="switchSection('profile')" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-indigo-400">
-      <i data-lucide="user" class="w-4 h-4"></i> Tài khoản
-    </button>
-  </nav>
 
   <script>
-    const ADMIN_EMAIL = 'hc3321515@gmail.com';
-    const DISCORD_SUPPORT_HANDLE = 'discord.gg/YmrYuvKDj';
-    const DISCORD_SUPPORT_URL = 'https://discord.gg/YmrYuvKDj';
-    const BANK_CODE_BY_AMOUNT = {
-      20000: 'Nap20k',
-      50000: 'Nap50k',
-      100000: 'Nap100k',
-      200000: 'Nap200k',
-      500000: 'Nap500k',
-      1000000: 'Nap1000k'
+    const STORAGE_KEYS = {
+      spins: 'mct_voucher_spins_v1',
+      usedCodes: 'mct_voucher_used_codes_v1',
+      history: 'mct_voucher_history_v1',
     };
 
-    let selectedBankAmount = 50000;
-    let dbAccounts = [];
-    let dbFreeCodes = [];
-
-    // Hỗ trợ code tặng: free_spin (lượt quay free acc), wheel_spin (lượt vòng quay), money (tiền ví), voucher_percent, voucher_fixed
-    const GIFT_CODES = {
-      'ADMINFREE': { type: 'free_spin', value: 2, label: '+2 lượt quay Free Acc' },
-      'MINHFREE': { type: 'free_spin', value: 3, label: '+3 lượt quay Free Acc' },
-      'VIPFREE2026': { type: 'free_spin', value: 5, label: '+5 lượt quay Free Acc' },
-      'SPIN3': { type: 'wheel_spin', value: 3, label: '+3 lượt Vòng quay' },
-      'MONEY10K': { type: 'money', value: 10000, label: '+10.000đ vào ví' },
-      'MONEY20K': { type: 'money', value: 20000, label: '+20.000đ vào ví' },
-      'VOUCHER20': { type: 'voucher_percent', value: 20, label: 'Voucher Giảm 20%' },
-      'VOUCHER50': { type: 'voucher_percent', value: 50, label: 'Voucher Giảm 50%' },
-      'GIAM15K': { type: 'voucher_fixed', value: 15000, label: 'Voucher Giảm 15.000đ' }
+    // Cấu hình các code hợp lệ & bảng tỉ lệ hên xui nhận lượt quay khi nhập code
+    // each outcome: { spins: số lượt nhận được, weight: trọng số hên xui }
+    const VALID_CODES = {
+      MINHCAYTHUE: [
+        { spins: 0, weight: 35, label: 'Trượt lượt (0 lượt)' },
+        { spins: 1, weight: 50, label: '+1 lượt quay' },
+        { spins: 2, weight: 15, label: '+2 lượt quay' },
+      ],
+      LUCKY2026: [
+        { spins: 0, weight: 25, label: 'Chúc may mắn lần sau (0 lượt)' },
+        { spins: 1, weight: 55, label: '+1 lượt quay' },
+        { spins: 2, weight: 20, label: '+2 lượt quay' },
+      ],
+      VIPVOUCHER: [
+        { spins: 0, weight: 15, label: 'Hụt mất rồi (0 lượt)' },
+        { spins: 1, weight: 50, label: '+1 lượt quay' },
+        { spins: 3, weight: 35, label: '+3 lượt quay VIP' },
+      ],
     };
 
-    const DEFAULT_ACC_IMG = 'https://images.unsplash.com/photo-1614680376593-902f74cf0d41?w=500&q=80';
-
-    const BOOST_SERVICES = [
-      { id: 'BST01', game: 'Roblox', title: 'Up Tộc V4 Full Gear (Bao A-Z)', price: 70000, time: '2 - 4 Giờ', desc: 'Tìm đảo bí ẩn, gạt cần, đi ải Up Full 5 Gear.' },
-      { id: 'BST02', game: 'Roblox', title: 'Cày Level 1 → Max 2550 + Godhuman', price: 60000, time: '6 - 12 Giờ', desc: 'Tặng kèm Beli + Điểm F + Mastery 600.' },
-      { id: 'BST03', game: 'Roblox', title: 'Lấy Song Kiếm Oden (CDK) + Soul Guitar', price: 50000, time: '2 - 3 Giờ', desc: 'Làm full nhiệm vụ Tushita, Yama & Soul Guitar.' },
-      { id: 'BST04', game: 'Liên Quân', title: 'Kéo Rank Tinh Anh → Cao Thủ', price: 90000, time: 'Trong ngày', desc: 'Cày tay 100%, không hack/tool.' }
+    // Các ô phần thưởng trên vòng quay voucher
+    const PRIZES = [
+      { label: 'Voucher 10K', color: '#1e293b', textColor: '#f8fafc', codeHint: 'MCT10K' },
+      { label: 'Chúc May Mắn', color: '#334155', textColor: '#cbd5e1', codeHint: null },
+      { label: 'Voucher 20K', color: '#7c2d12', textColor: '#fed7aa', codeHint: 'MCT20K' },
+      { label: '+1 Lượt Quay', color: '#065f46', textColor: '#a7f3d0', codeHint: 'BONUS_SPIN' },
+      { label: 'Voucher 50K', color: '#4c1d95', textColor: '#ddd6fe', codeHint: 'MCT50K' },
+      { label: 'Giảm 15% Cày', color: '#0369a1', textColor: '#bae6fd', codeHint: 'SALE15' },
     ];
 
-    const WHEEL_PRIZES = [
-      { label: 'Giảm 50%', type: 'percent', value: 50, color: '#ef4444' },
-      { label: 'Cộng 10K', type: 'cash', value: 10000, color: '#06b6d4' },
-      { label: 'Giảm 20%', type: 'percent', value: 20, color: '#8b5cf6' },
-      { label: 'Giảm 15K', type: 'fixed', value: 15000, color: '#10b981' },
-      { label: 'Giảm 30%', type: 'percent', value: 30, color: '#f59e0b' },
-      { label: 'Cộng 20K', type: 'cash', value: 20000, color: '#3b82f6' },
-      { label: 'Giảm 10%', type: 'percent', value: 10, color: '#ec4899' },
-      { label: 'Giảm 25K', type: 'fixed', value: 25000, color: '#14b8a6' }
-    ];
+    // Luôn khởi tạo 0 lượt quay (không tặng 3 lượt mặc định)
+    let spins = Number(localStorage.getItem(STORAGE_KEYS.spins) || 0);
+    if (!Number.isFinite(spins) || spins < 0) spins = 0;
 
-    function getBuyAccounts() {
-      return dbAccounts
-        .filter(a => a.kind === 'BUY')
-        .map(a => ({
-          id: 'DB_' + a.id,
-          dbId: a.id,
-          game: a.game,
-          title: a.title,
-          price: Number(a.price || 0),
-          oldPrice: Number(a.old_price || Math.round((a.price || 0) * 1.3)),
-          badge: a.badge || 'MỚI',
-          specs: Array.isArray(a.specs) && a.specs.length ? a.specs : [a.game, 'Trắng TT'],
-          img: a.img || DEFAULT_ACC_IMG,
-          user: a.account_user,
-          pass: a.account_pass,
-          note: a.note || 'Giao tự động'
-        }));
-    }
+    let usedCodes = JSON.parse(localStorage.getItem(STORAGE_KEYS.usedCodes) || '[]');
+    let history = JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || '[]');
+    let isSpinning = false;
+    let currentRotation = 0;
 
-    function getRentAccounts() {
-      return dbAccounts
-        .filter(a => a.kind === 'RENT')
-        .map(a => ({
-          id: 'DB_' + a.id,
-          dbId: a.id,
-          game: a.game,
-          title: a.title,
-          ratePerHour: Number(a.rate_per_hour || 8000),
-          badge: a.badge || 'MỚI',
-          specs: Array.isArray(a.specs) && a.specs.length ? a.specs : [a.game, 'Có Cookie'],
-          img: a.img || DEFAULT_ACC_IMG,
-          user: a.account_user,
-          pass: a.account_pass,
-          cookie: a.account_cookie || ''
-        }));
-    }
-
-    function getFreePool() {
-      return dbAccounts
-        .filter(a => a.kind === 'FREE_HIDDEN')
-        .map(a => ({
-          id: 'DB_' + a.id,
-          dbId: a.id,
-          game: a.game,
-          title: a.title,
-          desc: a.note || 'Tài khoản random từ kho ẩn',
-          user: a.account_user,
-          pass: a.account_pass
-        }));
-    }
-
-    function makeDefaultState(username = 'MinhGamer') {
-      return {
-        username,
-        balance: 0,
-        totalTopup: 0,
-        freeSpins: 3,
-        hiddenFreeSpins: 0,
-        usedAdminCodes: [],
-        usedBankCodes: [],
-        unlockedFreePool: [],
-        inventory: [],
-        vouchers: [{ id: 'VC-MINH20', label: 'Giảm 20% Đơn Đầu', type: 'percent', value: 20 }],
-        history: [{ time: 'Hôm nay', text: 'Khởi tạo tài khoản Minh Cày Thuê (Số dư: 0đ)', amount: '0đ', positive: true }]
-      };
-    }
-
-    let state = makeDefaultState();
-    let currentUser = null;
-    let isSyncingCloud = false;
-
-    function isAdminLoggedIn() {
-      return Boolean(currentUser && currentUser.email && currentUser.email.toLowerCase() === ADMIN_EMAIL);
-    }
-
-    function normalizeState(raw, fallbackName = 'MinhGamer') {
-      const base = makeDefaultState(fallbackName);
-      if (!raw || typeof raw !== 'object') return base;
-      return {
-        username: typeof raw.username === 'string' && raw.username.trim() ? raw.username.trim() : base.username,
-        balance: Number(raw.balance ?? 0),
-        totalTopup: Number(raw.totalTopup ?? 0),
-        freeSpins: Number(raw.freeSpins ?? 3),
-        hiddenFreeSpins: Number(raw.hiddenFreeSpins ?? 0),
-        usedAdminCodes: Array.isArray(raw.usedAdminCodes) ? raw.usedAdminCodes : [],
-        usedBankCodes: Array.isArray(raw.usedBankCodes) ? raw.usedBankCodes : [],
-        unlockedFreePool: Array.isArray(raw.unlockedFreePool) ? raw.unlockedFreePool : [],
-        inventory: Array.isArray(raw.inventory) ? raw.inventory : [],
-        vouchers: Array.isArray(raw.vouchers) ? raw.vouchers : base.vouchers,
-        history: Array.isArray(raw.history) && raw.history.length > 0 ? raw.history : base.history
-      };
-    }
-
-    async function pushAccountDataToSupabase() {
-      if (!currentUser || isSyncingCloud) return;
-      const payload = {
-        username: state.username,
-        balance: Number(state.balance || 0),
-        free_spins: Number(state.freeSpins || 0),
-        hidden_free_spins: Number(state.hiddenFreeSpins || 0),
-        user_data: {
-          username: state.username,
-          balance: Number(state.balance || 0),
-          totalTopup: Number(state.totalTopup || 0),
-          freeSpins: Number(state.freeSpins || 0),
-          hiddenFreeSpins: Number(state.hiddenFreeSpins || 0),
-          usedAdminCodes: state.usedAdminCodes,
-          usedBankCodes: state.usedBankCodes,
-          unlockedFreePool: state.unlockedFreePool,
-          inventory: state.inventory,
-          vouchers: state.vouchers,
-          history: state.history
-        }
-      };
-
-      const { error } = await sb
-        .from('profiles')
-        .update(payload)
-        .eq('id', currentUser.id);
-
-      if (error) {
-        console.warn('Lỗi đồng bộ hồ sơ:', error.message);
-      }
-    }
+    const canvas = document.getElementById('wheelCanvas');
+    const ctx = canvas.getContext('2d');
 
     function saveState() {
-      if (currentUser) {
-        pushAccountDataToSupabase();
-      }
-      updateUI();
+      localStorage.setItem(STORAGE_KEYS.spins, String(spins));
+      localStorage.setItem(STORAGE_KEYS.usedCodes, JSON.stringify(usedCodes));
+      localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(history));
     }
 
-    const fmtMoney = (n) => Number(n).toLocaleString('vi-VN') + 'đ';
-
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      toast.classList.remove('hidden');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
-    }
-
-    function applyRewardToUser(reward, code) {
-      const type = reward.type || 'free_spin';
-      const val = Number(reward.value || 1);
-
-      if (type === 'money') {
-        state.balance += val;
-        state.history.unshift({ time: 'Vừa xong', text: `Code [${code}]: +${fmtMoney(val)}`, amount: '+' + fmtMoney(val), positive: true });
-        logTransactionSupabase('gift_code_money', val, `Code [${code}]: +${fmtMoney(val)}`);
-        return `Nhận +${fmtMoney(val)} tiền vào ví!`;
-      }
-
-      if (type === 'wheel_spin') {
-        state.freeSpins += val;
-        state.history.unshift({ time: 'Vừa xong', text: `Code [${code}]: +${val} lượt vòng quay`, amount: '0đ', positive: true });
-        return `Nhận +${val} lượt Vòng quay!`;
-      }
-
-      if (type === 'voucher_percent') {
-        state.vouchers.unshift({ id: 'VC-' + Math.floor(1000 + Math.random() * 9000), label: `Giảm ${val}% (${code})`, type: 'percent', value: val });
-        state.history.unshift({ time: 'Vừa xong', text: `Code [${code}]: Voucher giảm ${val}%`, amount: '0đ', positive: true });
-        return `Nhận Voucher giảm ${val}%!`;
-      }
-
-      if (type === 'voucher_fixed') {
-        state.vouchers.unshift({ id: 'VC-' + Math.floor(1000 + Math.random() * 9000), label: `Giảm ${fmtMoney(val)} (${code})`, type: 'fixed', value: val });
-        state.history.unshift({ time: 'Vừa xong', text: `Code [${code}]: Voucher giảm ${fmtMoney(val)}`, amount: '0đ', positive: true });
-        return `Nhận Voucher giảm ${fmtMoney(val)}!`;
-      }
-
-      state.hiddenFreeSpins += val;
-      state.history.unshift({ time: 'Vừa xong', text: `Code [${code}]: +${val} lượt quay Free Acc`, amount: '0đ', positive: true });
-      return `Nhận +${val} lượt quay Free Acc!`;
-    }
-
-    async function redeemUniversalCode() {
-      const input = document.getElementById('global-gift-code');
-      const code = input.value.trim().toUpperCase();
-      if (!code) { showToast('Vui lòng nhập mã code!'); return; }
-      if (state.usedAdminCodes.includes(code)) { showToast('Bạn đã sử dụng mã code này rồi!'); return; }
-
-      let reward = null;
-      let matchedDbCode = null;
-
-      if (currentUser) {
-        const { data: found } = await sb
-          .from('admin_free_codes')
-          .select('*')
-          .eq('code', code)
-          .maybeSingle();
-
-        if (found) {
-          if (Number(found.used_count || 0) >= Number(found.max_uses || 100)) {
-            showToast('Mã code này đã hết lượt sử dụng!');
-            return;
-          }
-          const rawSpins = Number(found.spins || 1);
-          if (code.startsWith('MONEY') || code.includes('TIEN')) {
-            reward = { type: 'money', value: rawSpins >= 1000 ? rawSpins : rawSpins * 1000 };
-          } else if (code.startsWith('SPIN') || code.startsWith('WHEEL')) {
-            reward = { type: 'wheel_spin', value: rawSpins };
-          } else if (code.startsWith('VOUCHER') || code.startsWith('SALE')) {
-            reward = { type: 'voucher_percent', value: rawSpins };
-          } else {
-            reward = { type: 'free_spin', value: rawSpins };
-          }
-          matchedDbCode = found;
-        }
-      }
-
-      if (!reward && GIFT_CODES[code]) {
-        reward = GIFT_CODES[code];
-      }
-
-      if (!reward) {
-        showToast('Mã code không hợp lệ!');
-        return;
-      }
-
-      if (matchedDbCode && currentUser) {
-        await sb
-          .from('admin_free_codes')
-          .update({ used_count: Number(matchedDbCode.used_count || 0) + 1 })
-          .eq('id', matchedDbCode.id);
-      }
-
-      state.usedAdminCodes.push(code);
-      const msg = applyRewardToUser(reward, code);
-      input.value = '';
-      saveState();
-      if (isAdminLoggedIn()) await loadAdminAndCatalogFromSupabase();
-      showToast(msg);
-    }
-
-    function selectTopupMethod(method) {
-      const btn1 = document.getElementById('btn-choose-method-1');
-      const btn2 = document.getElementById('btn-choose-method-2');
-      const panelBank = document.getElementById('topup-panel-bank');
-      const panelCard = document.getElementById('topup-panel-card');
-
-      if (method === 'bank') {
-        panelBank.classList.remove('hidden');
-        panelCard.classList.add('hidden');
-        btn1.className = 'p-3.5 rounded-2xl border-2 border-cyan-500 bg-cyan-500/15 text-left transition';
-        btn2.className = 'p-3.5 rounded-2xl border border-slate-700 bg-slate-900/80 hover:border-purple-500/60 text-left transition';
-      } else {
-        panelCard.classList.remove('hidden');
-        panelBank.classList.add('hidden');
-        btn2.className = 'p-3.5 rounded-2xl border-2 border-purple-500 bg-purple-500/15 text-left transition';
-        btn1.className = 'p-3.5 rounded-2xl border border-slate-700 bg-slate-900/80 hover:border-cyan-500/60 text-left transition';
-      }
-    }
-
-    function selectBankAmount(amount, btnEl) {
-      selectedBankAmount = amount;
-      document.querySelectorAll('.bank-amt-btn').forEach(b => {
-        b.className = 'bank-amt-btn bg-slate-900 border border-slate-700 hover:border-cyan-400 py-2 px-2 rounded-xl font-mono text-xs font-bold text-white transition';
-      });
-      if (btnEl) {
-        btnEl.className = 'bank-amt-btn bg-cyan-500/15 border-2 border-cyan-500 py-2 px-2 rounded-xl font-mono text-xs font-black text-cyan-300 transition';
-      }
-      document.getElementById('bank-selected-amount-label').textContent = fmtMoney(amount);
-      document.getElementById('bank-summary-amt').textContent = fmtMoney(amount);
-      document.getElementById('bank-generated-code').textContent = BANK_CODE_BY_AMOUNT[amount] || ('Nap' + Math.round(amount / 1000) + 'k');
-      updateBankContentBox();
-    }
-
-    function updateBankContentBox() {
-      const gmail = document.getElementById('bank-gmail').value.trim() || 'gmail@gmail.com';
-      const code = document.getElementById('bank-generated-code').textContent;
-      document.getElementById('bank-note-for-bank').textContent = `${gmail} ${code}`;
-    }
-
-    function setAuthMode(mode) {
-      const loginTab = document.getElementById('tab-auth-login');
-      const regTab = document.getElementById('tab-auth-register');
-      const loginBox = document.getElementById('form-login-box');
-      const regBox = document.getElementById('form-register-box');
-
-      if (mode === 'login') {
-        loginTab.className = 'py-2 rounded-lg text-xs font-black bg-cyan-500 text-slate-950 transition';
-        regTab.className = 'py-2 rounded-lg text-xs font-black text-slate-300 hover:text-white transition';
-        loginBox.classList.remove('hidden');
-        regBox.classList.add('hidden');
-      } else {
-        regTab.className = 'py-2 rounded-lg text-xs font-black bg-purple-600 text-white transition';
-        loginTab.className = 'py-2 rounded-lg text-xs font-black text-slate-300 hover:text-white transition';
-        regBox.classList.remove('hidden');
-        loginBox.classList.add('hidden');
-      }
-    }
-
-    async function loadAdminAndCatalogFromSupabase() {
-      const { data: accs } = await sb
-        .from('game_accounts')
-        .select('*')
-        .eq('is_available', true)
-        .order('created_at', { ascending: false });
-
-      dbAccounts = Array.isArray(accs) ? accs : [];
-
-      if (currentUser && isAdminLoggedIn()) {
-        const { data: codes } = await sb
-          .from('admin_free_codes')
-          .select('*')
-          .order('created_at', { ascending: false });
-        dbFreeCodes = Array.isArray(codes) ? codes : [];
-      } else {
-        dbFreeCodes = [];
-      }
-
-      renderBuyGrid();
-      renderRentGrid();
-      renderAdminPanel();
-      updateUI();
-    }
-
-    async function syncProfileFromSupabase(user) {
-      if (!user) {
-        currentUser = null;
-        state = makeDefaultState();
-        updateUI();
-        await loadAdminAndCatalogFromSupabase();
-        return;
-      }
-
-      isSyncingCloud = true;
-      currentUser = user;
-
-      const gmailInput = document.getElementById('bank-gmail');
-      if (gmailInput) {
-        gmailInput.value = user.email || '';
-        updateBankContentBox();
-      }
-
-      const { data, error } = await sb
-        .from('profiles')
-        .select('id, username, balance, free_spins, hidden_free_spins, user_data')
-        .eq('id', user.id)
-        .maybeSingle();
-
-      const fallbackName =
-        data?.username ||
-        user.user_metadata?.username ||
-        (user.email ? user.email.split('@')[0] : 'MinhGamer');
-
-      const cloudData = (data?.user_data && Object.keys(data.user_data).length > 0) ? data.user_data : null;
-
-      state = normalizeState(cloudData, fallbackName);
-      if (data && typeof data.balance !== 'undefined') {
-        state.balance = Number(data.balance ?? state.balance);
-      }
-      if (data && typeof data.free_spins !== 'undefined') {
-        state.freeSpins = Number(data.free_spins ?? state.freeSpins);
-      }
-      if (data && typeof data.hidden_free_spins !== 'undefined') {
-        state.hiddenFreeSpins = Number(data.hidden_free_spins ?? state.hiddenFreeSpins);
-      }
-
-      isSyncingCloud = false;
-
-      if (!error && data && (!data.user_data || Object.keys(data.user_data).length === 0)) {
-        await pushAccountDataToSupabase();
-      }
-
-      updateUI();
-      await loadAdminAndCatalogFromSupabase();
-    }
-
-    async function logTransactionSupabase(type, amount, description) {
-      if (!currentUser) return;
-      try {
-        await sb.from('transactions').insert({
-          user_id: currentUser.id,
-          type,
-          amount,
-          description
-        });
-      } catch (_) {}
-    }
-
-    async function loginSupabase() {
-      const email = document.getElementById('login-email').value.trim();
-      const password = document.getElementById('login-password').value;
-      if (!email || !password) { showToast('Nhập đầy đủ Email và Mật khẩu!'); return; }
-      const { data, error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) { showToast('Đăng nhập thất bại: ' + error.message); return; }
-      await syncProfileFromSupabase(data.user);
-      showToast('Đăng nhập thành công!');
-    }
-
-    async function signupSupabase() {
-      const username = document.getElementById('reg-username').value.trim() || ('minh_' + Math.floor(1000 + Math.random() * 9000));
-      const email = document.getElementById('reg-email').value.trim();
-      const password = document.getElementById('reg-password').value;
-      if (!email || password.length < 6) { showToast('Nhập Email và mật khẩu tối thiểu 6 ký tự!'); return; }
-      const { data, error } = await sb.auth.signUp({
-        email,
-        password,
-        options: { data: { username } }
-      });
-      if (error) { showToast('Đăng ký thất bại: ' + error.message); return; }
-      if (data.user) {
-        currentUser = data.user;
-        state = makeDefaultState(username);
-        saveState();
-        await syncProfileFromSupabase(data.user);
-      }
-      showToast('Đăng ký thành công! Số dư khởi tạo: 0đ.');
-    }
-
-    async function logoutSupabase() {
-      await pushAccountDataToSupabase();
-      await sb.auth.signOut();
-      currentUser = null;
-      state = makeDefaultState();
-      switchSection('home');
-      updateUI();
-      await loadAdminAndCatalogFromSupabase();
-      showToast('Đã đăng xuất.');
-    }
-
-    function submitBankDeposit() {
-      const gmail = document.getElementById('bank-gmail').value.trim().toLowerCase();
-      const expectedCode = BANK_CODE_BY_AMOUNT[selectedBankAmount] || ('Nap' + Math.round(selectedBankAmount / 1000) + 'k');
-      const box = document.getElementById('bank-status-box');
-
-      const emailValid = /^[^\s@]+@gmail\.com$/i.test(gmail);
-      const sessionMismatch = currentUser && currentUser.email && currentUser.email.toLowerCase() !== gmail;
-      const alreadyUsed = state.usedBankCodes.includes(expectedCode);
-
-      if (!emailValid || sessionMismatch || alreadyUsed) {
-        box.classList.remove('hidden');
-        box.className = 'rounded-xl p-3 text-xs space-y-1.5 border border-rose-500/40 bg-rose-950/40 text-rose-200';
-        const reason = !emailValid
-          ? 'Gmail chưa hợp lệ hoặc chưa đúng định dạng @gmail.com.'
-          : sessionMismatch
-            ? `Gmail (${gmail}) không khớp tài khoản đang đăng nhập (${currentUser.email}).`
-            : `Mã nạp ${expectedCode} đã được dùng trước đó.`;
-
-        box.innerHTML = `
-          <div class="font-black text-rose-300">❌ Không tự cộng tiền vào tài khoản</div>
-          <div>${reason} Nếu ghi sai Gmail hoặc mã trên ngân hàng, vui lòng vào Discord <strong class="text-white">${DISCORD_SUPPORT_HANDLE}</strong> hỗ trợ.</div>
-          <a href="${DISCORD_SUPPORT_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-cyan-300 font-extrabold underline pt-1">Vào Discord hỗ trợ (${DISCORD_SUPPORT_HANDLE}) →</a>
-        `;
-        showToast('Chưa khớp Gmail hoặc mã nạp — vào Discord hỗ trợ!');
-        return;
-      }
-
-      state.usedBankCodes.push(expectedCode);
-      state.balance += selectedBankAmount;
-      state.totalTopup += selectedBankAmount;
-      state.history.unshift({
-        time: 'Vừa xong',
-        text: `Nạp ngân hàng [${gmail}] - ${expectedCode}`,
-        amount: '+' + fmtMoney(selectedBankAmount),
-        positive: true
-      });
-      saveState();
-      logTransactionSupabase('bank_deposit', selectedBankAmount, `Nạp ngân hàng [${gmail}] - ${expectedCode}`);
-
-      box.classList.remove('hidden');
-      box.className = 'rounded-xl p-3 text-xs space-y-1 border border-emerald-500/40 bg-emerald-950/40 text-emerald-200';
-      box.innerHTML = `<div class="font-black text-emerald-300">✅ Đã xác nhận [${gmail} ${expectedCode}] — Cộng ${fmtMoney(selectedBankAmount)}!</div>`;
-      showToast(`Đã cộng ${fmtMoney(selectedBankAmount)} vào tài khoản!`);
-    }
-
-    function submitScratchCard() {
-      const amount = Number(document.getElementById('card-amount').value);
-      const telco = document.getElementById('card-telco').value;
-      const serial = document.getElementById('card-serial').value.trim();
-      const pin = document.getElementById('card-pin').value.trim();
-      if (serial.length < 5 || pin.length < 5) { showToast('Nhập đầy đủ Seri & Mã thẻ card!'); return; }
-      state.balance += amount;
-      state.totalTopup += amount;
-      state.history.unshift({
-        time: 'Vừa xong',
-        text: `Nạp card ${telco} (${fmtMoney(amount)})`,
-        amount: '+' + fmtMoney(amount),
-        positive: true
-      });
-      document.getElementById('card-serial').value = '';
-      document.getElementById('card-pin').value = '';
-      saveState();
-      logTransactionSupabase('topup_card', amount, `Nạp card ${telco} (${fmtMoney(amount)})`);
-      showToast(`Nạp card ${telco} thành công +${fmtMoney(amount)}!`);
-    }
-
-    function switchSection(sec) {
-      if (sec === 'admin' && !isAdminLoggedIn()) {
-        showToast('Chỉ tài khoản Admin hc3321515@gmail.com mới truy cập được!');
-        return;
-      }
-      document.querySelectorAll('.app-section').forEach(el => el.classList.add('hidden'));
-      document.getElementById('sec-' + sec)?.classList.remove('hidden');
-      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.nav === sec));
-      if (sec === 'wheel') drawWheel();
-      if (sec === 'admin') renderAdminPanel();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function rollHiddenFreeAcc() {
-      if (state.hiddenFreeSpins <= 0) {
-        showToast('Bạn chưa có lượt quay random ẩn! Hãy nhập mã code ở ô trên cùng.');
-        return;
-      }
-      const pool = getFreePool();
-      if (pool.length === 0) {
-        showToast('Kho Acc Free ẩn đang trống!');
-        return;
-      }
-      state.hiddenFreeSpins -= 1;
-      const picked = pool[Math.floor(Math.random() * pool.length)];
-      const item = {
-        uid: 'FREE-RND-' + Date.now(),
-        kind: 'FREE',
-        game: picked.game,
-        title: picked.title,
-        user: picked.user,
-        pass: picked.pass
-      };
-      state.unlockedFreePool.unshift(item);
-      state.inventory.unshift(item);
-      state.history.unshift({ time: 'Vừa xong', text: `Quay random Free Acc: ${picked.title}`, amount: '0đ', positive: true });
-      saveState();
-      logTransactionSupabase('free_random', 0, `Quay random Free Acc: ${picked.title}`);
-
-      const resBox = document.getElementById('rolled-free-result');
-      resBox.classList.remove('hidden');
-      resBox.innerHTML = `
-        <div class="font-black text-emerald-300">🎉 Bạn quay trúng: ${picked.title} (${picked.game})</div>
-        <div class="font-mono text-white">TK: <strong>${picked.user}</strong> | MK: <strong class="text-cyan-300">${picked.pass}</strong></div>
-        <div class="text-[11px] text-slate-400">Đã lưu vào kho của tài khoản.</div>
-      `;
-      showToast(`Quay trúng: ${picked.title}!`);
-    }
-
-    async function adminCreateAccount() {
-      if (!isAdminLoggedIn()) { showToast('Chỉ Admin hc3321515@gmail.com mới có quyền đăng acc!'); return; }
-
-      const kind = document.getElementById('adm-acc-kind').value;
-      const game = document.getElementById('adm-acc-game').value;
-      const rawPrice = Number(document.getElementById('adm-acc-price').value || 0);
-      const title = document.getElementById('adm-acc-title').value.trim();
-      const account_user = document.getElementById('adm-acc-user').value.trim();
-      const account_pass = document.getElementById('adm-acc-pass').value.trim();
-      const account_cookie = document.getElementById('adm-acc-cookie').value.trim();
-
-      if (!title || !account_user || !account_pass) {
-        showToast('Nhập đủ Tiêu đề, Tài khoản và Mật khẩu!');
-        return;
-      }
-
-      const payload = {
-        code: 'ACC-' + Math.floor(1000 + Math.random() * 9000),
-        kind,
-        game,
-        title,
-        price: kind === 'BUY' ? rawPrice : 0,
-        old_price: kind === 'BUY' ? Math.round(rawPrice * 1.3) : 0,
-        rate_per_hour: kind === 'RENT' ? (rawPrice || 8000) : 0,
-        badge: kind === 'FREE_HIDDEN' ? 'FREE ẨN' : 'MỚI',
-        specs: [game, 'Giao tự động'],
-        account_user,
-        account_pass,
-        account_cookie,
-        created_by: currentUser.id
-      };
-
-      const { error } = await sb.from('game_accounts').insert(payload);
-      if (error) { showToast('Lỗi đăng acc: ' + error.message); return; }
-
-      document.getElementById('adm-acc-price').value = '';
-      document.getElementById('adm-acc-title').value = '';
-      document.getElementById('adm-acc-user').value = '';
-      document.getElementById('adm-acc-pass').value = '';
-      document.getElementById('adm-acc-cookie').value = '';
-      showToast('Đã đăng acc thành công!');
-      await loadAdminAndCatalogFromSupabase();
-    }
-
-    async function adminDeleteAccount(id) {
-      if (!isAdminLoggedIn()) return;
-      const { error } = await sb.from('game_accounts').delete().eq('id', id);
-      if (error) { showToast('Lỗi xóa acc: ' + error.message); return; }
-      showToast('Đã xóa acc.');
-      await loadAdminAndCatalogFromSupabase();
-    }
-
-    async function adminCreateFreeCode() {
-      if (!isAdminLoggedIn()) { showToast('Chỉ Admin mới tạo được code!'); return; }
-      let code = document.getElementById('adm-code-name').value.trim().toUpperCase();
-      const rewardType = document.getElementById('adm-code-reward-type').value;
-      const spins = Math.max(1, Number(document.getElementById('adm-code-spins').value || 1));
-      const max_uses = Math.max(1, Number(document.getElementById('adm-code-max').value || 100));
-
-      if (!code) { showToast('Nhập mã code!'); return; }
-      if (rewardType === 'money' && !code.startsWith('MONEY')) code = 'MONEY_' + code;
-      if (rewardType === 'wheel_spin' && !code.startsWith('SPIN')) code = 'SPIN_' + code;
-      if ((rewardType === 'voucher_percent' || rewardType === 'voucher_fixed') && !code.startsWith('VOUCHER')) code = 'VOUCHER_' + code;
-
-      const { error } = await sb.from('admin_free_codes').insert({
-        code,
-        spins,
-        max_uses,
-        used_count: 0,
-        created_by: currentUser.id
-      });
-
-      if (error) { showToast('Lỗi tạo code: ' + error.message); return; }
-      document.getElementById('adm-code-name').value = '';
-      showToast(`Đã tạo code ${code}!`);
-      await loadAdminAndCatalogFromSupabase();
-    }
-
-    function renderAdminPanel() {
-      const accBox = document.getElementById('adm-accounts-list');
-      const codeBox = document.getElementById('adm-codes-list');
-      if (!accBox || !codeBox) return;
-
-      accBox.innerHTML = dbAccounts.length === 0
-        ? `<div class="text-xs text-slate-500">Chưa có acc nào trong kho.</div>`
-        : dbAccounts.map(a => `
-          <div class="flex items-center justify-between gap-2 bg-slate-900 border border-slate-800 px-3 py-2 rounded-xl text-xs">
-            <div>
-              <span class="font-black text-cyan-300">[${a.kind}]</span>
-              <strong class="text-white ml-1">${a.title}</strong>
-              <div class="text-[11px] font-mono text-slate-400">TK: ${a.account_user} | MK: ${a.account_pass}</div>
-            </div>
-            <button onclick="adminDeleteAccount('${a.id}')" class="bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white px-2.5 py-1 rounded-lg font-bold">Xóa</button>
-          </div>
-        `).join('');
-
-      codeBox.innerHTML = dbFreeCodes.length === 0
-        ? `<div class="text-xs text-slate-500">Chưa có code nào được tạo.</div>`
-        : dbFreeCodes.map(c => `
-          <div class="flex items-center justify-between bg-slate-900 border border-slate-800 px-3 py-2 rounded-xl text-xs font-mono">
-            <span class="text-emerald-300 font-black">${c.code}</span>
-            <span class="text-amber-300">${c.spins}</span>
-            <span class="text-slate-400">Đã dùng: ${c.used_count}/${c.max_uses}</span>
-          </div>
-        `).join('');
-    }
-
-    function renderBuyGrid() {
-      const game = document.getElementById('buy-game-filter')?.value || 'ALL';
-      const price = document.getElementById('buy-price-filter')?.value || 'ALL';
-      const list = getBuyAccounts().filter(a => {
-        if (game !== 'ALL' && a.game !== game) return false;
-        if (price === 'UNDER100' && a.price >= 100000) return false;
-        if (price === '100TO300' && (a.price < 100000 || a.price > 300000)) return false;
-        if (price === 'OVER300' && a.price <= 300000) return false;
-        return true;
-      });
-      const grid = document.getElementById('buy-grid');
-      if (list.length === 0) {
-        grid.innerHTML = `<div class="col-span-full bg-cardbg border border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">Chưa có acc bán nào trong kho.</div>`;
-        return;
-      }
-      grid.innerHTML = list.map(acc => `
-        <div class="bg-cardbg hover:bg-cardhover border border-slate-800 hover:border-cyan-500/50 rounded-2xl overflow-hidden flex flex-col justify-between transition group">
-          <div>
-            <div class="relative h-28 sm:h-36 overflow-hidden bg-slate-900">
-              <img src="${acc.img}" alt="${acc.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300 opacity-85">
-              <span class="absolute top-2 left-2 bg-slate-950/90 border border-cyan-500/40 text-cyan-300 text-[10px] font-extrabold px-2 py-0.5 rounded-md">${acc.game}</span>
-              <span class="absolute top-2 right-2 bg-rose-500 text-white text-[9px] font-black px-1.5 py-0.5 rounded">${acc.badge}</span>
-            </div>
-            <div class="p-2.5 sm:p-3.5 space-y-2">
-              <h3 class="font-bold text-xs sm:text-sm text-white line-clamp-2 leading-snug min-h-[2.4rem]">${acc.title}</h3>
-              <div class="flex flex-wrap gap-1">
-                ${acc.specs.map(s => `<span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-300 px-1.5 py-0.5 rounded">${s}</span>`).join('')}
-              </div>
-            </div>
-          </div>
-          <div class="p-2.5 sm:p-3.5 pt-0 space-y-2">
-            <div class="border-t border-slate-800/80 pt-2">
-              <div class="text-[10px] text-slate-500 line-through font-mono">${fmtMoney(acc.oldPrice)}</div>
-              <div class="font-mono font-black text-sm sm:text-base text-cyan-400">${fmtMoney(acc.price)}</div>
-            </div>
-            <button onclick="openBuyModal('${acc.id}')" class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold py-2 rounded-xl text-xs transition">Mua Ngay</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function renderRentGrid() {
-      const game = document.getElementById('rent-game-filter')?.value || 'ALL';
-      const list = getRentAccounts().filter(a => game === 'ALL' || a.game === game);
-      const grid = document.getElementById('rent-grid');
-      if (list.length === 0) {
-        grid.innerHTML = `<div class="col-span-full bg-cardbg border border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">Chưa có acc thuê nào trong kho.</div>`;
-        return;
-      }
-      grid.innerHTML = list.map(acc => `
-        <div class="bg-cardbg hover:bg-cardhover border border-slate-800 hover:border-purple-500/50 rounded-2xl overflow-hidden flex flex-col justify-between transition group">
-          <div>
-            <div class="relative h-28 sm:h-36 overflow-hidden bg-slate-900">
-              <img src="${acc.img}" alt="${acc.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300 opacity-85">
-              <span class="absolute top-2 left-2 bg-slate-950/90 border border-purple-500/40 text-purple-300 text-[10px] font-extrabold px-2 py-0.5 rounded-md">${acc.game}</span>
-              <span class="absolute top-2 right-2 bg-purple-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded">${acc.badge}</span>
-            </div>
-            <div class="p-2.5 sm:p-3.5 space-y-2">
-              <h3 class="font-bold text-xs sm:text-sm text-white line-clamp-2 leading-snug min-h-[2.4rem]">${acc.title}</h3>
-              <div class="flex flex-wrap gap-1">
-                ${acc.specs.map(s => `<span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-300 px-1.5 py-0.5 rounded">${s}</span>`).join('')}
-              </div>
-            </div>
-          </div>
-          <div class="p-2.5 sm:p-3.5 pt-0 space-y-2">
-            <div class="flex items-baseline justify-between border-t border-slate-800/80 pt-2">
-              <span class="text-[10px] text-slate-400">Giá thuê:</span>
-              <span class="font-mono font-black text-sm sm:text-base text-purple-400">${fmtMoney(acc.ratePerHour)}<span class="text-[10px] font-normal text-slate-400">/giờ</span></span>
-            </div>
-            <button onclick="openRentModal('${acc.id}')" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-extrabold py-2 rounded-xl text-xs transition">Thuê Ngay</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function renderBoostGrid() {
-      document.getElementById('boost-grid').innerHTML = BOOST_SERVICES.map(b => `
-        <div class="bg-slate-900/90 border border-slate-800 hover:border-rose-500/50 rounded-2xl p-3 sm:p-4 flex flex-col justify-between space-y-3 transition">
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">${b.game}</span>
-              <span class="text-[10px] text-slate-400 font-semibold">${b.time}</span>
-            </div>
-            <h3 class="font-bold text-xs sm:text-sm text-white leading-snug">${b.title}</h3>
-            <p class="text-[11px] text-slate-400 line-clamp-2">${b.desc}</p>
-          </div>
-          <div class="space-y-2 pt-1 border-t border-slate-800">
-            <div class="font-mono font-black text-sm sm:text-base text-rose-400">${fmtMoney(b.price)}</div>
-            <button onclick="openBoostModal('${b.id}')" class="w-full bg-rose-600 hover:bg-rose-500 text-white font-extrabold py-2 rounded-xl text-xs transition">Đặt Cày Thuê</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function closeModal() { document.getElementById('action-modal').classList.add('hidden'); }
-
-    function openBuyModal(id) {
-      const acc = getBuyAccounts().find(a => a.id === id);
-      if (!acc) return;
-      const voucherOptions = `<option value="">-- Không dùng Voucher (${state.vouchers.length} mã) --</option>` +
-        state.vouchers.map((v, idx) => `<option value="${idx}">${v.label}</option>`).join('');
-      document.getElementById('modal-badge').textContent = 'MUA ACC';
-      document.getElementById('modal-title').textContent = acc.title;
-      document.getElementById('modal-body').innerHTML = `
-        <div class="bg-slate-950 border border-slate-800 p-3 rounded-xl space-y-1.5">
-          <div class="flex justify-between"><span class="text-slate-400">Game:</span><strong class="text-white">${acc.game}</strong></div>
-          <div class="flex justify-between"><span class="text-slate-400">Trạng thái:</span><strong class="text-emerald-400">${acc.note}</strong></div>
-          <div class="flex justify-between"><span class="text-slate-400">Giá gốc:</span><span class="font-mono text-slate-300">${fmtMoney(acc.price)}</span></div>
-        </div>
-        <div>
-          <label class="text-[11px] text-slate-400 block mb-1">Voucher:</label>
-          <select id="buy-voucher-select" onchange="recalcBuyPrice(${acc.price})" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-amber-300 font-bold">${voucherOptions}</select>
-        </div>
-        <div class="flex items-center justify-between bg-cyan-950/40 border border-cyan-500/30 px-3 py-2.5 rounded-xl">
-          <span class="font-bold text-slate-200">Thanh toán:</span>
-          <span id="buy-final-price" class="font-mono font-black text-base text-cyan-400">${fmtMoney(acc.price)}</span>
-        </div>
-      `;
-      const btn = document.getElementById('modal-confirm-btn');
-      btn.className = 'bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black py-2.5 rounded-xl text-xs shadow-lg';
-      btn.textContent = 'Thanh Toán & Nhận Acc';
-      btn.onclick = async () => {
-        const idx = document.getElementById('buy-voucher-select').value;
-        let final = acc.price;
-        if (idx !== '') {
-          const v = state.vouchers[Number(idx)];
-          final = v.type === 'percent' ? Math.max(0, Math.round(acc.price * (100 - v.value) / 100)) : Math.max(0, acc.price - v.value);
-        }
-        if (state.balance < final) { closeModal(); showToast('Số dư không đủ!'); switchSection('topup'); return; }
-        state.balance -= final;
-        if (idx !== '') state.vouchers.splice(Number(idx), 1);
-        state.inventory.unshift({ uid: 'INV-' + Date.now(), kind: 'BUY', game: acc.game, title: acc.title, user: acc.user, pass: acc.pass });
-        state.history.unshift({ time: 'Vừa xong', text: `Mua ${acc.title}`, amount: '-' + fmtMoney(final), positive: false });
-        if (acc.dbId && currentUser) {
-          await sb.from('game_accounts').update({ is_available: false }).eq('id', acc.dbId);
-          await loadAdminAndCatalogFromSupabase();
-        }
-        saveState();
-        logTransactionSupabase('buy_acc', -final, `Mua ${acc.title}`);
-        closeModal(); showToast('Mua Acc thành công!'); switchSection('profile');
-      };
-      document.getElementById('action-modal').classList.remove('hidden');
-    }
-
-    function recalcBuyPrice(basePrice) {
-      const idx = document.getElementById('buy-voucher-select').value;
-      let final = basePrice;
-      if (idx !== '') {
-        const v = state.vouchers[Number(idx)];
-        final = v.type === 'percent' ? Math.max(0, Math.round(basePrice * (100 - v.value) / 100)) : Math.max(0, basePrice - v.value);
-      }
-      document.getElementById('buy-final-price').textContent = fmtMoney(final);
-    }
-
-    function openRentModal(id) {
-      const acc = getRentAccounts().find(a => a.id === id);
-      if (!acc) return;
-      document.getElementById('modal-badge').textContent = 'THUÊ ACC';
-      document.getElementById('modal-title').textContent = acc.title;
-      document.getElementById('modal-body').innerHTML = `
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="selectRentHours(1, ${acc.ratePerHour}, 0, this)" class="rent-pkg border-2 border-purple-500 bg-purple-500/15 p-2.5 rounded-xl text-left">
-            <div class="font-black text-white">1 Giờ</div>
-            <div class="font-mono text-purple-300 font-bold">${fmtMoney(acc.ratePerHour)}</div>
-          </button>
-          <button type="button" onclick="selectRentHours(3, ${acc.ratePerHour}, 10, this)" class="rent-pkg border border-slate-700 bg-slate-950 p-2.5 rounded-xl text-left">
-            <div class="font-black text-white">3 Giờ <span class="text-[10px] text-emerald-400">-10%</span></div>
-            <div class="font-mono text-purple-300 font-bold">${fmtMoney(Math.round(acc.ratePerHour * 3 * 0.9))}</div>
-          </button>
-          <button type="button" onclick="selectRentHours(8, ${acc.ratePerHour}, 20, this)" class="rent-pkg border border-slate-700 bg-slate-950 p-2.5 rounded-xl text-left">
-            <div class="font-black text-white">8 Giờ <span class="text-[10px] text-emerald-400">-20%</span></div>
-            <div class="font-mono text-purple-300 font-bold">${fmtMoney(Math.round(acc.ratePerHour * 8 * 0.8))}</div>
-          </button>
-          <button type="button" onclick="selectRentHours(24, ${acc.ratePerHour}, 30, this)" class="rent-pkg border border-slate-700 bg-slate-950 p-2.5 rounded-xl text-left">
-            <div class="font-black text-white">24 Giờ <span class="text-[10px] text-emerald-400">-30%</span></div>
-            <div class="font-mono text-purple-300 font-bold">${fmtMoney(Math.round(acc.ratePerHour * 24 * 0.7))}</div>
-          </button>
-        </div>
-      `;
-      window._selectedRent = { hours: 1, total: acc.ratePerHour };
-      const btn = document.getElementById('modal-confirm-btn');
-      btn.className = 'bg-purple-600 hover:bg-purple-500 text-white font-black py-2.5 rounded-xl text-xs shadow-lg';
-      btn.textContent = `Thuê Ngay (${fmtMoney(acc.ratePerHour)})`;
-      btn.onclick = () => {
-        const { hours, total } = window._selectedRent;
-        if (state.balance < total) { closeModal(); showToast('Số dư không đủ!'); switchSection('topup'); return; }
-        state.balance -= total;
-        state.inventory.unshift({ uid: 'RNT-' + Date.now(), kind: 'RENT', game: acc.game, title: acc.title, user: acc.user, pass: acc.pass, cookie: acc.cookie, ratePerHour: acc.ratePerHour, expiresAt: Date.now() + hours * 3600 * 1000 });
-        state.history.unshift({ time: 'Vừa xong', text: `Thuê ${hours}h: ${acc.title}`, amount: '-' + fmtMoney(total), positive: false });
-        saveState();
-        logTransactionSupabase('rent_acc', -total, `Thuê ${hours}h: ${acc.title}`);
-        closeModal(); showToast(`Thuê ${hours} giờ thành công!`); switchSection('profile');
-      };
-      document.getElementById('action-modal').classList.remove('hidden');
-    }
-
-    function selectRentHours(hours, rate, discount, el) {
-      document.querySelectorAll('.rent-pkg').forEach(b => b.className = 'rent-pkg border border-slate-700 bg-slate-950 p-2.5 rounded-xl text-left');
-      el.className = 'rent-pkg border-2 border-purple-500 bg-purple-500/15 p-2.5 rounded-xl text-left';
-      const total = Math.round(rate * hours * (100 - discount) / 100);
-      window._selectedRent = { hours, total };
-      document.getElementById('modal-confirm-btn').textContent = `Thuê ${hours} Giờ (${fmtMoney(total)})`;
-    }
-
-    function extendRental(uid) {
-      const item = state.inventory.find(i => i.uid === uid);
-      if (!item) return;
-      const cost = item.ratePerHour || 8000;
-      if (state.balance < cost) { showToast('Số dư không đủ để gia hạn!'); return; }
-      state.balance -= cost;
-      item.expiresAt = Math.max(Date.now(), item.expiresAt) + 3600 * 1000;
-      state.history.unshift({ time: 'Vừa xong', text: `Gia hạn +1h: ${item.title}`, amount: '-' + fmtMoney(cost), positive: false });
-      saveState();
-      logTransactionSupabase('extend_rent', -cost, `Gia hạn +1h: ${item.title}`);
-      showToast('Đã gia hạn thêm +1 giờ!');
-    }
-
-    function openBoostModal(id) {
-      const b = BOOST_SERVICES.find(x => x.id === id);
-      if (!b) return;
-      document.getElementById('modal-badge').textContent = 'CÀY THUÊ';
-      document.getElementById('modal-title').textContent = b.title;
-      document.getElementById('modal-body').innerHTML = `
-        <div class="space-y-2.5">
-          <div><label class="text-[11px] text-slate-400 block mb-1">Tài khoản game:</label><input id="boost-user" type="text" placeholder="Username / Email" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white"></div>
-          <div><label class="text-[11px] text-slate-400 block mb-1">Mật khẩu game:</label><input id="boost-pass" type="text" placeholder="Mật khẩu" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white"></div>
-          <div class="flex justify-between items-center bg-rose-950/40 border border-rose-500/30 px-3 py-2 rounded-xl">
-            <span class="text-slate-300">Phí cày thuê (${b.time}):</span>
-            <strong class="font-mono text-sm text-rose-400">${fmtMoney(b.price)}</strong>
-          </div>
-        </div>
-      `;
-      const btn = document.getElementById('modal-confirm-btn');
-      btn.className = 'bg-rose-600 hover:bg-rose-500 text-white font-black py-2.5 rounded-xl text-xs shadow-lg';
-      btn.textContent = 'Đặt Đơn Ngay';
-      btn.onclick = () => {
-        const u = document.getElementById('boost-user').value.trim();
-        const p = document.getElementById('boost-pass').value.trim();
-        if (!u || !p) { showToast('Nhập tài khoản và mật khẩu cần cày!'); return; }
-        if (state.balance < b.price) { closeModal(); showToast('Số dư không đủ!'); switchSection('topup'); return; }
-        state.balance -= b.price;
-        state.history.unshift({ time: 'Vừa xong', text: `Cày thuê [${b.game}]: ${b.title} (${u})`, amount: '-' + fmtMoney(b.price), positive: false, isBoost: true });
-        saveState();
-        logTransactionSupabase('boost_order', -b.price, `Cày thuê [${b.game}]: ${b.title}`);
-        closeModal(); showToast('Đã gửi đơn cày thuê!'); switchSection('profile');
-      };
-      document.getElementById('action-modal').classList.remove('hidden');
-    }
-
-    let currentAngle = 0, isSpinning = false;
     function drawWheel() {
-      const canvas = document.getElementById('wheel-canvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      const cx = canvas.width / 2, cy = canvas.height / 2, radius = cx - 6;
-      const arc = (2 * Math.PI) / WHEEL_PRIZES.length;
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const radius = canvas.width / 2 - 6;
+      const sliceAngle = (Math.PI * 2) / PRIZES.length;
+
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      WHEEL_PRIZES.forEach((prize, i) => {
-        const angle = currentAngle + i * arc;
-        ctx.beginPath(); ctx.fillStyle = prize.color; ctx.moveTo(cx, cy);
-        ctx.arc(cx, cy, radius, angle, angle + arc); ctx.lineTo(cx, cy); ctx.fill();
-        ctx.strokeStyle = '#090D16'; ctx.lineWidth = 2; ctx.stroke();
+
+      PRIZES.forEach((prize, i) => {
+        const startAngle = i * sliceAngle - Math.PI / 2;
+        const endAngle = startAngle + sliceAngle;
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, startAngle, endAngle);
+        ctx.closePath();
+        ctx.fillStyle = prize.color;
+        ctx.fill();
+
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = 'rgba(250, 204, 21, 0.35)';
+        ctx.stroke();
+
         ctx.save();
-        ctx.translate(cx + Math.cos(angle + arc / 2) * (radius * 0.64), cy + Math.sin(angle + arc / 2) * (radius * 0.64));
-        ctx.rotate(angle + arc / 2);
-        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13px "Be Vietnam Pro", sans-serif';
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(prize.label, 0, 0);
+        ctx.translate(cx, cy);
+        ctx.rotate(startAngle + sliceAngle / 2);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = prize.textColor;
+        ctx.font = 'bold 17px system-ui, sans-serif';
+        ctx.fillText(prize.label, radius - 18, 6);
         ctx.restore();
       });
     }
 
-    function spinWheel() {
-      if (isSpinning) return;
-      if (state.freeSpins > 0) state.freeSpins -= 1;
-      else if (state.balance >= 5000) state.balance -= 5000;
-      else { showToast('Hết lượt quay & số dư < 5.000đ!'); return; }
-      saveState();
-      isSpinning = true;
-      const winIndex = Math.floor(Math.random() * WHEEL_PRIZES.length);
-      const arc = (2 * Math.PI) / WHEEL_PRIZES.length;
-      const finalAngle = 6 * 2 * Math.PI + (-Math.PI / 2 - (winIndex * arc + arc / 2));
-      const startAngle = currentAngle % (2 * Math.PI);
-      const startTime = performance.now(), duration = 3500;
-
-      function animate(now) {
-        const p = Math.min((now - startTime) / duration, 1);
-        currentAngle = startAngle + (finalAngle - startAngle) * (1 - Math.pow(1 - p, 4));
-        drawWheel();
-        if (p < 1) requestAnimationFrame(animate);
-        else {
-          isSpinning = false;
-          const prize = WHEEL_PRIZES[winIndex];
-          if (prize.type === 'cash') {
-            state.balance += prize.value;
-            state.history.unshift({ time: 'Vừa xong', text: `Vòng quay: ${prize.label}`, amount: '+' + fmtMoney(prize.value), positive: true });
-            document.getElementById('wheel-log').textContent = `Trúng ${prize.label} (đã cộng ví)!`;
-            logTransactionSupabase('wheel_cash', prize.value, `Vòng quay trúng ${prize.label}`);
-          } else {
-            state.vouchers.unshift({ id: 'VC-' + Math.floor(1000 + Math.random() * 9000), label: `Voucher ${prize.label}`, type: prize.type, value: prize.value });
-            document.getElementById('wheel-log').textContent = `Trúng Voucher ${prize.label}!`;
-          }
-          saveState();
-          showToast(`Trúng ${prize.label}!`);
-        }
-      }
-      requestAnimationFrame(animate);
-    }
-
-    function editUsername() {
-      const name = prompt('Tên hiển thị mới:', state.username);
-      if (name && name.trim()) { state.username = name.trim().slice(0, 18); saveState(); showToast('Đã đổi tên!'); }
-    }
-
-    function copyText(txt) { navigator.clipboard.writeText(txt); showToast('Đã copy: ' + txt); }
-
     function updateUI() {
-      document.getElementById('user-balance').textContent = fmtMoney(state.balance);
-      document.getElementById('profile-balance').textContent = fmtMoney(state.balance);
-      document.getElementById('profile-total-topup').textContent = fmtMoney(state.totalTopup);
-      document.getElementById('header-username').textContent = state.username;
-      document.getElementById('profile-name').textContent = state.username;
-      const initial = state.username.charAt(0).toUpperCase();
-      document.getElementById('header-avatar').textContent = initial;
-      document.getElementById('profile-avatar').textContent = initial;
-      document.getElementById('wheel-spins-left').textContent = state.freeSpins;
+      document.getElementById('spin-count').textContent = spins;
+      const disabled = isSpinning || spins <= 0;
+      document.getElementById('spinBtn').disabled = disabled;
+      document.getElementById('centerSpinBtn').disabled = disabled;
 
-      document.getElementById('home-owned-count').textContent = state.inventory.length;
-      document.getElementById('home-buy-count').textContent = getBuyAccounts().length;
-      document.getElementById('home-free-spins').textContent = state.hiddenFreeSpins;
-      document.getElementById('home-wheel-spins').textContent = state.freeSpins;
-      document.getElementById('home-rent-count').textContent = getRentAccounts().length;
-
-      const isAdmin = isAdminLoggedIn();
-      document.getElementById('nav-admin-pc')?.classList.toggle('hidden', !isAdmin);
-
-      const authBadge = document.getElementById('header-auth-badge');
-      const authStatus = document.getElementById('auth-status-text');
-      const authEmail = document.getElementById('auth-user-email');
-      const guestBox = document.getElementById('auth-guest-box');
-      const loggedBox = document.getElementById('auth-logged-box');
-
-      if (currentUser) {
-        authBadge.textContent = isAdmin ? 'Admin' : 'Đã đăng nhập';
-        authBadge.className = 'text-[9px] text-emerald-400 font-semibold mt-0.5';
-        authStatus.textContent = isAdmin ? 'Đã đăng nhập (Admin)' : 'Đã đăng nhập';
-        authStatus.className = 'text-emerald-400 font-semibold';
-        authEmail.textContent = `(${currentUser.email})`;
-        guestBox.classList.add('hidden');
-        loggedBox.classList.remove('hidden');
+      const statusEl = document.getElementById('statusText');
+      if (spins <= 0) {
+        statusEl.innerHTML =
+          'Bạn đang có <strong class="text-rose-400">0</strong> lượt quay. Nhập code hợp lệ bên cạnh để hên xui nhận lượt!';
       } else {
-        authBadge.textContent = 'Chưa đăng nhập';
-        authBadge.className = 'text-[9px] text-amber-400 font-semibold mt-0.5';
-        authStatus.textContent = 'Chưa đăng nhập';
-        authStatus.className = 'text-amber-400 font-semibold';
-        authEmail.textContent = '';
-        guestBox.classList.remove('hidden');
-        loggedBox.classList.add('hidden');
+        statusEl.innerHTML =
+          `Bạn đang có <strong class="text-amber-300">${spins}</strong> lượt quay. Bấm <strong>Quay Voucher Ngay</strong> để nhận thưởng!`;
       }
 
-      document.getElementById('hidden-free-spins').textContent = state.hiddenFreeSpins;
-      const rollBtn = document.getElementById('btn-roll-hidden-free');
-      const statusEl = document.getElementById('hidden-random-status');
-      const freeGrid = document.getElementById('free-grid');
-      const freeLocked = document.getElementById('free-locked-notice');
-
-      if (state.hiddenFreeSpins > 0) {
-        rollBtn.disabled = false;
-        rollBtn.className = 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-2.5 px-6 rounded-xl text-xs sm:text-sm inline-flex items-center gap-2 transition shadow-lg';
-        statusEl.textContent = `🔓 Đã mở khóa! Bạn có ${state.hiddenFreeSpins} lượt quay random acc free ẩn.`;
-      } else {
-        rollBtn.disabled = true;
-        rollBtn.className = 'bg-slate-800 text-slate-500 cursor-not-allowed font-black py-2.5 px-6 rounded-xl text-xs sm:text-sm inline-flex items-center gap-2 transition';
-        statusEl.textContent = '🔒 Chưa có lượt quay random ẩn. Hãy nhập mã code ở ô trên cùng!';
-      }
-
-      if (state.unlockedFreePool.length > 0) {
-        freeLocked.classList.add('hidden');
-        freeGrid.classList.remove('hidden');
-        freeGrid.innerHTML = state.unlockedFreePool.map(acc => `
-          <div class="bg-cardbg border border-emerald-500/30 rounded-2xl p-3 sm:p-4 space-y-2">
-            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">${acc.game} • ĐÃ QUAY</span>
-            <h3 class="font-bold text-xs sm:text-sm text-white">${acc.title}</h3>
-            <div class="bg-slate-950 border border-slate-800 p-2 rounded-lg font-mono text-[11px] space-y-1">
-              <div>TK: <strong class="text-white">${acc.user}</strong></div>
-              <div>MK: <strong class="text-emerald-400">${acc.pass}</strong></div>
-            </div>
-          </div>
-        `).join('');
-      } else {
-        freeLocked.classList.remove('hidden');
-        freeGrid.classList.add('hidden');
-      }
-
-      const activeRentals = state.inventory.filter(i => i.kind === 'RENT' && i.expiresAt > Date.now());
-      document.getElementById('owned-count').textContent = state.inventory.length;
-      document.getElementById('rent-tab-count').textContent = activeRentals.length;
-      document.getElementById('stat-bought').textContent = state.inventory.filter(i => i.kind !== 'RENT').length;
-      document.getElementById('stat-rented').textContent = activeRentals.length;
-      document.getElementById('stat-vouchers').textContent = state.vouchers.length;
-      document.getElementById('stat-boosts').textContent = state.history.filter(h => h.isBoost).length;
-
-      const invEl = document.getElementById('inventory-list');
-      invEl.innerHTML = state.inventory.length === 0
-        ? `<div class="col-span-full text-center py-6 text-xs text-slate-500">Chưa có tài khoản nào trong kho.</div>`
-        : state.inventory.map(item => {
-          const isRent = item.kind === 'RENT';
-          const expired = isRent && item.expiresAt <= Date.now();
-          return `
-            <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[10px] font-black px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300">${item.kind} • ${item.game}</span>
-                ${isRent && !expired ? `<span class="font-mono text-xs text-amber-400 font-bold rental-countdown" data-exp="${item.expiresAt}">--:--:--</span>` : ''}
-              </div>
-              <div class="font-bold text-xs sm:text-sm text-white">${item.title}</div>
-              ${expired ? `<div class="text-xs text-rose-400">Đã hết thời gian thuê.</div>` : `
-                <div class="bg-slate-950 border border-slate-800 p-2.5 rounded-lg space-y-1.5 text-xs font-mono">
-                  <div class="flex justify-between"><span>TK: <strong class="text-white">${item.user}</strong></span><button onclick="copyText('${item.user}')" class="text-[10px] bg-slate-800 px-2 py-0.5 rounded text-cyan-400">Copy</button></div>
-                  <div class="flex justify-between"><span>MK: <strong class="text-emerald-400">${item.pass}</strong></span><button onclick="copyText('${item.pass}')" class="text-[10px] bg-slate-800 px-2 py-0.5 rounded text-cyan-400">Copy</button></div>
-                  ${item.cookie ? `<div class="flex justify-between pt-1 border-t border-slate-800"><span class="truncate max-w-[170px] text-purple-300">${item.cookie}</span><button onclick="copyText('${item.cookie}')" class="text-[10px] bg-purple-600/30 text-purple-300 px-2 py-0.5 rounded">Cookie</button></div>` : ''}
-                </div>
-              `}
-              ${isRent ? `<button onclick="extendRental('${item.uid}')" class="w-full bg-purple-600/20 hover:bg-purple-600 border border-purple-500/40 text-purple-200 hover:text-white py-1.5 rounded-lg text-xs font-bold transition">+ Gia Hạn 1h (${fmtMoney(item.ratePerHour || 8000)})</button>` : ''}
-            </div>
-          `;
-        }).join('');
-
-      document.getElementById('voucher-list').innerHTML = state.vouchers.length === 0
-        ? `<div class="col-span-2 text-xs text-slate-500 py-3">Chưa có voucher.</div>`
-        : state.vouchers.map(v => `<div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-2.5"><div class="text-xs font-black text-amber-300">${v.label}</div><div class="text-[10px] font-mono text-slate-400">${v.id}</div></div>`).join('');
-
-      document.getElementById('history-list').innerHTML = state.history.map(h => `
-        <div class="flex items-center justify-between gap-2 bg-slate-900/80 border border-slate-800/80 px-3 py-2 rounded-xl text-xs">
-          <div><div class="text-slate-200 font-medium">${h.text}</div><div class="text-[10px] text-slate-500">${h.time}</div></div>
-          <span class="font-mono font-bold shrink-0 ${h.positive ? 'text-emerald-400' : 'text-rose-400'}">${h.amount}</span>
-        </div>
-      `).join('');
+      renderHistory();
     }
 
-    setInterval(() => {
-      const now = Date.now();
-      const activeRentals = state.inventory.filter(i => i.kind === 'RENT' && i.expiresAt > now);
-      const bar = document.getElementById('active-rental-bar');
-      if (activeRentals.length > 0) {
-        bar.classList.remove('hidden');
-        const first = activeRentals[0];
-        document.getElementById('live-rental-name').textContent = first.title;
-        const diff = Math.max(0, Math.floor((first.expiresAt - now) / 1000));
-        document.getElementById('live-rental-timer').textContent = `${String(Math.floor(diff / 3600)).padStart(2, '0')}:${String(Math.floor((diff % 3600) / 60)).padStart(2, '0')}:${String(diff % 60).padStart(2, '0')}`;
-      } else bar.classList.add('hidden');
+    function renderHistory() {
+      const list = document.getElementById('historyList');
+      if (!history.length) {
+        list.innerHTML = '<li class="text-slate-500 text-center py-4">Chưa có lượt quay hoặc code nào được sử dụng.</li>';
+        return;
+      }
 
-      document.querySelectorAll('.rental-countdown').forEach(el => {
-        const diff = Math.max(0, Math.floor((Number(el.dataset.exp) - now) / 1000));
-        el.textContent = `${String(Math.floor(diff / 3600)).padStart(2, '0')}:${String(Math.floor((diff % 3600) / 60)).padStart(2, '0')}:${String(diff % 60).padStart(2, '0')}`;
-      });
-    }, 1000);
+      list.innerHTML = history
+        .map(
+          (item) => `
+          <li class="flex items-center justify-between gap-2 bg-slate-950/80 border border-slate-800/90 rounded-xl px-3 py-2">
+            <div>
+              <p class="font-semibold text-slate-200">${item.title}</p>
+              <p class="text-[11px] text-slate-500">${item.time}</p>
+            </div>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${item.badgeClass}">${item.badge}</span>
+          </li>
+        `
+        )
+        .join('');
+    }
 
-    (async () => {
-      renderBuyGrid();
-      renderRentGrid();
-      renderBoostGrid();
-      renderAdminPanel();
-      drawWheel();
-      updateBankContentBox();
+    function addHistory(title, badge, badgeClass) {
+      const now = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+      history.unshift({ title, badge, badgeClass, time: now });
+      history = history.slice(0, 25);
+      saveState();
+      renderHistory();
+    }
+
+    function pickWeightedOutcome(outcomes) {
+      const totalWeight = outcomes.reduce((acc, item) => acc + item.weight, 0);
+      let roll = Math.random() * totalWeight;
+      for (const item of outcomes) {
+        roll -= item.weight;
+        if (roll <= 0) return item;
+      }
+      return outcomes[outcomes.length - 1];
+    }
+
+    function showCodeMessage(msg, type) {
+      const box = document.getElementById('codeFeedback');
+      box.classList.remove('hidden', 'bg-emerald-500/15', 'text-emerald-300', 'border', 'border-emerald-500/30', 'bg-rose-500/15', 'text-rose-300', 'border-rose-500/30', 'bg-amber-500/15', 'text-amber-300', 'border-amber-500/30');
+      if (type === 'success') {
+        box.classList.add('bg-emerald-500/15', 'text-emerald-300', 'border', 'border-emerald-500/30');
+      } else if (type === 'warn') {
+        box.classList.add('bg-amber-500/15', 'text-amber-300', 'border', 'border-amber-500/30');
+      } else {
+        box.classList.add('bg-rose-500/15', 'text-rose-300', 'border', 'border-rose-500/30');
+      }
+      box.textContent = msg;
+    }
+
+    function fillSampleCode(code) {
+      document.getElementById('giftCodeInput').value = code;
+      document.getElementById('giftCodeInput').focus();
+    }
+
+    function handleRedeemCode(event) {
+      event.preventDefault();
+      if (isSpinning) return;
+
+      const input = document.getElementById('giftCodeInput');
+      const code = input.value.trim().toUpperCase();
+
+      if (!code) {
+        showCodeMessage('Vui lòng nhập mã code trước khi kích hoạt.', 'error');
+        return;
+      }
+
+      if (!VALID_CODES[code]) {
+        showCodeMessage(`Mã "${code}" không tồn tại hoặc đã hết hạn.`, 'error');
+        return;
+      }
+
+      if (usedCodes.includes(code)) {
+        showCodeMessage(`Mã "${code}" đã được sử dụng trên thiết bị này.`, 'warn');
+        return;
+      }
+
+      usedCodes.push(code);
+      const outcome = pickWeightedOutcome(VALID_CODES[code]);
+
+      if (outcome.spins > 0) {
+        spins += outcome.spins;
+        if (outcome.codeHint === 'BONUS_SPIN') {
+          // giữ nguyên spins đã cộng
+        }
+        showCodeMessage(`Hên quá! Code ${code} mang lại +${outcome.spins} lượt quay.`, 'success');
+        addHistory(`Code ${code}: ${outcome.label}`, `+${outcome.spins} lượt`, 'bg-emerald-500/20 text-emerald-300');
+      } else {
+        showCodeMessage(`Code ${code} hợp lệ nhưng hên xui trúng 0 lượt quay. Thử code khác nhé!`, 'warn');
+        addHistory(`Code ${code}: ${outcome.label}`, '0 lượt', 'bg-slate-700/60 text-slate-300');
+      }
+
+      input.value = '';
+      saveState();
       updateUI();
-      lucide.createIcons();
+    }
 
-      await loadAdminAndCatalogFromSupabase();
+    function spinWheel() {
+      if (isSpinning || spins <= 0) return;
 
-      const { data: { session } } = await sb.auth.getSession();
-      if (session?.user) await syncProfileFromSupabase(session.user);
+      isSpinning = true;
+      spins -= 1;
+      saveState();
+      updateUI();
 
-      sb.auth.onAuthStateChange((_event, sess) => {
-        syncProfileFromSupabase(sess?.user || null);
-      });
-    })();
+      const sliceDeg = 360 / PRIZES.length;
+      const winningIndex = Math.floor(Math.random() * PRIZES.length);
+      const prize = PRIZES[winningIndex];
+
+      // Tính góc để tâm ô winningIndex nằm ngay mũi tên trên cùng (0 deg)
+      const sliceCenterDeg = winningIndex * sliceDeg + sliceDeg / 2;
+      const targetMod = (360 - sliceCenterDeg) % 360;
+      const currentMod = currentRotation % 360;
+      let delta = (targetMod - currentMod + 360) % 360;
+      if (delta < 15) delta += 360;
+
+      const extraSpins = 5 * 360;
+      currentRotation += extraSpins + delta;
+      canvas.style.transform = `rotate(${currentRotation}deg)`;
+
+      setTimeout(() => {
+        if (prize.codeHint === 'BONUS_SPIN') {
+          spins += 1;
+          saveState();
+        }
+
+        const rewardDetail = prize.codeHint && prize.codeHint !== 'BONUS_SPIN'
+          ? `Mã voucher: ${prize.codeHint}`
+          : prize.codeHint === 'BONUS_SPIN'
+            ? 'Bạn được hoàn thêm 1 lượt quay!'
+            : 'Chúc bạn may mắn ở code tiếp theo!';
+
+        addHistory(`Quay trúng: ${prize.label}`, prize.codeHint || 'May mắn', 'bg-amber-500/20 text-amber-300');
+
+        document.getElementById('modalRewardText').textContent = prize.label;
+        document.getElementById('modalSubText').textContent = rewardDetail;
+        const modal = document.getElementById('resultModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+
+        isSpinning = false;
+        updateUI();
+      }, 4600);
+    }
+
+    function closeResultModal() {
+      const modal = document.getElementById('resultModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function clearHistory() {
+      history = [];
+      saveState();
+      renderHistory();
+    }
+
+    drawWheel();
+    updateUI();
   </script>
 </body>
 </html>
