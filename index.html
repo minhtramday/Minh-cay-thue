@@ -85,34 +85,11 @@
       </div>
     </div>
 
-    <!-- Thanh điều hướng nhanh -->
-    <div class="bg-slate-950/90 border-t border-slate-800/80 px-3 py-2">
-      <div id="mobile-quick-pills" class="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1.5">
-        <button onclick="switchSection('profile')" data-pill="profile" class="pill-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-600 px-2 py-1.5 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="user-circle" class="w-3.5 h-3.5 text-indigo-400"></i> Tài khoản (<span id="owned-count">0</span>)
-        </button>
-        <button onclick="switchSection('buy')" data-pill="buy" class="pill-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-600 px-2 py-1.5 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-cyan-400"></i> Mua acc
-        </button>
-        <button onclick="switchSection('free')" data-pill="free" class="pill-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-600 px-2 py-1.5 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="gift" class="w-3.5 h-3.5 text-emerald-400"></i> Free acc
-        </button>
-        <button onclick="switchSection('wheel')" data-pill="wheel" class="pill-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-600 px-2 py-1.5 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="disc" class="w-3.5 h-3.5 text-amber-400"></i> Vòng quay voucher
-        </button>
-        <button onclick="switchSection('rent')" data-pill="rent" class="pill-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-600 px-2 py-1.5 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="clock" class="w-3.5 h-3.5 text-purple-400"></i> Thuê acc
-        </button>
-        <button onclick="switchSection('boost')" data-pill="boost" class="pill-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-600 px-2 py-1.5 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="swords" class="w-3.5 h-3.5 text-rose-400"></i> Cày thuê
-        </button>
-        <button onclick="switchSection('topup')" data-pill="topup" class="pill-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-600 px-2 py-1.5 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="wallet" class="w-3.5 h-3.5 text-teal-400"></i> Nạp tiền
-        </button>
-        <button id="pill-admin" onclick="switchSection('admin')" data-pill="admin" class="hidden pill-btn bg-amber-500/15 border border-amber-500/50 text-amber-300 hover:bg-amber-500/25 px-2 py-1.5 rounded-lg text-[11px] font-black items-center justify-center gap-1.5 transition col-span-2 sm:col-span-4 lg:col-span-7">
-          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-400"></i> Quản trị Admin (Đăng Acc & Tạo Code)
-        </button>
-      </div>
+    <!-- Đã ẩn dải nút nhỏ theo yêu cầu -->
+    <div id="mobile-quick-pills" class="hidden">
+      <span id="owned-count">0</span>
+      <span id="rent-tab-count">0</span>
+      <button id="pill-admin" class="hidden"></button>
     </div>
   </header>
 
@@ -207,29 +184,9 @@
           <div class="mt-4 inline-flex items-center gap-1 text-xs sm:text-sm font-extrabold text-rose-300">Bấm để mở →</div>
         </button>
 
-        <button onclick="switchSection('topup')" class="text-left bg-gradient-to-br from-teal-950/80 to-slate-900 hover:from-teal-900/70 border-2 border-teal-500/40 hover:border-teal-400 rounded-2xl p-5 sm:p-6 transition group shadow-lg">
-          <div class="flex items-center justify-between mb-3">
-            <div class="w-12 h-12 rounded-2xl bg-teal-500/20 border border-teal-400/40 text-teal-300 flex items-center justify-center group-hover:scale-105 transition">
-              <i data-lucide="wallet" class="w-6 h-6"></i>
-            </div>
-            <span class="text-xs font-mono font-bold bg-slate-950/80 border border-teal-500/30 text-teal-300 px-2.5 py-1 rounded-lg">Ngân Hàng / Card</span>
-          </div>
-          <div class="text-lg sm:text-2xl font-black text-white">Nạp tiền</div>
-          <p class="text-xs sm:text-sm text-teal-200/80 mt-1">Chọn 1 trong 2 cách: Nạp ngân hàng hoặc Nạp card.</p>
-          <div class="mt-4 inline-flex items-center gap-1 text-xs sm:text-sm font-extrabold text-teal-300">Bấm để mở →</div>
-        </button>
-
-        <button id="home-admin-card" onclick="switchSection('admin')" class="hidden text-left bg-gradient-to-br from-amber-950/90 to-slate-900 hover:from-amber-900/80 border-2 border-amber-500/50 hover:border-amber-400 rounded-2xl p-5 sm:p-6 transition group shadow-lg">
-          <div class="flex items-center justify-between mb-3">
-            <div class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center group-hover:scale-105 transition">
-              <i data-lucide="shield-check" class="w-6 h-6"></i>
-            </div>
-            <span class="text-xs font-mono font-bold bg-slate-950/80 border border-amber-500/30 text-amber-300 px-2.5 py-1 rounded-lg">Admin</span>
-          </div>
-          <div class="text-lg sm:text-2xl font-black text-white">Quản trị Admin</div>
-          <p class="text-xs sm:text-sm text-amber-200/80 mt-1">Thêm acc bán, acc thuê, acc free ẩn & tạo mã code random.</p>
-          <div class="mt-4 inline-flex items-center gap-1 text-xs sm:text-sm font-extrabold text-amber-300">Bấm để mở →</div>
-        </button>
+        <!-- Đã ẩn 2 thẻ lớn Nạp tiền & Quản trị Admin theo yêu cầu -->
+        <button id="home-topup-card" onclick="switchSection('topup')" class="hidden"></button>
+        <button id="home-admin-card" onclick="switchSection('admin')" class="hidden"></button>
       </div>
     </section>
 
@@ -328,18 +285,19 @@
         <div id="inventory-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 space-y-3">
-          <h3 class="font-extrabold text-sm flex items-center gap-2 text-amber-400">
-            <i data-lucide="ticket" class="w-4 h-4"></i> Kho Voucher Của Bạn
-          </h3>
-          <div id="voucher-list" class="grid grid-cols-2 gap-2"></div>
-        </div>
-        <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 space-y-3">
-          <h3 class="font-extrabold text-sm flex items-center gap-2 text-rose-400">
-            <i data-lucide="swords" class="w-4 h-4"></i> Lịch Sử Đơn Cày Thuê & Giao Dịch
+      <!-- 2 ô nằm 1 hàng ngang: Lịch sử mua hàng, thuê & Kho Voucher -->
+      <div class="grid grid-cols-2 gap-3 sm:gap-4">
+        <div class="bg-cardbg border border-slate-800 rounded-2xl p-3.5 sm:p-4 space-y-3">
+          <h3 class="font-extrabold text-xs sm:text-sm flex items-center gap-2 text-cyan-300">
+            <i data-lucide="history" class="w-4 h-4"></i> Lịch sử mua hàng, thuê
           </h3>
           <div id="history-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+        </div>
+        <div class="bg-cardbg border border-slate-800 rounded-2xl p-3.5 sm:p-4 space-y-3">
+          <h3 class="font-extrabold text-xs sm:text-sm flex items-center gap-2 text-amber-400">
+            <i data-lucide="ticket" class="w-4 h-4"></i> Kho Voucher Của Bạn
+          </h3>
+          <div id="voucher-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-60 overflow-y-auto pr-1"></div>
         </div>
       </div>
     </section>
@@ -456,7 +414,7 @@
             <option value="Steam">Steam</option>
           </select>
           <button onclick="switchSection('profile')" class="bg-purple-600 hover:bg-purple-500 text-white px-3 py-2 rounded-xl text-xs font-bold">
-            Acc Đang Thuê (<span id="rent-tab-count">0</span>)
+            Lịch sử mua hàng, thuê
           </button>
         </div>
       </div>
@@ -1158,17 +1116,6 @@
       document.querySelectorAll('.app-section').forEach(el => el.classList.add('hidden'));
       document.getElementById('sec-' + sec)?.classList.remove('hidden');
       document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.nav === sec));
-      document.querySelectorAll('.pill-btn').forEach(btn => {
-        if (btn.dataset.pill === 'admin') {
-          btn.className = btn.dataset.pill === sec
-            ? 'pill-btn bg-amber-500/30 border border-amber-400 text-amber-200 px-2 py-1.5 rounded-lg text-[11px] font-black flex items-center justify-center gap-1.5 transition col-span-2 sm:col-span-4 lg:col-span-7'
-            : 'pill-btn bg-amber-500/15 border border-amber-500/50 text-amber-300 hover:bg-amber-500/25 px-2 py-1.5 rounded-lg text-[11px] font-black flex items-center justify-center gap-1.5 transition col-span-2 sm:col-span-4 lg:col-span-7';
-        } else {
-          btn.className = btn.dataset.pill === sec
-            ? 'pill-btn bg-cyan-500/20 border border-cyan-500/60 text-cyan-300 px-2 py-1.5 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1.5 transition'
-            : 'pill-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-600 px-2 py-1.5 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1.5 transition';
-        }
-      });
       if (sec === 'wheel') drawWheel();
       if (sec === 'admin') renderAdminPanel();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1697,12 +1644,6 @@
 
       const isAdmin = isAdminLoggedIn();
       document.getElementById('nav-admin-pc')?.classList.toggle('hidden', !isAdmin);
-      document.getElementById('home-admin-card')?.classList.toggle('hidden', !isAdmin);
-      const pillAdmin = document.getElementById('pill-admin');
-      if (pillAdmin) {
-        pillAdmin.classList.toggle('hidden', !isAdmin);
-        if (isAdmin && !pillAdmin.classList.contains('flex')) pillAdmin.classList.add('flex');
-      }
 
       const authBadge = document.getElementById('header-auth-badge');
       const authStatus = document.getElementById('auth-status-text');
