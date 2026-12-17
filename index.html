@@ -106,7 +106,26 @@
   </div>
 
   <!-- NỘI DUNG CHÍNH -->
-  <main class="max-w-7xl w-full mx-auto px-3 sm:px-5 pt-4 flex-1">
+  <main class="max-w-7xl w-full mx-auto px-3 sm:px-5 pt-4 flex-1 space-y-4">
+
+    <!-- Ô NHẬP CODE ĐA NĂNG ĐƯA RA NGOÀI (TẶNG VOUCHER / LƯỢT QUAY / MONEY) -->
+    <div class="bg-cardbg/95 border border-slate-800 rounded-2xl p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center gap-2.5">
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 flex items-center justify-center">
+          <i data-lucide="ticket-percent" class="w-4 h-4"></i>
+        </span>
+        <div>
+          <div class="text-xs font-black text-white leading-none">Nhập Mã Code</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">Nhận Voucher • Lượt quay • Money</div>
+        </div>
+      </div>
+      <div class="flex-1 flex items-center gap-2">
+        <input id="global-gift-code" type="text" placeholder="Nhập mã code (VD: VOUCHER20, SPIN3, MONEY20K, ADMINFREE)" class="flex-1 bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs font-mono text-white outline-none uppercase">
+        <button type="button" onclick="redeemUniversalCode()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black px-4 py-2 rounded-xl text-xs shrink-0 transition">
+          Nhận Quà
+        </button>
+      </div>
+    </div>
 
     <!-- MÀN HÌNH CHÍNH (XẾP 2 CỘT NGANG TRÊN MỌI MÀN HÌNH) -->
     <section id="sec-home" class="app-section space-y-4">
@@ -143,7 +162,7 @@
             <span class="text-[11px] sm:text-xs font-mono font-bold bg-slate-950/80 border border-emerald-500/30 text-emerald-300 px-2 py-0.5 rounded-lg">Lượt: <span id="home-free-spins">0</span></span>
           </div>
           <div class="text-base sm:text-2xl font-black text-white">Free acc</div>
-          <p class="text-[11px] sm:text-sm text-emerald-200/80 mt-1 line-clamp-2">Nhập mã code để mở lượt quay random acc free.</p>
+          <p class="text-[11px] sm:text-sm text-emerald-200/80 mt-1 line-clamp-2">Dùng lượt quay random acc free ẩn.</p>
           <div class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-emerald-300">Mở →</div>
         </button>
 
@@ -190,6 +209,10 @@
 
     <!-- TÀI KHOẢN -->
     <section id="sec-profile" class="app-section hidden space-y-5">
+      <button type="button" onclick="switchSection('home')" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold transition">
+        ← Quay lại
+      </button>
+
       <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
           <div class="flex items-center gap-3.5">
@@ -301,6 +324,9 @@
 
     <!-- MUA ACC -->
     <section id="sec-buy" class="app-section hidden space-y-4">
+      <button type="button" onclick="switchSection('home')" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold transition">
+        ← Quay lại
+      </button>
       <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 class="text-lg font-black text-white flex items-center gap-2">
@@ -329,12 +355,15 @@
 
     <!-- FREE ACC -->
     <section id="sec-free" class="app-section hidden space-y-4">
+      <button type="button" onclick="switchSection('home')" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold transition">
+        ← Quay lại
+      </button>
       <div class="bg-gradient-to-r from-emerald-950/90 via-slate-900 to-teal-950/90 border border-emerald-500/40 rounded-2xl p-4 sm:p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">FREE ACC • QUAY RANDOM ẨN</span>
-            <h2 class="text-lg sm:text-2xl font-black text-white mt-1.5">Nhập Mã Code Để Mở Lượt Quay Random</h2>
-            <p class="text-xs text-slate-300 mt-1">Kho Acc Free đang ẩn. Nhập mã code (VD: <code class="text-emerald-300 bg-slate-950 px-1.5 py-0.5 rounded">ADMINFREE</code>) để nhận lượt quay random acc miễn phí.</p>
+            <h2 class="text-lg sm:text-2xl font-black text-white mt-1.5">Quay Random Acc Free Ẩn</h2>
+            <p class="text-xs text-slate-300 mt-1">Nhập mã code ở thanh trên cùng để mở lượt quay random acc miễn phí.</p>
           </div>
           <div class="bg-slate-950/80 border border-emerald-500/40 px-4 py-2.5 rounded-xl text-center shrink-0">
             <div class="text-[10px] text-slate-400">Lượt quay random ẩn</div>
@@ -342,16 +371,9 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-slate-950/70 border border-slate-800 p-3 rounded-xl">
-          <input id="admin-free-code" type="text" placeholder="Nhập mã code (VD: ADMINFREE)" class="sm:col-span-8 bg-slate-900 border border-slate-700 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-mono text-white outline-none uppercase">
-          <button onclick="redeemAdminFreeCode()" class="sm:col-span-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-2.5 px-4 rounded-xl text-xs sm:text-sm transition">
-            Kích Hoạt Mã Code
-          </button>
-        </div>
-
         <div id="hidden-random-box" class="bg-slate-950/90 border border-dashed border-emerald-500/40 rounded-2xl p-4 sm:p-5 text-center space-y-3">
           <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Khu Vực Quay Random Acc Free Ẩn</div>
-          <p id="hidden-random-status" class="text-xs sm:text-sm text-amber-300 font-semibold">🔒 Chưa có lượt quay random ẩn. Hãy nhập mã code ở trên!</p>
+          <p id="hidden-random-status" class="text-xs sm:text-sm text-amber-300 font-semibold">🔒 Chưa có lượt quay random ẩn. Hãy nhập mã code ở ô trên cùng!</p>
           <button id="btn-roll-hidden-free" onclick="rollHiddenFreeAcc()" disabled class="bg-slate-800 text-slate-500 cursor-not-allowed font-black py-2.5 px-6 rounded-xl text-xs sm:text-sm inline-flex items-center gap-2 transition">
             <i data-lucide="shuffle" class="w-4 h-4"></i> Quay Random Acc Free Ngay
           </button>
@@ -367,6 +389,9 @@
 
     <!-- VÒNG QUAY VOUCHER -->
     <section id="sec-wheel" class="app-section hidden space-y-4">
+      <button type="button" onclick="switchSection('home')" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold transition">
+        ← Quay lại
+      </button>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center bg-cardbg border border-slate-800 rounded-2xl p-4 sm:p-6">
         <div class="lg:col-span-6 flex flex-col items-center justify-center relative">
           <div class="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center">
@@ -395,6 +420,9 @@
 
     <!-- THUÊ ACC -->
     <section id="sec-rent" class="app-section hidden space-y-4">
+      <button type="button" onclick="switchSection('home')" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold transition">
+        ← Quay lại
+      </button>
       <div class="bg-gradient-to-r from-purple-950/90 via-slate-900 to-indigo-950/90 border border-purple-500/40 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 class="text-lg font-black text-white flex items-center gap-2">
@@ -420,6 +448,9 @@
 
     <!-- CÀY THUÊ -->
     <section id="sec-boost" class="app-section hidden space-y-4">
+      <button type="button" onclick="switchSection('home')" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold transition">
+        ← Quay lại
+      </button>
       <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 sm:p-5">
         <div class="mb-4">
           <h2 class="text-lg font-black text-white flex items-center gap-2">
@@ -433,6 +464,9 @@
 
     <!-- NẠP TIỀN -->
     <section id="sec-topup" class="app-section hidden space-y-4">
+      <button type="button" onclick="switchSection('home')" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold transition">
+        ← Quay lại
+      </button>
       <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
@@ -563,11 +597,14 @@
 
     <!-- QUẢN TRỊ ADMIN (CHỈ HIỆN CHO hc3321515@gmail.com) -->
     <section id="sec-admin" class="app-section hidden space-y-5">
+      <button type="button" onclick="switchSection('home')" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold transition">
+        ← Quay lại
+      </button>
       <div class="bg-cardbg border border-amber-500/40 rounded-2xl p-4 sm:p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
           <div>
             <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">ADMIN PANEL</span>
-            <h2 class="text-lg sm:text-xl font-black text-white mt-1">Đăng Acc & Tạo Code Lượt Random</h2>
+            <h2 class="text-lg sm:text-xl font-black text-white mt-1">Đăng Acc & Tạo Code Quà Tặng</h2>
           </div>
           <span class="text-xs font-mono text-emerald-400">Admin: hc3321515@gmail.com</span>
         </div>
@@ -600,14 +637,21 @@
         </div>
 
         <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 space-y-3">
-          <div class="text-xs font-extrabold text-emerald-300 uppercase">2. Tạo Code Lượt Quay Random Free Acc</div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <input id="adm-code-name" type="text" placeholder="Mã code (VD: MINHFREE2026)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono uppercase">
-            <input id="adm-code-spins" type="number" min="1" value="2" placeholder="Số lượt quay tặng" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
+          <div class="text-xs font-extrabold text-emerald-300 uppercase">2. Tạo Code (Voucher / Lượt Quay / Money)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+            <input id="adm-code-name" type="text" placeholder="Mã code (VD: VIPMONEY50)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono uppercase">
+            <select id="adm-code-reward-type" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white">
+              <option value="free_spin">Lượt quay Free Acc</option>
+              <option value="wheel_spin">Lượt quay Vòng quay</option>
+              <option value="money">Money (tiền cộng ví)</option>
+              <option value="voucher_percent">Voucher giảm %</option>
+              <option value="voucher_fixed">Voucher giảm tiền</option>
+            </select>
+            <input id="adm-code-spins" type="number" min="1" value="2" placeholder="Giá trị (lượt / % / đ)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
             <input id="adm-code-max" type="number" min="1" value="100" placeholder="Giới hạn lượt dùng" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
           </div>
           <button type="button" onclick="adminCreateFreeCode()" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-2.5 rounded-xl text-xs sm:text-sm transition">
-            Tạo Code Lượt Random
+            Tạo Code Quà Tặng
           </button>
           <div id="adm-codes-list" class="space-y-1.5 pt-2"></div>
         </div>
@@ -620,6 +664,23 @@
     </section>
 
   </main>
+
+  <!-- QUẢNG CÁO Ở CUỐI WEB -->
+  <footer class="max-w-7xl w-full mx-auto px-3 sm:px-5 pt-4 pb-2 flex flex-col items-center justify-center gap-1.5">
+    <span class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Quảng cáo</span>
+    <div class="w-[320px] h-[50px] flex items-center justify-center overflow-hidden rounded-lg bg-slate-900/60 border border-slate-800/80">
+      <script>
+        atOptions = {
+          'key' : '313f6ae32e557fd46d9a8fa587025482',
+          'format' : 'iframe',
+          'height' : 50,
+          'width' : 320,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/313f6ae32e557fd46d9a8fa587025482"></script>
+    </div>
+  </footer>
 
   <!-- MODAL -->
   <div id="action-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
@@ -683,10 +744,17 @@
     let dbAccounts = [];
     let dbFreeCodes = [];
 
-    const ADMIN_FREE_CODES = {
-      'ADMINFREE': 2,
-      'MINHFREE': 3,
-      'VIPFREE2026': 5
+    // Hỗ trợ code tặng: free_spin (lượt quay free acc), wheel_spin (lượt vòng quay), money (tiền ví), voucher_percent, voucher_fixed
+    const GIFT_CODES = {
+      'ADMINFREE': { type: 'free_spin', value: 2, label: '+2 lượt quay Free Acc' },
+      'MINHFREE': { type: 'free_spin', value: 3, label: '+3 lượt quay Free Acc' },
+      'VIPFREE2026': { type: 'free_spin', value: 5, label: '+5 lượt quay Free Acc' },
+      'SPIN3': { type: 'wheel_spin', value: 3, label: '+3 lượt Vòng quay' },
+      'MONEY10K': { type: 'money', value: 10000, label: '+10.000đ vào ví' },
+      'MONEY20K': { type: 'money', value: 20000, label: '+20.000đ vào ví' },
+      'VOUCHER20': { type: 'voucher_percent', value: 20, label: 'Voucher Giảm 20%' },
+      'VOUCHER50': { type: 'voucher_percent', value: 50, label: 'Voucher Giảm 50%' },
+      'GIAM15K': { type: 'voucher_fixed', value: 15000, label: 'Voucher Giảm 15.000đ' }
     };
 
     const DEFAULT_ACC_IMG = 'https://images.unsplash.com/photo-1614680376593-902f74cf0d41?w=500&q=80';
@@ -849,6 +917,99 @@
       toast.classList.remove('hidden');
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    function applyRewardToUser(reward, code) {
+      const type = reward.type || 'free_spin';
+      const val = Number(reward.value || 1);
+
+      if (type === 'money') {
+        state.balance += val;
+        state.history.unshift({ time: 'Vừa xong', text: `Code [${code}]: +${fmtMoney(val)}`, amount: '+' + fmtMoney(val), positive: true });
+        logTransactionSupabase('gift_code_money', val, `Code [${code}]: +${fmtMoney(val)}`);
+        return `Nhận +${fmtMoney(val)} tiền vào ví!`;
+      }
+
+      if (type === 'wheel_spin') {
+        state.freeSpins += val;
+        state.history.unshift({ time: 'Vừa xong', text: `Code [${code}]: +${val} lượt vòng quay`, amount: '0đ', positive: true });
+        return `Nhận +${val} lượt Vòng quay!`;
+      }
+
+      if (type === 'voucher_percent') {
+        state.vouchers.unshift({ id: 'VC-' + Math.floor(1000 + Math.random() * 9000), label: `Giảm ${val}% (${code})`, type: 'percent', value: val });
+        state.history.unshift({ time: 'Vừa xong', text: `Code [${code}]: Voucher giảm ${val}%`, amount: '0đ', positive: true });
+        return `Nhận Voucher giảm ${val}%!`;
+      }
+
+      if (type === 'voucher_fixed') {
+        state.vouchers.unshift({ id: 'VC-' + Math.floor(1000 + Math.random() * 9000), label: `Giảm ${fmtMoney(val)} (${code})`, type: 'fixed', value: val });
+        state.history.unshift({ time: 'Vừa xong', text: `Code [${code}]: Voucher giảm ${fmtMoney(val)}`, amount: '0đ', positive: true });
+        return `Nhận Voucher giảm ${fmtMoney(val)}!`;
+      }
+
+      state.hiddenFreeSpins += val;
+      state.history.unshift({ time: 'Vừa xong', text: `Code [${code}]: +${val} lượt quay Free Acc`, amount: '0đ', positive: true });
+      return `Nhận +${val} lượt quay Free Acc!`;
+    }
+
+    async function redeemUniversalCode() {
+      const input = document.getElementById('global-gift-code');
+      const code = input.value.trim().toUpperCase();
+      if (!code) { showToast('Vui lòng nhập mã code!'); return; }
+      if (state.usedAdminCodes.includes(code)) { showToast('Bạn đã sử dụng mã code này rồi!'); return; }
+
+      let reward = null;
+      let matchedDbCode = null;
+
+      if (currentUser) {
+        const { data: found } = await sb
+          .from('admin_free_codes')
+          .select('*')
+          .eq('code', code)
+          .maybeSingle();
+
+        if (found) {
+          if (Number(found.used_count || 0) >= Number(found.max_uses || 100)) {
+            showToast('Mã code này đã hết lượt sử dụng!');
+            return;
+          }
+          const rawSpins = Number(found.spins || 1);
+          if (code.startsWith('MONEY') || code.includes('TIEN')) {
+            reward = { type: 'money', value: rawSpins >= 1000 ? rawSpins : rawSpins * 1000 };
+          } else if (code.startsWith('SPIN') || code.startsWith('WHEEL')) {
+            reward = { type: 'wheel_spin', value: rawSpins };
+          } else if (code.startsWith('VOUCHER') || code.startsWith('SALE')) {
+            reward = { type: 'voucher_percent', value: rawSpins };
+          } else {
+            reward = { type: 'free_spin', value: rawSpins };
+          }
+          matchedDbCode = found;
+        }
+      }
+
+      if (!reward && GIFT_CODES[code]) {
+        reward = GIFT_CODES[code];
+      }
+
+      if (!reward) {
+        showToast('Mã code không hợp lệ!');
+        return;
+      }
+
+      if (matchedDbCode && currentUser) {
+        await sb
+          .from('admin_free_codes')
+          .update({ used_count: Number(matchedDbCode.used_count || 0) + 1 })
+          .eq('id', matchedDbCode.id);
+      }
+
+      state.usedAdminCodes.push(code);
+      const msg = applyRewardToUser(reward, code);
+      input.value = '';
+      saveState();
+      if (isAdminLoggedIn()) await loadAdminAndCatalogFromSupabase();
+      showToast(msg);
     }
 
     function selectTopupMethod(method) {
@@ -1118,59 +1279,9 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    async function redeemAdminFreeCode() {
-      const input = document.getElementById('admin-free-code');
-      const code = input.value.trim().toUpperCase();
-      if (!code) { showToast('Vui lòng nhập mã code!'); return; }
-      if (state.usedAdminCodes.includes(code)) { showToast('Bạn đã sử dụng mã code này rồi!'); return; }
-
-      let bonusSpins = 0;
-      let matchedDbCode = null;
-
-      if (currentUser) {
-        const { data: found } = await sb
-          .from('admin_free_codes')
-          .select('*')
-          .eq('code', code)
-          .maybeSingle();
-
-        if (found) {
-          if (Number(found.used_count || 0) >= Number(found.max_uses || 100)) {
-            showToast('Mã code này đã hết lượt sử dụng!');
-            return;
-          }
-          bonusSpins = Number(found.spins || 1);
-          matchedDbCode = found;
-        }
-      }
-
-      if (!bonusSpins && ADMIN_FREE_CODES[code]) {
-        bonusSpins = ADMIN_FREE_CODES[code];
-      }
-
-      if (!bonusSpins) {
-        showToast('Mã code không hợp lệ!');
-        return;
-      }
-
-      if (matchedDbCode && currentUser) {
-        await sb
-          .from('admin_free_codes')
-          .update({ used_count: Number(matchedDbCode.used_count || 0) + 1 })
-          .eq('id', matchedDbCode.id);
-      }
-
-      state.usedAdminCodes.push(code);
-      state.hiddenFreeSpins += bonusSpins;
-      input.value = '';
-      saveState();
-      if (isAdminLoggedIn()) await loadAdminAndCatalogFromSupabase();
-      showToast(`Kích hoạt thành công! Nhận +${bonusSpins} lượt quay random acc free ẩn.`);
-    }
-
     function rollHiddenFreeAcc() {
       if (state.hiddenFreeSpins <= 0) {
-        showToast('Bạn chưa có lượt quay random ẩn! Hãy nhập mã code ở trên.');
+        showToast('Bạn chưa có lượt quay random ẩn! Hãy nhập mã code ở ô trên cùng.');
         return;
       }
       const pool = getFreePool();
@@ -1258,11 +1369,15 @@
 
     async function adminCreateFreeCode() {
       if (!isAdminLoggedIn()) { showToast('Chỉ Admin mới tạo được code!'); return; }
-      const code = document.getElementById('adm-code-name').value.trim().toUpperCase();
+      let code = document.getElementById('adm-code-name').value.trim().toUpperCase();
+      const rewardType = document.getElementById('adm-code-reward-type').value;
       const spins = Math.max(1, Number(document.getElementById('adm-code-spins').value || 1));
       const max_uses = Math.max(1, Number(document.getElementById('adm-code-max').value || 100));
 
       if (!code) { showToast('Nhập mã code!'); return; }
+      if (rewardType === 'money' && !code.startsWith('MONEY')) code = 'MONEY_' + code;
+      if (rewardType === 'wheel_spin' && !code.startsWith('SPIN')) code = 'SPIN_' + code;
+      if ((rewardType === 'voucher_percent' || rewardType === 'voucher_fixed') && !code.startsWith('VOUCHER')) code = 'VOUCHER_' + code;
 
       const { error } = await sb.from('admin_free_codes').insert({
         code,
@@ -1274,7 +1389,7 @@
 
       if (error) { showToast('Lỗi tạo code: ' + error.message); return; }
       document.getElementById('adm-code-name').value = '';
-      showToast(`Đã tạo code ${code} (+${spins} lượt quay)!`);
+      showToast(`Đã tạo code ${code}!`);
       await loadAdminAndCatalogFromSupabase();
     }
 
@@ -1301,7 +1416,7 @@
         : dbFreeCodes.map(c => `
           <div class="flex items-center justify-between bg-slate-900 border border-slate-800 px-3 py-2 rounded-xl text-xs font-mono">
             <span class="text-emerald-300 font-black">${c.code}</span>
-            <span class="text-amber-300">+${c.spins} lượt</span>
+            <span class="text-amber-300">${c.spins}</span>
             <span class="text-slate-400">Đã dùng: ${c.used_count}/${c.max_uses}</span>
           </div>
         `).join('');
@@ -1679,7 +1794,7 @@
       } else {
         rollBtn.disabled = true;
         rollBtn.className = 'bg-slate-800 text-slate-500 cursor-not-allowed font-black py-2.5 px-6 rounded-xl text-xs sm:text-sm inline-flex items-center gap-2 transition';
-        statusEl.textContent = '🔒 Chưa có lượt quay random ẩn. Hãy nhập mã code ở trên!';
+        statusEl.textContent = '🔒 Chưa có lượt quay random ẩn. Hãy nhập mã code ở ô trên cùng!';
       }
 
       if (state.unlockedFreePool.length > 0) {
