@@ -69,7 +69,7 @@
         <button onclick="switchSection('topup')" class="flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 px-2.5 py-1.5 rounded-xl transition">
           <div class="text-left">
             <div class="text-[9px] text-slate-400 leading-none">Số dư ví</div>
-            <div id="user-balance" class="font-mono font-bold text-xs sm:text-sm text-cyan-400">500.000đ</div>
+            <div id="user-balance" class="font-mono font-bold text-xs sm:text-sm text-cyan-400">0đ</div>
           </div>
           <span class="w-5 h-5 rounded-md bg-cyan-500 text-slate-950 flex items-center justify-center font-black text-xs">+</span>
         </button>
@@ -182,7 +182,7 @@
               <i data-lucide="wallet" class="w-6 h-6"></i>
             </div>
             <div class="text-base sm:text-xl font-black text-white">8. Nạp tiền</div>
-            <p class="text-[11px] sm:text-xs text-cyan-200/80 mt-1">Nạp QR Ngân hàng / Momo (+10% KM) hoặc thẻ cào tự động.</p>
+            <p class="text-[11px] sm:text-xs text-cyan-200/80 mt-1">Nạp mã ngân hàng theo Gmail + mã nạp hoặc thẻ cào.</p>
             <div class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-cyan-400">Bấm để mở →</div>
           </button>
         </div>
@@ -209,11 +209,11 @@
           <div class="grid grid-cols-2 gap-2.5 sm:w-auto">
             <div class="bg-slate-900 border border-slate-800 px-3.5 py-2 rounded-xl">
               <div class="text-[10px] text-slate-400">Số dư hiện tại</div>
-              <div class="font-mono font-bold text-sm sm:text-base text-cyan-400" id="profile-balance">500.000đ</div>
+              <div class="font-mono font-bold text-sm sm:text-base text-cyan-400" id="profile-balance">0đ</div>
             </div>
             <div class="bg-slate-900 border border-slate-800 px-3.5 py-2 rounded-xl">
               <div class="text-[10px] text-slate-400">Tổng đã nạp</div>
-              <div class="font-mono font-bold text-sm sm:text-base text-emerald-400" id="profile-total-topup">500.000đ</div>
+              <div class="font-mono font-bold text-sm sm:text-base text-emerald-400" id="profile-total-topup">0đ</div>
             </div>
           </div>
         </div>
@@ -243,7 +243,7 @@
 
           <!-- Form Đăng ký riêng -->
           <div id="form-register-box" class="hidden space-y-2.5">
-            <div class="text-xs font-bold text-purple-300">Tạo tài khoản mới tại Minh Cày Thuê</div>
+            <div class="text-xs font-bold text-purple-300">Tạo tài khoản mới tại Minh Cày Thuê (Số dư khởi tạo: 0đ)</div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <input id="reg-username" type="text" placeholder="Tên hiển thị (VD: MinhVIP)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-purple-400">
               <input id="reg-email" type="email" placeholder="Email đăng ký" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-purple-400">
@@ -435,42 +435,17 @@
       </div>
     </section>
 
-    <!-- 8. NẠP TIỀN -->
+    <!-- 8. NẠP TIỀN QUA MÃ NGÂN HÀNG (GMAIL + MÃ NẠP) -->
     <section id="sec-topup" class="app-section hidden space-y-4">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div class="lg:col-span-7 bg-cardbg border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
           <div class="flex items-center justify-between">
             <h2 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
-              <i data-lucide="qr-code" class="w-5 h-5 text-cyan-400"></i> 8. Nạp Tiền Ngân Hàng / Momo
+              <i data-lucide="qr-code" class="w-5 h-5 text-cyan-400"></i> 8. Nạp Tiền Qua Mã Ngân Hàng
             </h2>
-            <span class="text-[11px] bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-lg font-bold">Tự động +10%</span>
+            <span class="text-[11px] bg-amber-500/20 text-amber-300 px-2.5 py-1 rounded-lg font-bold">Cần Gmail + Mã nạp</span>
           </div>
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-            <button onclick="processTopup(20000, 'Bank QR')" class="bg-slate-900 hover:bg-cyan-950/50 border border-slate-700 hover:border-cyan-400 p-3 rounded-xl text-left transition">
-              <div class="font-mono font-black text-sm text-white">20.000đ</div>
-              <div class="text-[11px] text-emerald-400 font-semibold">Nhận 22.000đ</div>
-            </button>
-            <button onclick="processTopup(50000, 'Bank QR')" class="bg-slate-900 hover:bg-cyan-950/50 border border-slate-700 hover:border-cyan-400 p-3 rounded-xl text-left transition">
-              <div class="font-mono font-black text-sm text-white">50.000đ</div>
-              <div class="text-[11px] text-emerald-400 font-semibold">Nhận 55.000đ</div>
-            </button>
-            <button onclick="processTopup(100000, 'Bank QR')" class="bg-slate-900 hover:bg-cyan-950/50 border border-cyan-500/40 p-3 rounded-xl text-left transition">
-              <div class="font-mono font-black text-sm text-white">100.000đ</div>
-              <div class="text-[11px] text-emerald-400 font-semibold">Nhận 110.000đ</div>
-            </button>
-            <button onclick="processTopup(200000, 'Bank QR')" class="bg-slate-900 hover:bg-cyan-950/50 border border-slate-700 hover:border-cyan-400 p-3 rounded-xl text-left transition">
-              <div class="font-mono font-black text-sm text-white">200.000đ</div>
-              <div class="text-[11px] text-emerald-400 font-semibold">Nhận 220.000đ</div>
-            </button>
-            <button onclick="processTopup(500000, 'Bank QR')" class="bg-slate-900 hover:bg-cyan-950/50 border border-slate-700 hover:border-cyan-400 p-3 rounded-xl text-left transition">
-              <div class="font-mono font-black text-sm text-white">500.000đ</div>
-              <div class="text-[11px] text-emerald-400 font-semibold">Nhận 550.000đ</div>
-            </button>
-            <button onclick="processTopup(1000000, 'Bank QR')" class="bg-slate-900 hover:bg-cyan-950/50 border border-slate-700 hover:border-cyan-400 p-3 rounded-xl text-left transition">
-              <div class="font-mono font-black text-sm text-white">1.000.000đ</div>
-              <div class="text-[11px] text-emerald-400 font-semibold">Nhận 1.100.000đ</div>
-            </button>
-          </div>
+
           <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 flex items-center gap-3.5">
             <div class="w-16 h-16 bg-white rounded-lg p-1.5 shrink-0 flex items-center justify-center">
               <i data-lucide="qr-code" class="w-12 h-12 text-slate-950"></i>
@@ -478,47 +453,44 @@
             <div class="text-xs space-y-1">
               <div class="text-slate-400">Ngân hàng: <strong class="text-white">MB Bank</strong></div>
               <div class="text-slate-400">Số TK: <strong class="font-mono text-cyan-400">999988886666</strong></div>
-              <div class="text-slate-400">Nội dung CK: <strong class="font-mono text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded">NAP MINH</strong></div>
+              <div class="text-slate-400">Quy định: <strong class="text-amber-300">Chuyển khoản kèm đúng Mã nạp (VD: MCT8899)</strong></div>
             </div>
+          </div>
+
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-3">
+            <div class="text-xs font-extrabold text-cyan-300">Xác nhận mã nạp ngân hàng theo Gmail</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="text-[11px] text-slate-400 block mb-1">Gmail tài khoản</label>
+                <input id="bank-gmail" type="email" placeholder="nhapgmail@gmail.com" class="w-full bg-slate-900 border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2 text-xs text-white outline-none">
+              </div>
+              <div>
+                <label class="text-[11px] text-slate-400 block mb-1">Mã nạp ngân hàng</label>
+                <input id="bank-deposit-code" type="text" placeholder="VD: MCT1234" class="w-full bg-slate-900 border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2 text-xs text-white font-mono uppercase outline-none">
+              </div>
+            </div>
+            <button onclick="submitBankDeposit()" class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black py-2.5 rounded-xl text-xs sm:text-sm transition">
+              Kiểm Tra & Gửi Thông Tin Nạp Ngân Hàng
+            </button>
+
+            <div id="bank-status-box" class="hidden rounded-xl p-3 text-xs space-y-1.5 border"></div>
           </div>
         </div>
 
         <div class="lg:col-span-5 bg-cardbg border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3.5">
           <h2 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
-            <i data-lucide="credit-card" class="w-5 h-5 text-purple-400"></i> Nạp Thẻ Cào Tự Động
+            <i data-lucide="message-square" class="w-5 h-5 text-indigo-400"></i> Hỗ Trợ Khi Nhập Sai Mã Nạp
           </h2>
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="text-[11px] text-slate-400 block mb-1">Nhà mạng</label>
-              <select id="card-telco" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-bold">
-                <option value="Viettel">Viettel (-15%)</option>
-                <option value="Vinaphone">Vinaphone (-15%)</option>
-                <option value="Mobifone">Mobifone (-18%)</option>
-                <option value="Garena">Garena (-10%)</option>
-              </select>
-            </div>
-            <div>
-              <label class="text-[11px] text-slate-400 block mb-1">Mệnh giá</label>
-              <select id="card-amount" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-bold">
-                <option value="20000">20.000đ</option>
-                <option value="50000" selected>50.000đ</option>
-                <option value="100000">100.000đ</option>
-                <option value="200000">200.000đ</option>
-                <option value="500000">500.000đ</option>
-              </select>
-            </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Tài khoản mới khởi tạo có <strong class="text-white">0đ</strong>. Khi nạp qua mã ngân hàng, bạn phải nhập đúng <strong class="text-cyan-300">Gmail</strong> và <strong class="text-amber-300">Mã nạp</strong>. Nếu nhập sai hoặc giao dịch chưa khớp, hệ thống <strong class="text-rose-400">không tự động cộng vào tài khoản</strong> — vui lòng nhắn qua <strong class="text-indigo-300">Discord</strong> kèm Gmail và ảnh biên lai để được hỗ trợ.
+          </p>
+          <a id="discord-support-link" href="https://discord.com" target="_blank" rel="noopener noreferrer" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold py-2.5 px-4 rounded-xl text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition">
+            <i data-lucide="external-link" class="w-4 h-4"></i> Mở Chat Discord Hỗ Trợ
+          </a>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 text-[11px] text-slate-400 space-y-1">
+            <div>• Đừng quên kiểm tra đúng Gmail đang dùng trên Minh Cày Thuê.</div>
+            <div>• Mã nạp mẫu hợp lệ để test thử: <code class="text-emerald-300">MCT2026</code> (không tự cộng tiền nếu sai Gmail hoặc sai mã).</div>
           </div>
-          <div>
-            <label class="text-[11px] text-slate-400 block mb-1">Số Seri thẻ</label>
-            <input id="card-serial" type="text" placeholder="Nhập số seri" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono outline-none focus:border-purple-400">
-          </div>
-          <div>
-            <label class="text-[11px] text-slate-400 block mb-1">Mã thẻ cào</label>
-            <input id="card-pin" type="text" placeholder="Nhập mã thẻ" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono outline-none focus:border-purple-400">
-          </div>
-          <button onclick="submitScratchCard()" class="w-full bg-gradient-to-r from-purple-600 to-cyan-500 hover:opacity-95 text-white font-extrabold py-2.5 rounded-xl text-xs sm:text-sm shadow-lg transition">
-            Gửi Thẻ & Cộng Tiền Ngay
-          </button>
         </div>
       </div>
     </section>
@@ -571,6 +543,11 @@
   </nav>
 
   <script>
+    const DISCORD_SUPPORT_URL = 'https://discord.com';
+    const VALID_BANK_CODES = {
+      'MCT2026': 50000
+    };
+
     const ADMIN_FREE_CODES = {
       'ADMINFREE': 2,
       'MINHFREE': 3,
@@ -618,22 +595,23 @@
 
     const DEFAULT_STATE = {
       username: 'MinhGamer',
-      balance: 500000,
-      totalTopup: 500000,
+      balance: 0,
+      totalTopup: 0,
       freeSpins: 3,
       hiddenFreeSpins: 0,
       usedAdminCodes: [],
+      usedBankCodes: [],
       unlockedFreePool: [],
       inventory: [],
       vouchers: [{ id: 'VC-MINH20', label: 'Giảm 20% Đơn Đầu', type: 'percent', value: 20 }],
-      history: [{ time: 'Hôm nay', text: 'Khởi tạo tài khoản Minh Cày Thuê & tặng 500.000đ', amount: '+500.000đ', positive: true }]
+      history: [{ time: 'Hôm nay', text: 'Khởi tạo tài khoản Minh Cày Thuê (Số dư: 0đ)', amount: '0đ', positive: true }]
     };
 
-    let state = JSON.parse(localStorage.getItem('minhcaythue_state_v1')) || DEFAULT_STATE;
+    let state = JSON.parse(localStorage.getItem('minhcaythue_state_v2')) || DEFAULT_STATE;
     let currentUser = null;
 
     function saveState() {
-      localStorage.setItem('minhcaythue_state_v1', JSON.stringify(state));
+      localStorage.setItem('minhcaythue_state_v2', JSON.stringify(state));
       updateUI();
     }
 
@@ -673,6 +651,9 @@
         return;
       }
       currentUser = user;
+      const gmailInput = document.getElementById('bank-gmail');
+      if (gmailInput && !gmailInput.value) gmailInput.value = user.email || '';
+
       const { data, error } = await sb
         .from('profiles')
         .select('id, username, balance, free_spins, hidden_free_spins')
@@ -681,7 +662,7 @@
 
       if (!error && data) {
         state.username = data.username || state.username;
-        state.balance = Number(data.balance ?? state.balance);
+        state.balance = Number(data.balance ?? 0);
         state.freeSpins = Number(data.free_spins ?? state.freeSpins);
         state.hiddenFreeSpins = Number(data.hidden_free_spins ?? state.hiddenFreeSpins);
         saveState();
@@ -724,9 +705,11 @@
       });
       if (error) { showToast('Đăng ký thất bại: ' + error.message); return; }
       state.username = username;
+      state.balance = 0;
+      state.totalTopup = 0;
       saveState();
       if (data.user) await syncProfileFromSupabase(data.user);
-      showToast('Đăng ký tài khoản thành công!');
+      showToast('Đăng ký thành công! Số dư khởi tạo: 0đ.');
     }
 
     async function logoutSupabase() {
@@ -734,6 +717,55 @@
       currentUser = null;
       updateUI();
       showToast('Đã đăng xuất.');
+    }
+
+    function submitBankDeposit() {
+      const gmail = document.getElementById('bank-gmail').value.trim().toLowerCase();
+      const code = document.getElementById('bank-deposit-code').value.trim().toUpperCase();
+      const box = document.getElementById('bank-status-box');
+
+      const emailValid = /^[^\s@]+@gmail\.com$/i.test(gmail);
+      const sessionMismatch = currentUser && currentUser.email && currentUser.email.toLowerCase() !== gmail;
+      const codeAmount = VALID_BANK_CODES[code];
+      const alreadyUsed = state.usedBankCodes.includes(code);
+
+      if (!emailValid || sessionMismatch || !codeAmount || alreadyUsed) {
+        box.classList.remove('hidden');
+        box.className = 'rounded-xl p-3 text-xs space-y-1.5 border border-rose-500/40 bg-rose-950/40 text-rose-200';
+        const reason = !emailValid
+          ? 'Gmail không hợp lệ hoặc chưa đúng định dạng @gmail.com.'
+          : sessionMismatch
+            ? `Gmail (${gmail}) không khớp với tài khoản đang đăng nhập (${currentUser.email}).`
+            : alreadyUsed
+              ? `Mã nạp ${code} đã được sử dụng trước đó.`
+              : `Mã nạp ${code || '(trống)'} sai hoặc chưa khớp hệ thống.`;
+
+        box.innerHTML = `
+          <div class="font-black text-rose-300">❌ Không tự động cộng tiền vào tài khoản</div>
+          <div>${reason} Vui lòng liên hệ <strong class="text-white">Discord</strong> kèm Gmail và mã nạp để được hỗ trợ kiểm tra.</div>
+          <a href="${DISCORD_SUPPORT_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-cyan-300 font-extrabold underline pt-1">Liên hệ hỗ trợ qua Discord →</a>
+        `;
+        showToast('Sai Gmail hoặc mã nạp — không tự cộng tiền. Vui lòng liên hệ Discord!');
+        return;
+      }
+
+      state.usedBankCodes.push(code);
+      state.balance += codeAmount;
+      state.totalTopup += codeAmount;
+      state.history.unshift({
+        time: 'Vừa xong',
+        text: `Nạp ngân hàng [${gmail}] - Mã ${code}`,
+        amount: '+' + fmtMoney(codeAmount),
+        positive: true
+      });
+      document.getElementById('bank-deposit-code').value = '';
+      saveState();
+      logTransactionSupabase('bank_deposit', codeAmount, `Nạp ngân hàng [${gmail}] - Mã ${code}`);
+
+      box.classList.remove('hidden');
+      box.className = 'rounded-xl p-3 text-xs space-y-1 border border-emerald-500/40 bg-emerald-950/40 text-emerald-200';
+      box.innerHTML = `<div class="font-black text-emerald-300">✅ Khớp Gmail (${gmail}) & Mã nạp (${code}) — Đã cộng ${fmtMoney(codeAmount)}!</div>`;
+      showToast(`Đã cộng ${fmtMoney(codeAmount)} vào tài khoản!`);
     }
 
     function switchSection(sec) {
@@ -1087,30 +1119,6 @@
         }
       }
       requestAnimationFrame(animate);
-    }
-
-    function processTopup(amount, method) {
-      const totalAdd = Math.round(amount * 1.1);
-      state.balance += totalAdd; state.totalTopup += totalAdd;
-      state.history.unshift({ time: 'Vừa xong', text: `Nạp ${fmtMoney(amount)} (${method} +10%)`, amount: '+' + fmtMoney(totalAdd), positive: true });
-      saveState();
-      logTransactionSupabase('topup', totalAdd, `Nạp ${fmtMoney(amount)} (${method} +10%)`);
-      showToast(`Cộng ${fmtMoney(totalAdd)} vào ví!`);
-    }
-
-    function submitScratchCard() {
-      const telco = document.getElementById('card-telco').value;
-      const amount = Number(document.getElementById('card-amount').value);
-      const serial = document.getElementById('card-serial').value.trim();
-      const pin = document.getElementById('card-pin').value.trim();
-      if (serial.length < 5 || pin.length < 5) { showToast('Nhập đầy đủ Seri & Mã thẻ!'); return; }
-      const received = Math.round(amount * 0.85);
-      state.balance += received; state.totalTopup += received;
-      state.history.unshift({ time: 'Vừa xong', text: `Thẻ ${telco} ${fmtMoney(amount)}`, amount: '+' + fmtMoney(received), positive: true });
-      document.getElementById('card-serial').value = ''; document.getElementById('card-pin').value = '';
-      saveState();
-      logTransactionSupabase('topup_card', received, `Thẻ ${telco} ${fmtMoney(amount)}`);
-      showToast(`Nạp thẻ thành công +${fmtMoney(received)}!`);
     }
 
     function editUsername() {
