@@ -445,8 +445,8 @@
             </h2>
             <p class="text-xs text-slate-400">Chọn 1 trong 2 cách nạp bên dưới để hiển thị form tương ứng</p>
           </div>
-          <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-indigo-600/20 hover:bg-indigo-600/35 border border-indigo-500/40 text-indigo-200 px-3 py-1.5 rounded-xl text-xs font-bold transition">
-            <i data-lucide="message-square" class="w-3.5 h-3.5"></i> Hỗ trợ qua Discord
+          <a href="https://discord.com/users" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-indigo-600/20 hover:bg-indigo-600/35 border border-indigo-500/40 text-indigo-200 px-3 py-1.5 rounded-xl text-xs font-bold transition">
+            <i data-lucide="message-square" class="w-3.5 h-3.5"></i> Hỗ trợ Discord: @minhtran_hd01
           </a>
         </div>
 
@@ -494,7 +494,7 @@
             <div>
               <label class="text-xs text-slate-300 font-semibold block mb-1">3. Mã nạp cho mức tiền <span id="bank-selected-amount-label" class="font-mono text-cyan-400">50.000đ</span>:</label>
               <div class="flex items-center gap-2 bg-slate-900 border border-amber-500/40 rounded-xl px-3 py-2">
-                <code id="bank-generated-code" class="font-mono font-black text-xs sm:text-sm text-amber-300 flex-1">MCT50K-8421</code>
+                <code id="bank-generated-code" class="font-mono font-black text-xs sm:text-sm text-amber-300 flex-1">Nap50k</code>
                 <button type="button" onclick="copyText(document.getElementById('bank-generated-code').textContent)" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-cyan-300 px-2 py-0.5 rounded font-bold">Copy mã</button>
               </div>
             </div>
@@ -505,9 +505,9 @@
               <span class="text-xs text-slate-400 font-medium">Nội dung (ghi y hệt trên app ngân hàng)</span>
               <button type="button" onclick="copyText(document.getElementById('bank-note-for-bank').textContent)" class="text-[11px] bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 px-2.5 py-0.5 rounded-lg font-bold">Copy nội dung</button>
             </div>
-            <div id="bank-note-for-bank" class="font-mono text-sm sm:text-base font-bold text-white break-all">gmail@gmail.com MCT50K-8421</div>
+            <div id="bank-note-for-bank" class="font-mono text-sm sm:text-base font-bold text-white break-all">gmail@gmail.com Nap50k</div>
             <div class="text-[11px] text-slate-400 pt-1 border-t border-slate-800/80">
-              TK nhận: <strong class="text-white">MB Bank • 999988886666</strong> • Số tiền: <strong id="bank-summary-amt" class="font-mono text-cyan-400">50.000đ</strong>
+              TK nhận: <strong class="text-white">MB Bank • 999988886666</strong> • Số tiền: <strong id="bank-summary-amt" class="font-mono text-cyan-400">50.000đ</strong> • Hỗ trợ Discord: <strong class="text-indigo-300">@minhtran_hd01</strong>
             </div>
           </div>
 
@@ -672,14 +672,15 @@
 
   <script>
     const ADMIN_EMAIL = 'hc3321515@gmail.com';
-    const DISCORD_SUPPORT_URL = 'https://discord.com';
+    const DISCORD_SUPPORT_HANDLE = '@minhtran_hd01';
+    const DISCORD_SUPPORT_URL = 'https://discord.com/users';
     const BANK_CODE_BY_AMOUNT = {
-      20000: 'MCT20K-3910',
-      50000: 'MCT50K-8421',
-      100000: 'MCT100K-5192',
-      200000: 'MCT200K-7645',
-      500000: 'MCT500K-2908',
-      1000000: 'MCT1M-6473'
+      20000: 'Nap20k',
+      50000: 'Nap50k',
+      100000: 'Nap100k',
+      200000: 'Nap200k',
+      500000: 'Nap500k',
+      1000000: 'Nap1000k'
     };
 
     let selectedBankAmount = 50000;
@@ -898,7 +899,7 @@
       }
       document.getElementById('bank-selected-amount-label').textContent = fmtMoney(amount);
       document.getElementById('bank-summary-amt').textContent = fmtMoney(amount);
-      document.getElementById('bank-generated-code').textContent = BANK_CODE_BY_AMOUNT[amount] || 'MCT50K-8421';
+      document.getElementById('bank-generated-code').textContent = BANK_CODE_BY_AMOUNT[amount] || ('Nap' + Math.round(amount / 1000) + 'k');
       updateBankContentBox();
     }
 
@@ -1067,7 +1068,7 @@
 
     function submitBankDeposit() {
       const gmail = document.getElementById('bank-gmail').value.trim().toLowerCase();
-      const expectedCode = BANK_CODE_BY_AMOUNT[selectedBankAmount];
+      const expectedCode = BANK_CODE_BY_AMOUNT[selectedBankAmount] || ('Nap' + Math.round(selectedBankAmount / 1000) + 'k');
       const box = document.getElementById('bank-status-box');
 
       const emailValid = /^[^\s@]+@gmail\.com$/i.test(gmail);
@@ -1085,10 +1086,10 @@
 
         box.innerHTML = `
           <div class="font-black text-rose-300">❌ Không tự cộng tiền vào tài khoản</div>
-          <div>${reason} Nếu ghi sai Gmail hoặc mã trên ngân hàng, vui lòng liên hệ <strong class="text-white">Discord</strong> hỗ trợ.</div>
-          <a href="${DISCORD_SUPPORT_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-cyan-300 font-extrabold underline pt-1">Liên hệ hỗ trợ qua Discord →</a>
+          <div>${reason} Nếu ghi sai Gmail hoặc mã trên ngân hàng, vui lòng liên hệ Discord <strong class="text-white">${DISCORD_SUPPORT_HANDLE}</strong> hỗ trợ.</div>
+          <a href="${DISCORD_SUPPORT_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-cyan-300 font-extrabold underline pt-1">Liên hệ Discord ${DISCORD_SUPPORT_HANDLE} →</a>
         `;
-        showToast('Chưa khớp Gmail hoặc mã nạp — không tự cộng tiền. Vui lòng liên hệ Discord!');
+        showToast(`Chưa khớp Gmail hoặc mã nạp — liên hệ Discord ${DISCORD_SUPPORT_HANDLE}!`);
         return;
       }
 
