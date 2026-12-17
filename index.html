@@ -85,7 +85,6 @@
       </div>
     </div>
 
-    <!-- Đã ẩn dải nút nhỏ theo yêu cầu -->
     <div id="mobile-quick-pills" class="hidden">
       <span id="owned-count">0</span>
       <span id="rent-tab-count">0</span>
@@ -109,82 +108,81 @@
   <!-- NỘI DUNG CHÍNH -->
   <main class="max-w-7xl w-full mx-auto px-3 sm:px-5 pt-4 flex-1">
 
-    <!-- MÀN HÌNH CHÍNH (CÁC MỤC TO ĐỂ BẤM MỞ TỪNG CHỨC NĂNG) -->
+    <!-- MÀN HÌNH CHÍNH (XẾP 2 CỘT NGANG TRÊN MỌI MÀN HÌNH) -->
     <section id="sec-home" class="app-section space-y-4">
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-        <button onclick="switchSection('profile')" class="text-left bg-gradient-to-br from-indigo-950/85 to-slate-900 hover:from-indigo-900/75 border-2 border-indigo-500/40 hover:border-indigo-400 rounded-2xl p-5 sm:p-6 transition group shadow-lg">
-          <div class="flex items-center justify-between mb-3">
-            <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 flex items-center justify-center group-hover:scale-105 transition">
-              <i data-lucide="user-circle" class="w-6 h-6"></i>
+      <div class="grid grid-cols-2 gap-2.5 sm:gap-4">
+        <button onclick="switchSection('profile')" class="text-left bg-gradient-to-br from-indigo-950/85 to-slate-900 hover:from-indigo-900/75 border-2 border-indigo-500/40 hover:border-indigo-400 rounded-2xl p-3.5 sm:p-6 transition group shadow-lg">
+          <div class="flex items-center justify-between mb-2.5">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 flex items-center justify-center group-hover:scale-105 transition">
+              <i data-lucide="user-circle" class="w-5 h-5 sm:w-6 sm:h-6"></i>
             </div>
-            <span class="text-xs font-mono font-bold bg-slate-950/80 border border-indigo-500/30 text-indigo-300 px-2.5 py-1 rounded-lg">Kho: <span id="home-owned-count">0</span></span>
+            <span class="text-[11px] sm:text-xs font-mono font-bold bg-slate-950/80 border border-indigo-500/30 text-indigo-300 px-2 py-0.5 rounded-lg">Kho: <span id="home-owned-count">0</span></span>
           </div>
-          <div class="text-lg sm:text-2xl font-black text-white">Tài khoản</div>
-          <p class="text-xs sm:text-sm text-indigo-200/80 mt-1">Đăng nhập, đăng ký, quản lý ví & kho acc đã nhận.</p>
-          <div class="mt-4 inline-flex items-center gap-1 text-xs sm:text-sm font-extrabold text-indigo-300">Bấm để mở →</div>
+          <div class="text-base sm:text-2xl font-black text-white">Tài khoản</div>
+          <p class="text-[11px] sm:text-sm text-indigo-200/80 mt-1 line-clamp-2">Đăng nhập, quản lý ví & kho acc đã nhận.</p>
+          <div class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-indigo-300">Mở →</div>
         </button>
 
-        <button onclick="switchSection('buy')" class="text-left bg-gradient-to-br from-cyan-950/85 to-slate-900 hover:from-cyan-900/75 border-2 border-cyan-500/40 hover:border-cyan-400 rounded-2xl p-5 sm:p-6 transition group shadow-lg">
-          <div class="flex items-center justify-between mb-3">
-            <div class="w-12 h-12 rounded-2xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 flex items-center justify-center group-hover:scale-105 transition">
-              <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+        <button onclick="switchSection('buy')" class="text-left bg-gradient-to-br from-cyan-950/85 to-slate-900 hover:from-cyan-900/75 border-2 border-cyan-500/40 hover:border-cyan-400 rounded-2xl p-3.5 sm:p-6 transition group shadow-lg">
+          <div class="flex items-center justify-between mb-2.5">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 flex items-center justify-center group-hover:scale-105 transition">
+              <i data-lucide="shopping-bag" class="w-5 h-5 sm:w-6 sm:h-6"></i>
             </div>
-            <span class="text-xs font-mono font-bold bg-slate-950/80 border border-cyan-500/30 text-cyan-300 px-2.5 py-1 rounded-lg">Acc: <span id="home-buy-count">0</span></span>
+            <span class="text-[11px] sm:text-xs font-mono font-bold bg-slate-950/80 border border-cyan-500/30 text-cyan-300 px-2 py-0.5 rounded-lg">Acc: <span id="home-buy-count">0</span></span>
           </div>
-          <div class="text-lg sm:text-2xl font-black text-white">Mua acc</div>
-          <p class="text-xs sm:text-sm text-cyan-200/80 mt-1">Kho bán acc trống chờ bạn thêm acc trên Supabase.</p>
-          <div class="mt-4 inline-flex items-center gap-1 text-xs sm:text-sm font-extrabold text-cyan-300">Bấm để mở →</div>
+          <div class="text-base sm:text-2xl font-black text-white">Mua acc</div>
+          <p class="text-[11px] sm:text-sm text-cyan-200/80 mt-1 line-clamp-2">Acc trắng thông tin, giao tự động sau thanh toán.</p>
+          <div class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-cyan-300">Mở →</div>
         </button>
 
-        <button onclick="switchSection('free')" class="text-left bg-gradient-to-br from-emerald-950/90 to-slate-900 hover:from-emerald-900/80 border-2 border-emerald-500/40 hover:border-emerald-400 rounded-2xl p-5 sm:p-6 transition group shadow-lg">
-          <div class="flex items-center justify-between mb-3">
-            <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center group-hover:scale-105 transition">
-              <i data-lucide="gift" class="w-6 h-6"></i>
+        <button onclick="switchSection('free')" class="text-left bg-gradient-to-br from-emerald-950/90 to-slate-900 hover:from-emerald-900/80 border-2 border-emerald-500/40 hover:border-emerald-400 rounded-2xl p-3.5 sm:p-6 transition group shadow-lg">
+          <div class="flex items-center justify-between mb-2.5">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center group-hover:scale-105 transition">
+              <i data-lucide="gift" class="w-5 h-5 sm:w-6 sm:h-6"></i>
             </div>
-            <span class="text-xs font-mono font-bold bg-slate-950/80 border border-emerald-500/30 text-emerald-300 px-2.5 py-1 rounded-lg">Lượt: <span id="home-free-spins">0</span></span>
+            <span class="text-[11px] sm:text-xs font-mono font-bold bg-slate-950/80 border border-emerald-500/30 text-emerald-300 px-2 py-0.5 rounded-lg">Lượt: <span id="home-free-spins">0</span></span>
           </div>
-          <div class="text-lg sm:text-2xl font-black text-white">Free acc</div>
-          <p class="text-xs sm:text-sm text-emerald-200/80 mt-1">Nhập mã code Admin để mở lượt quay random acc free ẩn.</p>
-          <div class="mt-4 inline-flex items-center gap-1 text-xs sm:text-sm font-extrabold text-emerald-300">Bấm để mở →</div>
+          <div class="text-base sm:text-2xl font-black text-white">Free acc</div>
+          <p class="text-[11px] sm:text-sm text-emerald-200/80 mt-1 line-clamp-2">Nhập mã code để mở lượt quay random acc free.</p>
+          <div class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-emerald-300">Mở →</div>
         </button>
 
-        <button onclick="switchSection('wheel')" class="text-left bg-gradient-to-br from-amber-950/80 to-slate-900 hover:from-amber-900/70 border-2 border-amber-500/40 hover:border-amber-400 rounded-2xl p-5 sm:p-6 transition group shadow-lg">
-          <div class="flex items-center justify-between mb-3">
-            <div class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center group-hover:scale-105 transition">
-              <i data-lucide="disc" class="w-6 h-6"></i>
+        <button onclick="switchSection('wheel')" class="text-left bg-gradient-to-br from-amber-950/80 to-slate-900 hover:from-amber-900/70 border-2 border-amber-500/40 hover:border-amber-400 rounded-2xl p-3.5 sm:p-6 transition group shadow-lg">
+          <div class="flex items-center justify-between mb-2.5">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center group-hover:scale-105 transition">
+              <i data-lucide="disc" class="w-5 h-5 sm:w-6 sm:h-6"></i>
             </div>
-            <span class="text-xs font-mono font-bold bg-slate-950/80 border border-amber-500/30 text-amber-300 px-2.5 py-1 rounded-lg">Lượt: <span id="home-wheel-spins">3</span></span>
+            <span class="text-[11px] sm:text-xs font-mono font-bold bg-slate-950/80 border border-amber-500/30 text-amber-300 px-2 py-0.5 rounded-lg">Lượt: <span id="home-wheel-spins">3</span></span>
           </div>
-          <div class="text-lg sm:text-2xl font-black text-white">Vòng quay voucher</div>
-          <p class="text-xs sm:text-sm text-amber-200/80 mt-1">Quay nhận mã giảm giá tới 50% & tiền cộng thẳng ví.</p>
-          <div class="mt-4 inline-flex items-center gap-1 text-xs sm:text-sm font-extrabold text-amber-300">Bấm để mở →</div>
+          <div class="text-base sm:text-2xl font-black text-white">Vòng quay voucher</div>
+          <p class="text-[11px] sm:text-sm text-amber-200/80 mt-1 line-clamp-2">Quay mã giảm giá tới 50% & cộng thẳng ví.</p>
+          <div class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-amber-300">Mở →</div>
         </button>
 
-        <button onclick="switchSection('rent')" class="text-left bg-gradient-to-br from-purple-950/85 to-slate-900 hover:from-purple-900/75 border-2 border-purple-500/40 hover:border-purple-400 rounded-2xl p-5 sm:p-6 transition group shadow-lg">
-          <div class="flex items-center justify-between mb-3">
-            <div class="w-12 h-12 rounded-2xl bg-purple-500/20 border border-purple-400/40 text-purple-300 flex items-center justify-center group-hover:scale-105 transition">
-              <i data-lucide="clock" class="w-6 h-6"></i>
+        <button onclick="switchSection('rent')" class="text-left bg-gradient-to-br from-purple-950/85 to-slate-900 hover:from-purple-900/75 border-2 border-purple-500/40 hover:border-purple-400 rounded-2xl p-3.5 sm:p-6 transition group shadow-lg">
+          <div class="flex items-center justify-between mb-2.5">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-purple-500/20 border border-purple-400/40 text-purple-300 flex items-center justify-center group-hover:scale-105 transition">
+              <i data-lucide="clock" class="w-5 h-5 sm:w-6 sm:h-6"></i>
             </div>
-            <span class="text-xs font-mono font-bold bg-slate-950/80 border border-purple-500/30 text-purple-300 px-2.5 py-1 rounded-lg">Acc: <span id="home-rent-count">0</span></span>
+            <span class="text-[11px] sm:text-xs font-mono font-bold bg-slate-950/80 border border-purple-500/30 text-purple-300 px-2 py-0.5 rounded-lg">Acc: <span id="home-rent-count">0</span></span>
           </div>
-          <div class="text-lg sm:text-2xl font-black text-white">Thuê acc</div>
-          <p class="text-xs sm:text-sm text-purple-200/80 mt-1">Kho thuê acc theo giờ trống chờ bạn thêm acc trên Supabase.</p>
-          <div class="mt-4 inline-flex items-center gap-1 text-xs sm:text-sm font-extrabold text-purple-300">Bấm để mở →</div>
+          <div class="text-base sm:text-2xl font-black text-white">Thuê acc</div>
+          <p class="text-[11px] sm:text-sm text-purple-200/80 mt-1 line-clamp-2">Thuê acc theo giờ, cấp ngay thông tin & đếm giờ.</p>
+          <div class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-purple-300">Mở →</div>
         </button>
 
-        <button onclick="switchSection('boost')" class="text-left bg-gradient-to-br from-rose-950/80 to-slate-900 hover:from-rose-900/70 border-2 border-rose-500/40 hover:border-rose-400 rounded-2xl p-5 sm:p-6 transition group shadow-lg">
-          <div class="flex items-center justify-between mb-3">
-            <div class="w-12 h-12 rounded-2xl bg-rose-500/20 border border-rose-400/40 text-rose-300 flex items-center justify-center group-hover:scale-105 transition">
-              <i data-lucide="swords" class="w-6 h-6"></i>
+        <button onclick="switchSection('boost')" class="text-left bg-gradient-to-br from-rose-950/80 to-slate-900 hover:from-rose-900/70 border-2 border-rose-500/40 hover:border-rose-400 rounded-2xl p-3.5 sm:p-6 transition group shadow-lg">
+          <div class="flex items-center justify-between mb-2.5">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-rose-500/20 border border-rose-400/40 text-rose-300 flex items-center justify-center group-hover:scale-105 transition">
+              <i data-lucide="swords" class="w-5 h-5 sm:w-6 sm:h-6"></i>
             </div>
-            <span class="text-xs font-mono font-bold bg-slate-950/80 border border-rose-500/30 text-rose-300 px-2.5 py-1 rounded-lg">Cày Thuê</span>
+            <span class="text-[11px] sm:text-xs font-mono font-bold bg-slate-950/80 border border-rose-500/30 text-rose-300 px-2 py-0.5 rounded-lg">Cày Thuê</span>
           </div>
-          <div class="text-lg sm:text-2xl font-black text-white">Cày thuê</div>
-          <p class="text-xs sm:text-sm text-rose-200/80 mt-1">Xem bảng gói cày thuê Roblox / đa game & đặt đơn nhanh.</p>
-          <div class="mt-4 inline-flex items-center gap-1 text-xs sm:text-sm font-extrabold text-rose-300">Bấm để mở →</div>
+          <div class="text-base sm:text-2xl font-black text-white">Cày thuê</div>
+          <p class="text-[11px] sm:text-sm text-rose-200/80 mt-1 line-clamp-2">Bảng gói cày thuê đa game & đặt đơn nhanh.</p>
+          <div class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-rose-300">Mở →</div>
         </button>
 
-        <!-- Đã ẩn 2 thẻ lớn Nạp tiền & Quản trị Admin theo yêu cầu -->
         <button id="home-topup-card" onclick="switchSection('topup')" class="hidden"></button>
         <button id="home-admin-card" onclick="switchSection('admin')" class="hidden"></button>
       </div>
@@ -241,7 +239,7 @@
           </div>
 
           <div id="form-register-box" class="hidden space-y-2.5">
-            <div class="text-xs font-bold text-purple-300">Tạo tài khoản mới tại Minh Cày Thuê (Số dư khởi tạo: 0đ)</div>
+            <div class="text-xs font-bold text-purple-300">Tạo tài khoản mới tại Minh Cày Thuê</div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <input id="reg-username" type="text" placeholder="Tên hiển thị (VD: MinhVIP)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-purple-400">
               <input id="reg-email" type="email" placeholder="Email đăng ký" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-purple-400">
@@ -254,7 +252,7 @@
         </div>
 
         <div id="auth-logged-box" class="hidden flex items-center justify-between bg-emerald-950/30 border border-emerald-500/30 rounded-xl px-3.5 py-2.5 text-xs">
-          <span class="text-emerald-300 font-semibold">Đã đồng bộ trực tiếp với tài khoản Supabase (không dùng localStorage).</span>
+          <span class="text-emerald-300 font-semibold">Tài khoản đang hoạt động</span>
           <button onclick="logoutSupabase()" class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-3 py-1.5 rounded-lg">Đăng Xuất</button>
         </div>
 
@@ -285,7 +283,6 @@
         <div id="inventory-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       </div>
 
-      <!-- 2 ô nằm 1 hàng ngang: Lịch sử mua hàng, thuê & Kho Voucher -->
       <div class="grid grid-cols-2 gap-3 sm:gap-4">
         <div class="bg-cardbg border border-slate-800 rounded-2xl p-3.5 sm:p-4 space-y-3">
           <h3 class="font-extrabold text-xs sm:text-sm flex items-center gap-2 text-cyan-300">
@@ -336,8 +333,8 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">FREE ACC • QUAY RANDOM ẨN</span>
-            <h2 class="text-lg sm:text-2xl font-black text-white mt-1.5">Nhập Mã Code Admin Để Mở Lượt Quay Random</h2>
-            <p class="text-xs text-slate-300 mt-1">Kho Acc Free đang ẩn. Nhập mã code do Admin cấp (VD: <code class="text-emerald-300 bg-slate-950 px-1.5 py-0.5 rounded">ADMINFREE</code>) để nhận lượt quay random acc miễn phí.</p>
+            <h2 class="text-lg sm:text-2xl font-black text-white mt-1.5">Nhập Mã Code Để Mở Lượt Quay Random</h2>
+            <p class="text-xs text-slate-300 mt-1">Kho Acc Free đang ẩn. Nhập mã code (VD: <code class="text-emerald-300 bg-slate-950 px-1.5 py-0.5 rounded">ADMINFREE</code>) để nhận lượt quay random acc miễn phí.</p>
           </div>
           <div class="bg-slate-950/80 border border-emerald-500/40 px-4 py-2.5 rounded-xl text-center shrink-0">
             <div class="text-[10px] text-slate-400">Lượt quay random ẩn</div>
@@ -346,7 +343,7 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-slate-950/70 border border-slate-800 p-3 rounded-xl">
-          <input id="admin-free-code" type="text" placeholder="Nhập mã code của Admin (VD: ADMINFREE)" class="sm:col-span-8 bg-slate-900 border border-slate-700 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-mono text-white outline-none uppercase">
+          <input id="admin-free-code" type="text" placeholder="Nhập mã code (VD: ADMINFREE)" class="sm:col-span-8 bg-slate-900 border border-slate-700 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-mono text-white outline-none uppercase">
           <button onclick="redeemAdminFreeCode()" class="sm:col-span-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-2.5 px-4 rounded-xl text-xs sm:text-sm transition">
             Kích Hoạt Mã Code
           </button>
@@ -354,7 +351,7 @@
 
         <div id="hidden-random-box" class="bg-slate-950/90 border border-dashed border-emerald-500/40 rounded-2xl p-4 sm:p-5 text-center space-y-3">
           <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Khu Vực Quay Random Acc Free Ẩn</div>
-          <p id="hidden-random-status" class="text-xs sm:text-sm text-amber-300 font-semibold">🔒 Chưa có lượt quay random ẩn. Hãy nhập mã code của Admin ở trên!</p>
+          <p id="hidden-random-status" class="text-xs sm:text-sm text-amber-300 font-semibold">🔒 Chưa có lượt quay random ẩn. Hãy nhập mã code ở trên!</p>
           <button id="btn-roll-hidden-free" onclick="rollHiddenFreeAcc()" disabled class="bg-slate-800 text-slate-500 cursor-not-allowed font-black py-2.5 px-6 rounded-xl text-xs sm:text-sm inline-flex items-center gap-2 transition">
             <i data-lucide="shuffle" class="w-4 h-4"></i> Quay Random Acc Free Ngay
           </button>
@@ -363,7 +360,7 @@
       </div>
 
       <div id="free-locked-notice" class="bg-cardbg border border-slate-800 rounded-2xl p-6 text-center text-xs text-slate-400">
-        Danh sách Acc Free được ẩn mặc định. Nhập mã code của Admin để mở lượt quay random!
+        Danh sách Acc Free được ẩn mặc định. Nhập mã code để mở lượt quay random!
       </div>
       <div id="free-grid" class="hidden grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4"></div>
     </section>
@@ -576,7 +573,7 @@
         </div>
 
         <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 space-y-3">
-          <div class="text-xs font-extrabold text-cyan-300 uppercase">1. Đăng Acc Lên Kho (Supabase)</div>
+          <div class="text-xs font-extrabold text-cyan-300 uppercase">1. Đăng Acc Lên Kho</div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <select id="adm-acc-kind" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white">
               <option value="BUY">Bán acc (BUY)</option>
@@ -598,7 +595,7 @@
             <input id="adm-acc-cookie" type="text" placeholder="Cookie (nếu có)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
           </div>
           <button type="button" onclick="adminCreateAccount()" class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black py-2.5 rounded-xl text-xs sm:text-sm transition">
-            Đăng Acc Lên Supabase
+            Đăng Acc Lên Kho
           </button>
         </div>
 
@@ -757,7 +754,7 @@
           dbId: a.id,
           game: a.game,
           title: a.title,
-          desc: a.note || 'Tài khoản random từ kho ẩn Admin',
+          desc: a.note || 'Tài khoản random từ kho ẩn',
           user: a.account_user,
           pass: a.account_pass
         }));
@@ -833,7 +830,7 @@
         .eq('id', currentUser.id);
 
       if (error) {
-        console.warn('Lỗi lưu user_data lên Supabase:', error.message);
+        console.warn('Lỗi đồng bộ hồ sơ:', error.message);
       }
     }
 
@@ -1008,7 +1005,7 @@
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
       if (error) { showToast('Đăng nhập thất bại: ' + error.message); return; }
       await syncProfileFromSupabase(data.user);
-      showToast('Đã tải dữ liệu tài khoản từ Supabase!');
+      showToast('Đăng nhập thành công!');
     }
 
     async function signupSupabase() {
@@ -1124,7 +1121,7 @@
     async function redeemAdminFreeCode() {
       const input = document.getElementById('admin-free-code');
       const code = input.value.trim().toUpperCase();
-      if (!code) { showToast('Vui lòng nhập mã code của Admin!'); return; }
+      if (!code) { showToast('Vui lòng nhập mã code!'); return; }
       if (state.usedAdminCodes.includes(code)) { showToast('Bạn đã sử dụng mã code này rồi!'); return; }
 
       let bonusSpins = 0;
@@ -1152,7 +1149,7 @@
       }
 
       if (!bonusSpins) {
-        showToast('Mã code Admin không hợp lệ!');
+        showToast('Mã code không hợp lệ!');
         return;
       }
 
@@ -1173,12 +1170,12 @@
 
     function rollHiddenFreeAcc() {
       if (state.hiddenFreeSpins <= 0) {
-        showToast('Bạn chưa có lượt quay random ẩn! Hãy nhập mã code của Admin.');
+        showToast('Bạn chưa có lượt quay random ẩn! Hãy nhập mã code ở trên.');
         return;
       }
       const pool = getFreePool();
       if (pool.length === 0) {
-        showToast('Kho Acc Free ẩn đang trống! Hãy vào mục Admin thêm acc FREE_HIDDEN trước.');
+        showToast('Kho Acc Free ẩn đang trống!');
         return;
       }
       state.hiddenFreeSpins -= 1;
@@ -1193,9 +1190,9 @@
       };
       state.unlockedFreePool.unshift(item);
       state.inventory.unshift(item);
-      state.history.unshift({ time: 'Vừa xong', text: `Quay random Free Acc ẩn: ${picked.title}`, amount: '0đ', positive: true });
+      state.history.unshift({ time: 'Vừa xong', text: `Quay random Free Acc: ${picked.title}`, amount: '0đ', positive: true });
       saveState();
-      logTransactionSupabase('free_random', 0, `Quay random Free Acc ẩn: ${picked.title}`);
+      logTransactionSupabase('free_random', 0, `Quay random Free Acc: ${picked.title}`);
 
       const resBox = document.getElementById('rolled-free-result');
       resBox.classList.remove('hidden');
@@ -1247,7 +1244,7 @@
       document.getElementById('adm-acc-user').value = '';
       document.getElementById('adm-acc-pass').value = '';
       document.getElementById('adm-acc-cookie').value = '';
-      showToast('Đã lưu acc lên Supabase thành công!');
+      showToast('Đã đăng acc thành công!');
       await loadAdminAndCatalogFromSupabase();
     }
 
@@ -1287,7 +1284,7 @@
       if (!accBox || !codeBox) return;
 
       accBox.innerHTML = dbAccounts.length === 0
-        ? `<div class="text-xs text-slate-500">Chưa có acc nào trong kho. Hãy thêm acc ở form bên trên để lưu vào Supabase.</div>`
+        ? `<div class="text-xs text-slate-500">Chưa có acc nào trong kho.</div>`
         : dbAccounts.map(a => `
           <div class="flex items-center justify-between gap-2 bg-slate-900 border border-slate-800 px-3 py-2 rounded-xl text-xs">
             <div>
@@ -1322,7 +1319,7 @@
       });
       const grid = document.getElementById('buy-grid');
       if (list.length === 0) {
-        grid.innerHTML = `<div class="col-span-full bg-cardbg border border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">Chưa có acc bán nào. Hãy vào mục Admin để thêm acc và lưu vào Supabase.</div>`;
+        grid.innerHTML = `<div class="col-span-full bg-cardbg border border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">Chưa có acc bán nào trong kho.</div>`;
         return;
       }
       grid.innerHTML = list.map(acc => `
@@ -1356,7 +1353,7 @@
       const list = getRentAccounts().filter(a => game === 'ALL' || a.game === game);
       const grid = document.getElementById('rent-grid');
       if (list.length === 0) {
-        grid.innerHTML = `<div class="col-span-full bg-cardbg border border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">Chưa có acc thuê nào. Hãy vào mục Admin để thêm acc thuê và lưu vào Supabase.</div>`;
+        grid.innerHTML = `<div class="col-span-full bg-cardbg border border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">Chưa có acc thuê nào trong kho.</div>`;
         return;
       }
       grid.innerHTML = list.map(acc => `
@@ -1682,7 +1679,7 @@
       } else {
         rollBtn.disabled = true;
         rollBtn.className = 'bg-slate-800 text-slate-500 cursor-not-allowed font-black py-2.5 px-6 rounded-xl text-xs sm:text-sm inline-flex items-center gap-2 transition';
-        statusEl.textContent = '🔒 Chưa có lượt quay random ẩn. Hãy nhập mã code của Admin ở trên!';
+        statusEl.textContent = '🔒 Chưa có lượt quay random ẩn. Hãy nhập mã code ở trên!';
       }
 
       if (state.unlockedFreePool.length > 0) {
