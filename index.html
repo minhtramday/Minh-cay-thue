@@ -55,14 +55,14 @@
 
       <!-- Menu PC -->
       <nav class="hidden lg:flex items-center gap-1 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
-        <button onclick="switchSection('profile')" data-nav="profile" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-indigo-300 hover:text-white transition">2. Tài khoản</button>
-        <button onclick="switchSection('buy')" data-nav="buy" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-cyan-300 hover:text-white transition">3. Mua acc</button>
-        <button onclick="switchSection('free')" data-nav="free" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-emerald-400 hover:text-emerald-300 transition">4. Free acc</button>
-        <button onclick="switchSection('wheel')" data-nav="wheel" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-amber-400 hover:text-amber-300 transition">5. Vòng quay</button>
-        <button onclick="switchSection('rent')" data-nav="rent" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-purple-400 hover:text-purple-300 transition">6. Thuê acc</button>
-        <button onclick="switchSection('boost')" data-nav="boost" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-rose-400 hover:text-rose-300 transition">7. Cày thuê</button>
-        <button onclick="switchSection('topup')" data-nav="topup" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-teal-400 hover:text-teal-300 transition">8. Nạp tiền</button>
-        <button id="nav-admin-pc" onclick="switchSection('admin')" data-nav="admin" class="hidden tab-btn px-2.5 py-1.5 rounded-lg text-xs font-black text-amber-300 bg-amber-500/15 border border-amber-500/40 hover:text-white transition">9. Admin</button>
+        <button onclick="switchSection('profile')" data-nav="profile" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-indigo-300 hover:text-white transition">Tài khoản</button>
+        <button onclick="switchSection('buy')" data-nav="buy" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-cyan-300 hover:text-white transition">Mua acc</button>
+        <button onclick="switchSection('free')" data-nav="free" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-emerald-400 hover:text-emerald-300 transition">Free acc</button>
+        <button onclick="switchSection('wheel')" data-nav="wheel" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-amber-400 hover:text-amber-300 transition">Vòng quay</button>
+        <button onclick="switchSection('rent')" data-nav="rent" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-purple-400 hover:text-purple-300 transition">Thuê acc</button>
+        <button onclick="switchSection('boost')" data-nav="boost" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-rose-400 hover:text-rose-300 transition">Cày thuê</button>
+        <button onclick="switchSection('topup')" data-nav="topup" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-teal-400 hover:text-teal-300 transition">Nạp tiền</button>
+        <button id="nav-admin-pc" onclick="switchSection('admin')" data-nav="admin" class="hidden tab-btn px-2.5 py-1.5 rounded-lg text-xs font-black text-amber-300 bg-amber-500/15 border border-amber-500/40 hover:text-white transition">Admin</button>
       </nav>
 
       <!-- Ví & Tài khoản -->
@@ -89,28 +89,28 @@
     <div class="bg-slate-950/90 border-t border-slate-800/80 px-3 py-2">
       <div id="mobile-quick-pills" class="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1.5">
         <button onclick="switchSection('profile')" data-pill="profile" class="pill-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-600 px-2 py-1.5 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="user-circle" class="w-3.5 h-3.5 text-indigo-400"></i> 2. Tài khoản (<span id="owned-count">0</span>)
+          <i data-lucide="user-circle" class="w-3.5 h-3.5 text-indigo-400"></i> Tài khoản (<span id="owned-count">0</span>)
         </button>
         <button onclick="switchSection('buy')" data-pill="buy" class="pill-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-600 px-2 py-1.5 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-cyan-400"></i> 3. Mua acc
+          <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-cyan-400"></i> Mua acc
         </button>
         <button onclick="switchSection('free')" data-pill="free" class="pill-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-600 px-2 py-1.5 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="gift" class="w-3.5 h-3.5 text-emerald-400"></i> 4. Free acc
+          <i data-lucide="gift" class="w-3.5 h-3.5 text-emerald-400"></i> Free acc
         </button>
         <button onclick="switchSection('wheel')" data-pill="wheel" class="pill-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-600 px-2 py-1.5 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="disc" class="w-3.5 h-3.5 text-amber-400"></i> 5. Vòng quay voucher
+          <i data-lucide="disc" class="w-3.5 h-3.5 text-amber-400"></i> Vòng quay voucher
         </button>
         <button onclick="switchSection('rent')" data-pill="rent" class="pill-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-600 px-2 py-1.5 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="clock" class="w-3.5 h-3.5 text-purple-400"></i> 6. Thuê acc
+          <i data-lucide="clock" class="w-3.5 h-3.5 text-purple-400"></i> Thuê acc
         </button>
         <button onclick="switchSection('boost')" data-pill="boost" class="pill-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-600 px-2 py-1.5 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="swords" class="w-3.5 h-3.5 text-rose-400"></i> 7. Cày thuê
+          <i data-lucide="swords" class="w-3.5 h-3.5 text-rose-400"></i> Cày thuê
         </button>
         <button onclick="switchSection('topup')" data-pill="topup" class="pill-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-600 px-2 py-1.5 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="wallet" class="w-3.5 h-3.5 text-teal-400"></i> 8. Nạp tiền
+          <i data-lucide="wallet" class="w-3.5 h-3.5 text-teal-400"></i> Nạp tiền
         </button>
         <button id="pill-admin" onclick="switchSection('admin')" data-pill="admin" class="hidden pill-btn bg-amber-500/15 border border-amber-500/50 text-amber-300 hover:bg-amber-500/25 px-2 py-1.5 rounded-lg text-[11px] font-black items-center justify-center gap-1.5 transition col-span-2 sm:col-span-4 lg:col-span-7">
-          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-400"></i> 9. Quản trị Admin (Đăng Acc & Tạo Code)
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-400"></i> Quản trị Admin (Đăng Acc & Tạo Code)
         </button>
       </div>
     </div>
@@ -142,7 +142,7 @@
             </div>
             <span class="text-xs font-mono font-bold bg-slate-950/80 border border-indigo-500/30 text-indigo-300 px-2.5 py-1 rounded-lg">Kho: <span id="home-owned-count">0</span></span>
           </div>
-          <div class="text-lg sm:text-2xl font-black text-white">2. Tài khoản</div>
+          <div class="text-lg sm:text-2xl font-black text-white">Tài khoản</div>
           <p class="text-xs sm:text-sm text-indigo-200/80 mt-1">Đăng nhập, đăng ký, quản lý ví & kho acc đã nhận.</p>
           <div class="mt-4 inline-flex items-center gap-1 text-xs sm:text-sm font-extrabold text-indigo-300">Bấm để mở →</div>
         </button>
@@ -154,7 +154,7 @@
             </div>
             <span class="text-xs font-mono font-bold bg-slate-950/80 border border-cyan-500/30 text-cyan-300 px-2.5 py-1 rounded-lg">Acc: <span id="home-buy-count">0</span></span>
           </div>
-          <div class="text-lg sm:text-2xl font-black text-white">3. Mua acc</div>
+          <div class="text-lg sm:text-2xl font-black text-white">Mua acc</div>
           <p class="text-xs sm:text-sm text-cyan-200/80 mt-1">Kho bán acc trống chờ bạn thêm acc trên Supabase.</p>
           <div class="mt-4 inline-flex items-center gap-1 text-xs sm:text-sm font-extrabold text-cyan-300">Bấm để mở →</div>
         </button>
@@ -166,7 +166,7 @@
             </div>
             <span class="text-xs font-mono font-bold bg-slate-950/80 border border-emerald-500/30 text-emerald-300 px-2.5 py-1 rounded-lg">Lượt: <span id="home-free-spins">0</span></span>
           </div>
-          <div class="text-lg sm:text-2xl font-black text-white">4. Free acc</div>
+          <div class="text-lg sm:text-2xl font-black text-white">Free acc</div>
           <p class="text-xs sm:text-sm text-emerald-200/80 mt-1">Nhập mã code Admin để mở lượt quay random acc free ẩn.</p>
           <div class="mt-4 inline-flex items-center gap-1 text-xs sm:text-sm font-extrabold text-emerald-300">Bấm để mở →</div>
         </button>
@@ -178,7 +178,7 @@
             </div>
             <span class="text-xs font-mono font-bold bg-slate-950/80 border border-amber-500/30 text-amber-300 px-2.5 py-1 rounded-lg">Lượt: <span id="home-wheel-spins">3</span></span>
           </div>
-          <div class="text-lg sm:text-2xl font-black text-white">5. Vòng quay voucher</div>
+          <div class="text-lg sm:text-2xl font-black text-white">Vòng quay voucher</div>
           <p class="text-xs sm:text-sm text-amber-200/80 mt-1">Quay nhận mã giảm giá tới 50% & tiền cộng thẳng ví.</p>
           <div class="mt-4 inline-flex items-center gap-1 text-xs sm:text-sm font-extrabold text-amber-300">Bấm để mở →</div>
         </button>
@@ -190,7 +190,7 @@
             </div>
             <span class="text-xs font-mono font-bold bg-slate-950/80 border border-purple-500/30 text-purple-300 px-2.5 py-1 rounded-lg">Acc: <span id="home-rent-count">0</span></span>
           </div>
-          <div class="text-lg sm:text-2xl font-black text-white">6. Thuê acc</div>
+          <div class="text-lg sm:text-2xl font-black text-white">Thuê acc</div>
           <p class="text-xs sm:text-sm text-purple-200/80 mt-1">Kho thuê acc theo giờ trống chờ bạn thêm acc trên Supabase.</p>
           <div class="mt-4 inline-flex items-center gap-1 text-xs sm:text-sm font-extrabold text-purple-300">Bấm để mở →</div>
         </button>
@@ -202,7 +202,7 @@
             </div>
             <span class="text-xs font-mono font-bold bg-slate-950/80 border border-rose-500/30 text-rose-300 px-2.5 py-1 rounded-lg">Cày Thuê</span>
           </div>
-          <div class="text-lg sm:text-2xl font-black text-white">7. Cày thuê</div>
+          <div class="text-lg sm:text-2xl font-black text-white">Cày thuê</div>
           <p class="text-xs sm:text-sm text-rose-200/80 mt-1">Xem bảng gói cày thuê Roblox / đa game & đặt đơn nhanh.</p>
           <div class="mt-4 inline-flex items-center gap-1 text-xs sm:text-sm font-extrabold text-rose-300">Bấm để mở →</div>
         </button>
@@ -214,7 +214,7 @@
             </div>
             <span class="text-xs font-mono font-bold bg-slate-950/80 border border-teal-500/30 text-teal-300 px-2.5 py-1 rounded-lg">Ngân Hàng / Card</span>
           </div>
-          <div class="text-lg sm:text-2xl font-black text-white">8. Nạp tiền</div>
+          <div class="text-lg sm:text-2xl font-black text-white">Nạp tiền</div>
           <p class="text-xs sm:text-sm text-teal-200/80 mt-1">Chọn 1 trong 2 cách: Nạp ngân hàng hoặc Nạp card.</p>
           <div class="mt-4 inline-flex items-center gap-1 text-xs sm:text-sm font-extrabold text-teal-300">Bấm để mở →</div>
         </button>
@@ -226,14 +226,14 @@
             </div>
             <span class="text-xs font-mono font-bold bg-slate-950/80 border border-amber-500/30 text-amber-300 px-2.5 py-1 rounded-lg">Admin</span>
           </div>
-          <div class="text-lg sm:text-2xl font-black text-white">9. Quản trị Admin</div>
+          <div class="text-lg sm:text-2xl font-black text-white">Quản trị Admin</div>
           <p class="text-xs sm:text-sm text-amber-200/80 mt-1">Thêm acc bán, acc thuê, acc free ẩn & tạo mã code random.</p>
           <div class="mt-4 inline-flex items-center gap-1 text-xs sm:text-sm font-extrabold text-amber-300">Bấm để mở →</div>
         </button>
       </div>
     </section>
 
-    <!-- 2. TÀI KHOẢN -->
+    <!-- TÀI KHOẢN -->
     <section id="sec-profile" class="app-section hidden space-y-5">
       <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
@@ -344,12 +344,12 @@
       </div>
     </section>
 
-    <!-- 3. MUA ACC -->
+    <!-- MUA ACC -->
     <section id="sec-buy" class="app-section hidden space-y-4">
       <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 class="text-lg font-black text-white flex items-center gap-2">
-            <i data-lucide="shopping-bag" class="w-5 h-5 text-cyan-400"></i> 3. Mua Acc Trắng Thông Tin
+            <i data-lucide="shopping-bag" class="w-5 h-5 text-cyan-400"></i> Mua Acc Trắng Thông Tin
           </h2>
           <p class="text-xs text-slate-400">Giao tự động 100% sau khi thanh toán • Hỗ trợ áp dụng Voucher</p>
         </div>
@@ -372,12 +372,12 @@
       <div id="buy-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4"></div>
     </section>
 
-    <!-- 4. FREE ACC -->
+    <!-- FREE ACC -->
     <section id="sec-free" class="app-section hidden space-y-4">
       <div class="bg-gradient-to-r from-emerald-950/90 via-slate-900 to-teal-950/90 border border-emerald-500/40 rounded-2xl p-4 sm:p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">4. FREE ACC • QUAY RANDOM ẨN</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">FREE ACC • QUAY RANDOM ẨN</span>
             <h2 class="text-lg sm:text-2xl font-black text-white mt-1.5">Nhập Mã Code Admin Để Mở Lượt Quay Random</h2>
             <p class="text-xs text-slate-300 mt-1">Kho Acc Free đang ẩn. Nhập mã code do Admin cấp (VD: <code class="text-emerald-300 bg-slate-950 px-1.5 py-0.5 rounded">ADMINFREE</code>) để nhận lượt quay random acc miễn phí.</p>
           </div>
@@ -410,7 +410,7 @@
       <div id="free-grid" class="hidden grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4"></div>
     </section>
 
-    <!-- 5. VÒNG QUAY VOUCHER -->
+    <!-- VÒNG QUAY VOUCHER -->
     <section id="sec-wheel" class="app-section hidden space-y-4">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center bg-cardbg border border-slate-800 rounded-2xl p-4 sm:p-6">
         <div class="lg:col-span-6 flex flex-col items-center justify-center relative">
@@ -424,7 +424,7 @@
         </div>
         <div class="lg:col-span-6 space-y-4">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> 5. VÒNG QUAY VOUCHER
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> VÒNG QUAY VOUCHER
           </div>
           <h2 class="text-xl sm:text-2xl font-black text-white">Quay Voucher Giảm Giá 50% & Tiền Mặt</h2>
           <p class="text-xs sm:text-sm text-slate-300">
@@ -438,12 +438,12 @@
       </div>
     </section>
 
-    <!-- 6. THUÊ ACC -->
+    <!-- THUÊ ACC -->
     <section id="sec-rent" class="app-section hidden space-y-4">
       <div class="bg-gradient-to-r from-purple-950/90 via-slate-900 to-indigo-950/90 border border-purple-500/40 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 class="text-lg font-black text-white flex items-center gap-2">
-            <i data-lucide="clock" class="w-5 h-5 text-purple-400"></i> 6. Thuê Acc Theo Giờ
+            <i data-lucide="clock" class="w-5 h-5 text-purple-400"></i> Thuê Acc Theo Giờ
           </h2>
           <p class="text-xs text-slate-300">Cấp ngay Tài khoản + Mật khẩu + Cookie Roblox • Đếm ngược thời gian thực</p>
         </div>
@@ -463,12 +463,12 @@
       <div id="rent-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4"></div>
     </section>
 
-    <!-- 7. CÀY THUÊ -->
+    <!-- CÀY THUÊ -->
     <section id="sec-boost" class="app-section hidden space-y-4">
       <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 sm:p-5">
         <div class="mb-4">
           <h2 class="text-lg font-black text-white flex items-center gap-2">
-            <i data-lucide="swords" class="w-5 h-5 text-rose-400"></i> 7. Dịch Vụ Cày Thuê
+            <i data-lucide="swords" class="w-5 h-5 text-rose-400"></i> Dịch Vụ Cày Thuê
           </h2>
           <p class="text-xs text-slate-400">Cày tay 100%, giao nhận nhanh, theo dõi trạng thái đơn trực tiếp</p>
         </div>
@@ -476,13 +476,13 @@
       </div>
     </section>
 
-    <!-- 8. NẠP TIỀN -->
+    <!-- NẠP TIỀN -->
     <section id="sec-topup" class="app-section hidden space-y-4">
       <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h2 class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
-              <i data-lucide="wallet" class="w-5 h-5 text-cyan-400"></i> 8. Nạp Tiền Vào Ví
+              <i data-lucide="wallet" class="w-5 h-5 text-cyan-400"></i> Nạp Tiền Vào Ví
             </h2>
             <p class="text-xs text-slate-400">Chọn 1 trong 2 cách nạp bên dưới để hiển thị form tương ứng</p>
           </div>
@@ -606,7 +606,7 @@
       </div>
     </section>
 
-    <!-- 9. QUẢN TRỊ ADMIN (CHỈ HIỆN CHO hc3321515@gmail.com) -->
+    <!-- QUẢN TRỊ ADMIN (CHỈ HIỆN CHO hc3321515@gmail.com) -->
     <section id="sec-admin" class="app-section hidden space-y-5">
       <div class="bg-cardbg border border-amber-500/40 rounded-2xl p-4 sm:p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
@@ -698,16 +698,16 @@
       <i data-lucide="home" class="w-4 h-4"></i> Trang chủ
     </button>
     <button onclick="switchSection('buy')" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-cyan-400">
-      <i data-lucide="shopping-bag" class="w-4 h-4"></i> 3. Mua acc
+      <i data-lucide="shopping-bag" class="w-4 h-4"></i> Mua acc
     </button>
     <button onclick="switchSection('rent')" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-purple-400">
-      <i data-lucide="clock" class="w-4 h-4"></i> 6. Thuê acc
+      <i data-lucide="clock" class="w-4 h-4"></i> Thuê acc
     </button>
     <button onclick="switchSection('free')" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-emerald-400">
-      <i data-lucide="gift" class="w-4 h-4"></i> 4. Free acc
+      <i data-lucide="gift" class="w-4 h-4"></i> Free acc
     </button>
     <button onclick="switchSection('profile')" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-indigo-400">
-      <i data-lucide="user" class="w-4 h-4"></i> 2. Tài khoản
+      <i data-lucide="user" class="w-4 h-4"></i> Tài khoản
     </button>
   </nav>
 
@@ -1375,7 +1375,7 @@
       });
       const grid = document.getElementById('buy-grid');
       if (list.length === 0) {
-        grid.innerHTML = `<div class="col-span-full bg-cardbg border border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">Chưa có acc bán nào. Hãy vào mục 9. Admin để thêm acc và lưu vào Supabase.</div>`;
+        grid.innerHTML = `<div class="col-span-full bg-cardbg border border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">Chưa có acc bán nào. Hãy vào mục Admin để thêm acc và lưu vào Supabase.</div>`;
         return;
       }
       grid.innerHTML = list.map(acc => `
@@ -1409,7 +1409,7 @@
       const list = getRentAccounts().filter(a => game === 'ALL' || a.game === game);
       const grid = document.getElementById('rent-grid');
       if (list.length === 0) {
-        grid.innerHTML = `<div class="col-span-full bg-cardbg border border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">Chưa có acc thuê nào. Hãy vào mục 9. Admin để thêm acc thuê và lưu vào Supabase.</div>`;
+        grid.innerHTML = `<div class="col-span-full bg-cardbg border border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">Chưa có acc thuê nào. Hãy vào mục Admin để thêm acc thuê và lưu vào Supabase.</div>`;
         return;
       }
       grid.innerHTML = list.map(acc => `
@@ -1464,7 +1464,7 @@
       if (!acc) return;
       const voucherOptions = `<option value="">-- Không dùng Voucher (${state.vouchers.length} mã) --</option>` +
         state.vouchers.map((v, idx) => `<option value="${idx}">${v.label}</option>`).join('');
-      document.getElementById('modal-badge').textContent = '3. MUA ACC';
+      document.getElementById('modal-badge').textContent = 'MUA ACC';
       document.getElementById('modal-title').textContent = acc.title;
       document.getElementById('modal-body').innerHTML = `
         <div class="bg-slate-950 border border-slate-800 p-3 rounded-xl space-y-1.5">
@@ -1520,7 +1520,7 @@
     function openRentModal(id) {
       const acc = getRentAccounts().find(a => a.id === id);
       if (!acc) return;
-      document.getElementById('modal-badge').textContent = '6. THUÊ ACC';
+      document.getElementById('modal-badge').textContent = 'THUÊ ACC';
       document.getElementById('modal-title').textContent = acc.title;
       document.getElementById('modal-body').innerHTML = `
         <div class="grid grid-cols-2 gap-2">
@@ -1583,7 +1583,7 @@
     function openBoostModal(id) {
       const b = BOOST_SERVICES.find(x => x.id === id);
       if (!b) return;
-      document.getElementById('modal-badge').textContent = '7. CÀY THUÊ';
+      document.getElementById('modal-badge').textContent = 'CÀY THUÊ';
       document.getElementById('modal-title').textContent = b.title;
       document.getElementById('modal-body').innerHTML = `
         <div class="space-y-2.5">
