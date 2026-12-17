@@ -3,442 +3,313 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vòng Quay Voucher - Minh Cày Thuê</title>
+  <title>Minh Cày Thuê - Nạp Card & Vòng Quay Voucher</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <style>
-    body {
-      background: radial-gradient(circle at top, #1e1b4b 0%, #090d16 65%);
-      color: #f8fafc;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-    .wheel-pointer {
-      width: 0;
-      height: 0;
-      border-left: 16px solid transparent;
-      border-right: 16px solid transparent;
-      border-top: 32px solid #facc15;
-      filter: drop-shadow(0 4px 10px rgba(250, 204, 21, 0.55));
-    }
-    .wheel-canvas {
-      transition: transform 4.5s cubic-bezier(0.17, 0.67, 0.12, 0.99);
-    }
-  </style>
 </head>
-<body class="min-h-screen flex flex-col">
-  <!-- Header -->
-  <header class="border-b border-slate-800/80 bg-slate-950/70 backdrop-blur sticky top-0 z-20">
-    <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-amber-300 font-bold">
-          <i class="fa-solid fa-ticket"></i>
-        </div>
-        <div>
-          <h1 class="font-bold text-base sm:text-lg leading-tight">Vòng Quay Voucher</h1>
-          <p class="text-xs text-slate-400">Minh Cày Thuê • Nhập code nhận lượt quay hên xui</p>
-        </div>
+<body class="bg-slate-950 text-slate-100 min-h-screen p-4 sm:p-6">
+  <div class="max-w-5xl mx-auto space-y-8">
+    <!-- Top Bar -->
+    <header class="flex flex-wrap items-center justify-between gap-4 bg-slate-900 border border-slate-800 rounded-2xl p-4">
+      <div>
+        <h1 class="font-bold text-lg text-amber-300">Minh Cày Thuê</h1>
+        <p class="text-xs text-slate-400">Nạp thẻ cào tự động Thẻ Siêu Rẻ & Vòng quay voucher nhập code</p>
       </div>
-
-      <div class="flex items-center gap-2 bg-slate-900 border border-slate-700/80 px-3.5 py-2 rounded-xl">
-        <i class="fa-solid fa-rotate text-amber-400 text-sm"></i>
-        <span class="text-xs text-slate-300">Lượt quay hiện có:</span>
-        <span id="spin-count" class="font-extrabold text-amber-300 text-base">0</span>
-      </div>
-    </div>
-  </header>
-
-  <!-- Main Content -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-    <!-- Left: Wheel -->
-    <section class="lg:col-span-7 bg-slate-900/75 border border-slate-800 rounded-3xl p-6 flex flex-col items-center shadow-2xl">
-      <div class="relative flex flex-col items-center">
-        <div class="wheel-pointer -mb-3 z-10"></div>
-
-        <div class="relative w-72 h-72 sm:w-80 sm:h-80 rounded-full p-2 bg-gradient-to-br from-amber-300 via-amber-500 to-orange-600 shadow-[0_0_40px_rgba(245,158,11,0.25)]">
-          <canvas id="wheelCanvas" width="400" height="400" class="wheel-canvas w-full h-full rounded-full bg-slate-950"></canvas>
-          <button
-            id="centerSpinBtn"
-            onclick="spinWheel()"
-            type="button"
-            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-slate-950 border-4 border-amber-400 text-amber-300 font-extrabold text-xs tracking-wide shadow-lg hover:scale-105 active:scale-95 transition cursor-pointer"
-          >
-            QUAY
-          </button>
+      <div class="flex items-center gap-3 text-sm">
+        <div class="bg-slate-950 border border-slate-800 px-3 py-1.5 rounded-xl">
+          Số dư: <strong id="userBalance" class="text-emerald-400">0đ</strong>
         </div>
-      </div>
-
-      <button
-        id="spinBtn"
-        onclick="spinWheel()"
-        type="button"
-        class="mt-6 w-full max-w-xs py-3.5 px-6 rounded-2xl font-bold text-slate-950 bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400 hover:brightness-105 disabled:opacity-45 disabled:cursor-not-allowed transition shadow-lg cursor-pointer"
-      >
-        <i class="fa-solid fa-dharmachakra mr-2"></i>Quay Voucher Ngay
-      </button>
-
-      <p id="statusText" class="mt-3 text-xs sm:text-sm text-slate-400 text-center">
-        Hiện có <strong class="text-amber-300">0</strong> lượt quay. Hãy nhập code hợp lệ bên cạnh để thử vận may nhận lượt!
-      </p>
-    </section>
-
-    <!-- Right: Code Input & History -->
-    <aside class="lg:col-span-5 space-y-6">
-      <!-- Redeem Code Card -->
-      <div class="bg-slate-900/75 border border-slate-800 rounded-3xl p-6 shadow-xl">
-        <div class="flex items-center justify-between mb-2">
-          <h2 class="font-bold text-base flex items-center gap-2">
-            <i class="fa-solid fa-key text-amber-400"></i>
-            Nhập Code Nhận Lượt Quay
-          </h2>
-          <span class="text-[11px] px-2.5 py-1 rounded-full bg-amber-400/10 text-amber-300 border border-amber-400/25">
-            Hên xui theo code
-          </span>
+        <div class="bg-slate-950 border border-slate-800 px-3 py-1.5 rounded-xl">
+          Lượt quay: <strong id="spinCount" class="text-amber-300">0</strong>
         </div>
-        <p class="text-xs text-slate-400 mb-4 leading-relaxed">
-          Không có lượt quay tặng sẵn. Mỗi code hợp lệ chỉ dùng được <strong>1 lần</strong> trên trình duyệt này và có tỉ lệ hên xui trúng lượt quay (0, 1 hoặc 2 lượt).
-        </p>
+        <button id="authBtn" onclick="toggleDemoLogin()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold cursor-pointer">
+          Đăng nhập
+        </button>
+      </div>
+    </header>
 
-        <form id="codeForm" onsubmit="handleRedeemCode(event)" class="space-y-3">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Phần 1: Nạp Card Thẻ Siêu Rẻ -->
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+        <h2 class="font-bold text-base flex items-center gap-2 text-emerald-400">
+          <i class="fa-solid fa-credit-card"></i> Nạp Card Tự Động (Thẻ Siêu Rẻ)
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="giftCodeInput" class="block text-xs font-medium text-slate-300 mb-1.5">
-              Mã Giftcode / Code sự kiện
-            </label>
-            <input
-              id="giftCodeInput"
-              type="text"
-              autocomplete="off"
-              placeholder="VD: MINHCAYTHUE, LUCKY2026, VIP100..."
-              class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-sm uppercase tracking-wider text-white placeholder:normal-case placeholder:tracking-normal"
-            />
+            <label class="block text-xs text-slate-400 mb-1">Nhà mạng</label>
+            <select id="card-telco" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm">
+              <option value="Viettel">Viettel</option>
+              <option value="Mobifone">Mobifone</option>
+              <option value="Vinaphone">Vinaphone</option>
+              <option value="Garena">Garena</option>
+              <option value="Zing">Zing</option>
+            </select>
           </div>
-
-          <button
-            type="submit"
-            class="w-full py-3 px-4 rounded-xl font-bold text-sm bg-indigo-500 hover:bg-indigo-400 text-white transition cursor-pointer"
-          >
-            <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Kích Hoạt Code
-          </button>
-        </form>
-
-        <div id="codeFeedback" class="mt-3 text-xs rounded-xl px-3.5 py-2.5 hidden"></div>
-
-        <!-- Gợi ý mã mẫu để test -->
-        <div class="mt-4 pt-4 border-t border-slate-800">
-          <p class="text-[11px] text-slate-400 mb-2">Mã mẫu để test nhanh (nhấn để điền):</p>
-          <div class="flex flex-wrap gap-1.5">
-            <button type="button" onclick="fillSampleCode('MINHCAYTHUE')" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">MINHCAYTHUE</button>
-            <button type="button" onclick="fillSampleCode('LUCKY2026')" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">LUCKY2026</button>
-            <button type="button" onclick="fillSampleCode('VIPVOUCHER')" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">VIPVOUCHER</button>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Mệnh giá</label>
+            <select id="card-amount" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm">
+              <option value="10000">10,000đ</option>
+              <option value="20000">20,000đ</option>
+              <option value="50000">50,000đ</option>
+              <option value="100000">100,000đ</option>
+              <option value="200000">200,000đ</option>
+              <option value="500000">500,000đ</option>
+            </select>
           </div>
         </div>
-      </div>
 
-      <!-- History Card -->
-      <div class="bg-slate-900/75 border border-slate-800 rounded-3xl p-6 shadow-xl">
-        <div class="flex items-center justify-between mb-3">
-          <h2 class="font-bold text-base flex items-center gap-2">
-            <i class="fa-solid fa-clock-rotate-left text-emerald-400"></i>
-            Lịch Sử Voucher & Code
-          </h2>
-          <button type="button" onclick="clearHistory()" class="text-[11px] text-slate-400 hover:text-rose-400 cursor-pointer">
-            Xóa lịch sử
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Số Serial</label>
+            <input id="card-serial" type="text" placeholder="Nhập số serial..." class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Mã thẻ (PIN)</label>
+            <input id="card-pin" type="text" placeholder="Nhập mã thẻ..." class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm" />
+          </div>
+        </div>
+
+        <button onclick="submitScratchCard()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm cursor-pointer">
+          Gửi Card Ngay
+        </button>
+        <p id="cardMsg" class="text-xs text-slate-300 min-h-[18px]"></p>
+      </section>
+
+      <!-- Phần 2: Vòng Quay Voucher (Chỉ có nhập code mới hên xui nhận lượt) -->
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+        <h2 class="font-bold text-base flex items-center gap-2 text-amber-300">
+          <i class="fa-solid fa-dharmachakra"></i> Vòng Quay Voucher (Nhập Code Hên Xui)
+        </h2>
+
+        <div class="flex flex-col items-center">
+          <div class="w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-t-[18px] border-t-amber-400 -mb-2 z-10"></div>
+          <canvas id="wheel" width="240" height="240" class="rounded-full border-4 border-amber-400 transition-transform duration-[4000ms] ease-out"></canvas>
+          <button id="spinBtn" onclick="spinWheel()" class="mt-3 w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm disabled:opacity-40 cursor-pointer">
+            Quay Voucher
           </button>
         </div>
-        <ul id="historyList" class="space-y-2 max-h-60 overflow-y-auto pr-1 text-xs">
-          <li class="text-slate-500 text-center py-4">Chưa có lượt quay hoặc code nào được sử dụng.</li>
-        </ul>
-      </div>
-    </aside>
-  </main>
 
-  <!-- Result Modal -->
-  <div id="resultModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-slate-900 border border-amber-400/40 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl">
-      <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-400/15 text-amber-300 flex items-center justify-center text-2xl mb-3">
-        <i class="fa-solid fa-gift"></i>
-      </div>
-      <h3 class="font-extrabold text-lg text-white">Kết Quả Vòng Quay</h3>
-      <p id="modalRewardText" class="mt-2 text-amber-300 font-bold text-base"></p>
-      <p id="modalSubText" class="mt-1 text-xs text-slate-400"></p>
-      <button
-        type="button"
-        onclick="closeResultModal()"
-        class="mt-5 w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm cursor-pointer"
-      >
-        Đóng lại
-      </button>
+        <div class="pt-3 border-t border-slate-800 space-y-2">
+          <p class="text-xs text-slate-400">Không tặng 3 lượt miễn phí. Nhập code hợp lệ (1 lần/code) để hên xui nhận lượt:</p>
+          <div class="flex gap-2">
+            <input id="codeInput" type="text" placeholder="VD: MINHCAYTHUE, LUCKY2026" class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm uppercase" />
+            <button onclick="redeemCode()" class="px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-sm font-bold cursor-pointer">
+              Nhập code
+            </button>
+          </div>
+          <p id="wheelMsg" class="text-xs text-amber-300 min-h-[18px]"></p>
+        </div>
+      </section>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEYS = {
-      spins: 'mct_voucher_spins_v1',
-      usedCodes: 'mct_voucher_used_codes_v1',
-      history: 'mct_voucher_history_v1',
+    // Cấu hình Supabase Edge Function gạch thẻ
+    const TSR_CARD_CONFIG = {
+      endpoint: "https://<project-ref>.supabase.co/functions/v1/tsr-card",
+      enabled: true,
     };
 
-    // Cấu hình các code hợp lệ & bảng tỉ lệ hên xui nhận lượt quay khi nhập code
-    // each outcome: { spins: số lượt nhận được, weight: trọng số hên xui }
-    const VALID_CODES = {
+    // Cấu hình code & tỉ lệ hên xui nhận lượt quay (0 lượt miễn phí mặc định)
+    const VOUCHER_CODES = {
       MINHCAYTHUE: [
-        { spins: 0, weight: 35, label: 'Trượt lượt (0 lượt)' },
-        { spins: 1, weight: 50, label: '+1 lượt quay' },
-        { spins: 2, weight: 15, label: '+2 lượt quay' },
+        { spins: 0, w: 35 },
+        { spins: 1, w: 50 },
+        { spins: 2, w: 15 },
       ],
       LUCKY2026: [
-        { spins: 0, weight: 25, label: 'Chúc may mắn lần sau (0 lượt)' },
-        { spins: 1, weight: 55, label: '+1 lượt quay' },
-        { spins: 2, weight: 20, label: '+2 lượt quay' },
-      ],
-      VIPVOUCHER: [
-        { spins: 0, weight: 15, label: 'Hụt mất rồi (0 lượt)' },
-        { spins: 1, weight: 50, label: '+1 lượt quay' },
-        { spins: 3, weight: 35, label: '+3 lượt quay VIP' },
+        { spins: 0, w: 25 },
+        { spins: 1, w: 55 },
+        { spins: 2, w: 20 },
       ],
     };
 
-    // Các ô phần thưởng trên vòng quay voucher
-    const PRIZES = [
-      { label: 'Voucher 10K', color: '#1e293b', textColor: '#f8fafc', codeHint: 'MCT10K' },
-      { label: 'Chúc May Mắn', color: '#334155', textColor: '#cbd5e1', codeHint: null },
-      { label: 'Voucher 20K', color: '#7c2d12', textColor: '#fed7aa', codeHint: 'MCT20K' },
-      { label: '+1 Lượt Quay', color: '#065f46', textColor: '#a7f3d0', codeHint: 'BONUS_SPIN' },
-      { label: 'Voucher 50K', color: '#4c1d95', textColor: '#ddd6fe', codeHint: 'MCT50K' },
-      { label: 'Giảm 15% Cày', color: '#0369a1', textColor: '#bae6fd', codeHint: 'SALE15' },
-    ];
+    const PRIZES = ["Voucher 10K", "Chúc may mắn", "Voucher 20K", "+1 Lượt", "Voucher 50K", "Giảm 15%"];
+    const COLORS = ["#1e293b", "#334155", "#7c2d12", "#065f46", "#4c1d95", "#0369a1"];
 
-    // Luôn khởi tạo 0 lượt quay (không tặng 3 lượt mặc định)
-    let spins = Number(localStorage.getItem(STORAGE_KEYS.spins) || 0);
-    if (!Number.isFinite(spins) || spins < 0) spins = 0;
-
-    let usedCodes = JSON.parse(localStorage.getItem(STORAGE_KEYS.usedCodes) || '[]');
-    let history = JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || '[]');
+    let currentUser = JSON.parse(localStorage.getItem("mct_user") || "null");
+    let spins = Number(localStorage.getItem("mct_spins") || 0) || 0;
+    let usedCodes = JSON.parse(localStorage.getItem("mct_used_codes") || "[]");
+    let deg = 0;
     let isSpinning = false;
-    let currentRotation = 0;
 
-    const canvas = document.getElementById('wheelCanvas');
-    const ctx = canvas.getContext('2d');
+    const canvas = document.getElementById("wheel");
+    const ctx = canvas.getContext("2d");
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEYS.spins, String(spins));
-      localStorage.setItem(STORAGE_KEYS.usedCodes, JSON.stringify(usedCodes));
-      localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(history));
+    function formatVND(n) {
+      return Number(n || 0).toLocaleString("vi-VN") + "đ";
+    }
+
+    function syncUI() {
+      localStorage.setItem("mct_user", JSON.stringify(currentUser));
+      localStorage.setItem("mct_spins", String(spins));
+      localStorage.setItem("mct_used_codes", JSON.stringify(usedCodes));
+
+      document.getElementById("userBalance").textContent = formatVND(currentUser?.balance || 0);
+      document.getElementById("spinCount").textContent = spins;
+      document.getElementById("authBtn").textContent = currentUser ? currentUser.email : "Đăng nhập";
+      document.getElementById("spinBtn").disabled = isSpinning || spins <= 0;
+    }
+
+    function toggleDemoLogin() {
+      if (currentUser) {
+        currentUser = null;
+      } else {
+        currentUser = { id: "demo-user-01", email: "user@minhcaythue.vn", balance: 0, totalTopup: 0 };
+      }
+      syncUI();
+    }
+
+    async function submitScratchCard() {
+      const msgEl = document.getElementById("cardMsg");
+      if (!currentUser) {
+        msgEl.textContent = "Vui lòng bấm Đăng nhập trước khi nạp card.";
+        return;
+      }
+
+      const telco = document.getElementById("card-telco").value.trim();
+      const amount = Number(document.getElementById("card-amount").value || 0);
+      const serial = document.getElementById("card-serial").value.trim();
+      const pin = document.getElementById("card-pin").value.trim();
+
+      if (!telco || !amount || !serial || !pin) {
+        msgEl.textContent = "Nhập đầy đủ nhà mạng, mệnh giá, serial và mã thẻ.";
+        return;
+      }
+
+      if (!TSR_CARD_CONFIG.enabled || TSR_CARD_CONFIG.endpoint.includes("<project-ref>")) {
+        msgEl.textContent = "Hãy thay <project-ref> bằng mã project Supabase của bạn.";
+        return;
+      }
+
+      const requestId = `CARD_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+      msgEl.textContent = "Đang gửi thẻ lên hệ thống...";
+
+      try {
+        const res = await fetch(TSR_CARD_CONFIG.endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "charge",
+            request_id: requestId,
+            telco,
+            amount,
+            serial,
+            pin,
+            user_id: currentUser.id,
+          }),
+        });
+
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          msgEl.textContent = data.message || "Gửi thẻ thất bại.";
+          return;
+        }
+
+        if (data.status === "success") {
+          const received = Number(data.credited_amount || amount);
+          currentUser.balance = Number(currentUser.balance || 0) + received;
+          currentUser.totalTopup = Number(currentUser.totalTopup || 0) + received;
+          msgEl.textContent = `Nạp thành công +${formatVND(received)}!`;
+        } else if (data.status === "pending") {
+          msgEl.textContent = `Thẻ đang chờ duyệt (Mã GD: ${requestId}).`;
+        } else {
+          msgEl.textContent = data.message || "Thẻ không hợp lệ.";
+        }
+
+        document.getElementById("card-serial").value = "";
+        document.getElementById("card-pin").value = "";
+        syncUI();
+      } catch (err) {
+        msgEl.textContent = "Lỗi kết nối Edge Function: " + err.message;
+      }
     }
 
     function drawWheel() {
-      const cx = canvas.width / 2;
-      const cy = canvas.height / 2;
-      const radius = canvas.width / 2 - 6;
-      const sliceAngle = (Math.PI * 2) / PRIZES.length;
-
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      PRIZES.forEach((prize, i) => {
-        const startAngle = i * sliceAngle - Math.PI / 2;
-        const endAngle = startAngle + sliceAngle;
-
+      const r = canvas.width / 2;
+      const step = (Math.PI * 2) / PRIZES.length;
+      PRIZES.forEach((label, i) => {
+        const a0 = i * step - Math.PI / 2;
+        const a1 = a0 + step;
         ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.arc(cx, cy, radius, startAngle, endAngle);
+        ctx.moveTo(r, r);
+        ctx.arc(r, r, r - 2, a0, a1);
         ctx.closePath();
-        ctx.fillStyle = prize.color;
+        ctx.fillStyle = COLORS[i];
         ctx.fill();
-
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = 'rgba(250, 204, 21, 0.35)';
-        ctx.stroke();
-
         ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(startAngle + sliceAngle / 2);
-        ctx.textAlign = 'right';
-        ctx.fillStyle = prize.textColor;
-        ctx.font = 'bold 17px system-ui, sans-serif';
-        ctx.fillText(prize.label, radius - 18, 6);
+        ctx.translate(r, r);
+        ctx.rotate(a0 + step / 2);
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#fff";
+        ctx.font = "bold 12px sans-serif";
+        ctx.fillText(label, r - 10, 4);
         ctx.restore();
       });
     }
 
-    function updateUI() {
-      document.getElementById('spin-count').textContent = spins;
-      const disabled = isSpinning || spins <= 0;
-      document.getElementById('spinBtn').disabled = disabled;
-      document.getElementById('centerSpinBtn').disabled = disabled;
-
-      const statusEl = document.getElementById('statusText');
-      if (spins <= 0) {
-        statusEl.innerHTML =
-          'Bạn đang có <strong class="text-rose-400">0</strong> lượt quay. Nhập code hợp lệ bên cạnh để hên xui nhận lượt!';
-      } else {
-        statusEl.innerHTML =
-          `Bạn đang có <strong class="text-amber-300">${spins}</strong> lượt quay. Bấm <strong>Quay Voucher Ngay</strong> để nhận thưởng!`;
-      }
-
-      renderHistory();
-    }
-
-    function renderHistory() {
-      const list = document.getElementById('historyList');
-      if (!history.length) {
-        list.innerHTML = '<li class="text-slate-500 text-center py-4">Chưa có lượt quay hoặc code nào được sử dụng.</li>';
-        return;
-      }
-
-      list.innerHTML = history
-        .map(
-          (item) => `
-          <li class="flex items-center justify-between gap-2 bg-slate-950/80 border border-slate-800/90 rounded-xl px-3 py-2">
-            <div>
-              <p class="font-semibold text-slate-200">${item.title}</p>
-              <p class="text-[11px] text-slate-500">${item.time}</p>
-            </div>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${item.badgeClass}">${item.badge}</span>
-          </li>
-        `
-        )
-        .join('');
-    }
-
-    function addHistory(title, badge, badgeClass) {
-      const now = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-      history.unshift({ title, badge, badgeClass, time: now });
-      history = history.slice(0, 25);
-      saveState();
-      renderHistory();
-    }
-
-    function pickWeightedOutcome(outcomes) {
-      const totalWeight = outcomes.reduce((acc, item) => acc + item.weight, 0);
-      let roll = Math.random() * totalWeight;
-      for (const item of outcomes) {
-        roll -= item.weight;
-        if (roll <= 0) return item;
-      }
-      return outcomes[outcomes.length - 1];
-    }
-
-    function showCodeMessage(msg, type) {
-      const box = document.getElementById('codeFeedback');
-      box.classList.remove('hidden', 'bg-emerald-500/15', 'text-emerald-300', 'border', 'border-emerald-500/30', 'bg-rose-500/15', 'text-rose-300', 'border-rose-500/30', 'bg-amber-500/15', 'text-amber-300', 'border-amber-500/30');
-      if (type === 'success') {
-        box.classList.add('bg-emerald-500/15', 'text-emerald-300', 'border', 'border-emerald-500/30');
-      } else if (type === 'warn') {
-        box.classList.add('bg-amber-500/15', 'text-amber-300', 'border', 'border-amber-500/30');
-      } else {
-        box.classList.add('bg-rose-500/15', 'text-rose-300', 'border', 'border-rose-500/30');
-      }
-      box.textContent = msg;
-    }
-
-    function fillSampleCode(code) {
-      document.getElementById('giftCodeInput').value = code;
-      document.getElementById('giftCodeInput').focus();
-    }
-
-    function handleRedeemCode(event) {
-      event.preventDefault();
+    function redeemCode() {
       if (isSpinning) return;
-
-      const input = document.getElementById('giftCodeInput');
+      const input = document.getElementById("codeInput");
+      const msg = document.getElementById("wheelMsg");
       const code = input.value.trim().toUpperCase();
 
-      if (!code) {
-        showCodeMessage('Vui lòng nhập mã code trước khi kích hoạt.', 'error');
+      if (!VOUCHER_CODES[code]) {
+        msg.textContent = "Code không hợp lệ.";
         return;
       }
-
-      if (!VALID_CODES[code]) {
-        showCodeMessage(`Mã "${code}" không tồn tại hoặc đã hết hạn.`, 'error');
-        return;
-      }
-
       if (usedCodes.includes(code)) {
-        showCodeMessage(`Mã "${code}" đã được sử dụng trên thiết bị này.`, 'warn');
+        msg.textContent = "Code này đã được sử dụng.";
         return;
       }
 
       usedCodes.push(code);
-      const outcome = pickWeightedOutcome(VALID_CODES[code]);
+      const pool = VOUCHER_CODES[code];
+      const total = pool.reduce((sum, item) => sum + item.w, 0);
+      let roll = Math.random() * total;
+      let earned = 0;
 
-      if (outcome.spins > 0) {
-        spins += outcome.spins;
-        if (outcome.codeHint === 'BONUS_SPIN') {
-          // giữ nguyên spins đã cộng
+      for (const item of pool) {
+        roll -= item.w;
+        if (roll <= 0) {
+          earned = item.spins;
+          break;
         }
-        showCodeMessage(`Hên quá! Code ${code} mang lại +${outcome.spins} lượt quay.`, 'success');
-        addHistory(`Code ${code}: ${outcome.label}`, `+${outcome.spins} lượt`, 'bg-emerald-500/20 text-emerald-300');
-      } else {
-        showCodeMessage(`Code ${code} hợp lệ nhưng hên xui trúng 0 lượt quay. Thử code khác nhé!`, 'warn');
-        addHistory(`Code ${code}: ${outcome.label}`, '0 lượt', 'bg-slate-700/60 text-slate-300');
       }
 
-      input.value = '';
-      saveState();
-      updateUI();
+      spins += earned;
+      input.value = "";
+      msg.textContent = earned > 0
+        ? `Hên quá! Code ${code} nhận +${earned} lượt quay.`
+        : `Code ${code} trúng 0 lượt quay (hên xui).`;
+      syncUI();
     }
 
     function spinWheel() {
       if (isSpinning || spins <= 0) return;
-
       isSpinning = true;
       spins -= 1;
-      saveState();
-      updateUI();
+      syncUI();
 
-      const sliceDeg = 360 / PRIZES.length;
-      const winningIndex = Math.floor(Math.random() * PRIZES.length);
-      const prize = PRIZES[winningIndex];
-
-      // Tính góc để tâm ô winningIndex nằm ngay mũi tên trên cùng (0 deg)
-      const sliceCenterDeg = winningIndex * sliceDeg + sliceDeg / 2;
-      const targetMod = (360 - sliceCenterDeg) % 360;
-      const currentMod = currentRotation % 360;
-      let delta = (targetMod - currentMod + 360) % 360;
-      if (delta < 15) delta += 360;
-
-      const extraSpins = 5 * 360;
-      currentRotation += extraSpins + delta;
-      canvas.style.transform = `rotate(${currentRotation}deg)`;
+      const slice = 360 / PRIZES.length;
+      const idx = Math.floor(Math.random() * PRIZES.length);
+      const target = (360 - (idx * slice + slice / 2)) % 360;
+      const delta = ((target - (deg % 360)) + 360) % 360 + 1800;
+      deg += delta;
+      canvas.style.transform = `rotate(${deg}deg)`;
 
       setTimeout(() => {
-        if (prize.codeHint === 'BONUS_SPIN') {
-          spins += 1;
-          saveState();
-        }
-
-        const rewardDetail = prize.codeHint && prize.codeHint !== 'BONUS_SPIN'
-          ? `Mã voucher: ${prize.codeHint}`
-          : prize.codeHint === 'BONUS_SPIN'
-            ? 'Bạn được hoàn thêm 1 lượt quay!'
-            : 'Chúc bạn may mắn ở code tiếp theo!';
-
-        addHistory(`Quay trúng: ${prize.label}`, prize.codeHint || 'May mắn', 'bg-amber-500/20 text-amber-300');
-
-        document.getElementById('modalRewardText').textContent = prize.label;
-        document.getElementById('modalSubText').textContent = rewardDetail;
-        const modal = document.getElementById('resultModal');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-
+        const prize = PRIZES[idx];
+        if (prize === "+1 Lượt") spins += 1;
+        document.getElementById("wheelMsg").textContent = `Bạn quay trúng: ${prize}`;
         isSpinning = false;
-        updateUI();
-      }, 4600);
-    }
-
-    function closeResultModal() {
-      const modal = document.getElementById('resultModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function clearHistory() {
-      history = [];
-      saveState();
-      renderHistory();
+        syncUI();
+      }, 4100);
     }
 
     drawWheel();
-    updateUI();
+    syncUI();
   </script>
 </body>
 </html>
