@@ -53,7 +53,7 @@
         </div>
       </div>
 
-      <!-- Menu PC (mục 2 -> 8) -->
+      <!-- Menu PC -->
       <nav class="hidden lg:flex items-center gap-1 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
         <button onclick="switchSection('profile')" data-nav="profile" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-indigo-300 hover:text-white transition">2. Tài khoản</button>
         <button onclick="switchSection('buy')" data-nav="buy" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-cyan-300 hover:text-white transition">3. Mua acc</button>
@@ -62,9 +62,10 @@
         <button onclick="switchSection('rent')" data-nav="rent" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-purple-400 hover:text-purple-300 transition">6. Thuê acc</button>
         <button onclick="switchSection('boost')" data-nav="boost" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-rose-400 hover:text-rose-300 transition">7. Cày thuê</button>
         <button onclick="switchSection('topup')" data-nav="topup" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-teal-400 hover:text-teal-300 transition">8. Nạp tiền</button>
+        <button id="nav-admin-pc" onclick="switchSection('admin')" data-nav="admin" class="hidden tab-btn px-2.5 py-1.5 rounded-lg text-xs font-black text-amber-300 bg-amber-500/15 border border-amber-500/40 hover:text-white transition">9. Admin</button>
       </nav>
 
-      <!-- Ví & Tài khoản (Mục 2) -->
+      <!-- Ví & Tài khoản -->
       <div class="flex items-center gap-1.5 sm:gap-2">
         <button onclick="switchSection('topup')" class="flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 px-2.5 py-1.5 rounded-xl transition">
           <div class="text-left">
@@ -84,9 +85,9 @@
       </div>
     </div>
 
-    <!-- Thanh điều hướng 2 cột ngang trên mobile -->
+    <!-- Thanh điều hướng nhanh -->
     <div class="bg-slate-950/90 border-t border-slate-800/80 px-3 py-2">
-      <div class="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1.5">
+      <div id="mobile-quick-pills" class="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1.5">
         <button onclick="switchSection('profile')" data-pill="profile" class="pill-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-600 px-2 py-1.5 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1.5 transition">
           <i data-lucide="user-circle" class="w-3.5 h-3.5 text-indigo-400"></i> 2. Tài khoản (<span id="owned-count">0</span>)
         </button>
@@ -105,8 +106,11 @@
         <button onclick="switchSection('boost')" data-pill="boost" class="pill-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-600 px-2 py-1.5 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1.5 transition">
           <i data-lucide="swords" class="w-3.5 h-3.5 text-rose-400"></i> 7. Cày thuê
         </button>
-        <button onclick="switchSection('topup')" data-pill="topup" class="pill-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-600 px-2 py-1.5 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1.5 transition col-span-2 sm:col-span-1">
+        <button onclick="switchSection('topup')" data-pill="topup" class="pill-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-600 px-2 py-1.5 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1.5 transition">
           <i data-lucide="wallet" class="w-3.5 h-3.5 text-teal-400"></i> 8. Nạp tiền
+        </button>
+        <button id="pill-admin" onclick="switchSection('admin')" data-pill="admin" class="hidden pill-btn bg-amber-500/15 border border-amber-500/50 text-amber-300 hover:bg-amber-500/25 px-2 py-1.5 rounded-lg text-[11px] font-black items-center justify-center gap-1.5 transition col-span-2 sm:col-span-4 lg:col-span-7">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-400"></i> 9. Quản trị Admin (Đăng Acc & Tạo Code)
         </button>
       </div>
     </div>
@@ -128,7 +132,7 @@
   <!-- NỘI DUNG CHÍNH -->
   <main class="max-w-7xl w-full mx-auto px-3 sm:px-5 pt-4 flex-1">
 
-    <!-- MÀN HÌNH CHÍNH: CÁC MỤC TO 4, 5, 7, 8 Ở NGOÀI -->
+    <!-- MÀN HÌNH CHÍNH -->
     <section id="sec-home" class="app-section space-y-6">
       <div class="rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-900 via-[#0d172a] to-purple-950/40 p-4 sm:p-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
@@ -188,7 +192,7 @@
       </div>
     </section>
 
-    <!-- 2. TÀI KHOẢN NGƯỜI DÙNG + ĐĂNG NHẬP RIÊNG / ĐĂNG KÝ RIÊNG -->
+    <!-- 2. TÀI KHOẢN -->
     <section id="sec-profile" class="app-section hidden space-y-5">
       <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
@@ -299,7 +303,7 @@
       </div>
     </section>
 
-    <!-- 3. MỤC MUA ACC -->
+    <!-- 3. MUA ACC -->
     <section id="sec-buy" class="app-section hidden space-y-4">
       <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
@@ -327,7 +331,7 @@
       <div id="buy-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4"></div>
     </section>
 
-    <!-- 4. MỤC FREE ACC -->
+    <!-- 4. FREE ACC -->
     <section id="sec-free" class="app-section hidden space-y-4">
       <div class="bg-gradient-to-r from-emerald-950/90 via-slate-900 to-teal-950/90 border border-emerald-500/40 rounded-2xl p-4 sm:p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -561,6 +565,64 @@
       </div>
     </section>
 
+    <!-- 9. QUẢN TRỊ ADMIN (CHỈ HIỆN CHO hc3321515@gmail.com) -->
+    <section id="sec-admin" class="app-section hidden space-y-5">
+      <div class="bg-cardbg border border-amber-500/40 rounded-2xl p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">ADMIN PANEL</span>
+            <h2 class="text-lg sm:text-xl font-black text-white mt-1">Đăng Acc & Tạo Code Lượt Random</h2>
+          </div>
+          <span class="text-xs font-mono text-emerald-400">Admin: hc3321515@gmail.com</span>
+        </div>
+
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 space-y-3">
+          <div class="text-xs font-extrabold text-cyan-300 uppercase">1. Đăng Acc Lên Kho (Supabase)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <select id="adm-acc-kind" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white">
+              <option value="BUY">Bán acc (BUY)</option>
+              <option value="RENT">Thuê acc theo giờ (RENT)</option>
+              <option value="FREE_HIDDEN">Free acc ẩn random (FREE_HIDDEN)</option>
+            </select>
+            <select id="adm-acc-game" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white">
+              <option value="Roblox">Roblox</option>
+              <option value="Liên Quân">Liên Quân</option>
+              <option value="Valorant">Valorant</option>
+              <option value="Steam">Steam</option>
+            </select>
+            <input id="adm-acc-price" type="number" placeholder="Giá bán hoặc Giá/giờ (VD: 150000)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
+          </div>
+          <input id="adm-acc-title" type="text" placeholder="Tiêu đề acc (VD: Blox Fruits Max Lv + Kitsune VV)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input id="adm-acc-user" type="text" placeholder="Tài khoản game" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
+            <input id="adm-acc-pass" type="text" placeholder="Mật khẩu game" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
+            <input id="adm-acc-cookie" type="text" placeholder="Cookie (nếu có)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
+          </div>
+          <button type="button" onclick="adminCreateAccount()" class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black py-2.5 rounded-xl text-xs sm:text-sm transition">
+            Đăng Acc Lên Supabase
+          </button>
+        </div>
+
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 space-y-3">
+          <div class="text-xs font-extrabold text-emerald-300 uppercase">2. Tạo Code Lượt Quay Random Free Acc</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input id="adm-code-name" type="text" placeholder="Mã code (VD: MINHFREE2026)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono uppercase">
+            <input id="adm-code-spins" type="number" min="1" value="2" placeholder="Số lượt quay tặng" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
+            <input id="adm-code-max" type="number" min="1" value="100" placeholder="Giới hạn lượt dùng" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
+          </div>
+          <button type="button" onclick="adminCreateFreeCode()" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-2.5 rounded-xl text-xs sm:text-sm transition">
+            Tạo Code Lượt Random
+          </button>
+          <div id="adm-codes-list" class="space-y-1.5 pt-2"></div>
+        </div>
+
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 space-y-2.5">
+          <div class="text-xs font-extrabold text-amber-300 uppercase">3. Danh Sách Acc Đang Có Trên Hệ Thống</div>
+          <div id="adm-accounts-list" class="space-y-2 max-h-72 overflow-y-auto"></div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- MODAL -->
@@ -609,6 +671,7 @@
   </nav>
 
   <script>
+    const ADMIN_EMAIL = 'hc3321515@gmail.com';
     const DISCORD_SUPPORT_URL = 'https://discord.com';
     const BANK_CODE_BY_AMOUNT = {
       20000: 'MCT20K-3910',
@@ -620,6 +683,8 @@
     };
 
     let selectedBankAmount = 50000;
+    let dbAccounts = [];
+    let dbFreeCodes = [];
 
     const ADMIN_FREE_CODES = {
       'ADMINFREE': 2,
@@ -627,21 +692,21 @@
       'VIPFREE2026': 5
     };
 
-    const BUY_ACCOUNTS = [
+    const BASE_BUY_ACCOUNTS = [
       { id: 'RB01', game: 'Roblox', title: 'Blox Fruits Max Lv + Kitsune Vĩnh Viễn + CDK', price: 280000, oldPrice: 400000, badge: 'SIÊU HOT', specs: ['Level 2550 Max', 'Trái Kitsune VV', 'Trắng TT'], img: 'https://images.unsplash.com/photo-1614680376593-902f74cf0d41?w=500&q=80', user: 'KitsuneKing_VN99', pass: 'Nx@992817Aa', note: 'Trắng mail & SĐT' },
       { id: 'RB02', game: 'Roblox', title: 'Acc Roblox Korblox + Headless Horseman VIP', price: 650000, oldPrice: 890000, badge: 'HIẾM', specs: ['Korblox', 'Headless Real', '1.200 Robux'], img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=500&q=80', user: 'HeadlessPro_2026', pass: 'Vip#774120Bb', note: 'Kèm mail gốc' },
       { id: 'RB03', game: 'Roblox', title: 'Pet Simulator 99 - 15 Huge Pets + Gamepass VIP', price: 190000, oldPrice: 250000, badge: 'GIẢM 25%', specs: ['15 Huge Pets', 'Full Gamepass', '500M Gems'], img: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=500&q=80', user: 'HugePetMaster88', pass: 'Pet@551209Cc', note: 'Trắng TT 100%' },
       { id: 'LQ01', game: 'Liên Quân', title: 'Liên Quân 450 Skin - Nakroth Thứ Nguyên Vệ Thần', price: 450000, oldPrice: 600000, badge: 'VIP', specs: ['Rank Cao Thủ', '450 Skin', 'Full Ngọc 90'], img: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=500&q=80', user: 'lq_nakroth_vip01', pass: 'Lq@998123Zz', note: 'Garena trắng TT' }
     ];
 
-    const RENT_ACCOUNTS = [
+    const BASE_RENT_ACCOUNTS = [
       { id: 'RNT01', game: 'Roblox', title: 'Thuê Acc Blox Fruits Full Trái Vĩnh Viễn (12 Trái)', ratePerHour: 8000, badge: 'THUÊ NHIỀU', specs: ['12 Trái VV', 'Tộc V4 Full Gear', 'Có Cookie'], img: 'https://images.unsplash.com/photo-1614680376593-902f74cf0d41?w=500&q=80', user: 'Rent_AllPermFruit', pass: 'TempRent#881', cookie: '_|WARNING:-DO-NOT-SHARE-THIS|--98A7F6E5D4C3B2A1_ROBLOSECURITY_VIP' },
       { id: 'RNT02', game: 'Roblox', title: 'Thuê Acc Korblox + Headless + Dominus Chụp Ảnh', ratePerHour: 12000, badge: 'FLEX VIP', specs: ['Korblox + Headless', 'Đồ Limited', 'Voice Chat'], img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=500&q=80', user: 'Rent_FlexDominus', pass: 'TempRent#992', cookie: '_|WARNING:-DO-NOT-SHARE-THIS|--77B8C9D0E1F2A3B4_ROBLOSECURITY_FLEX' },
       { id: 'RNT03', game: 'Roblox', title: 'Thuê Acc Anime Defenders / Jujutsu Full Gamepass', ratePerHour: 5000, badge: 'SIÊU RẺ', specs: ['Full Gamepass', 'Unit Secret', 'Auto Farm'], img: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=500&q=80', user: 'Rent_AnimeGod03', pass: 'TempRent#303', cookie: '_|WARNING:-DO-NOT-SHARE-THIS|--11C2D3E4F5A6B7C8_ROBLOSECURITY_ANIME' },
       { id: 'RNT04', game: 'Valorant', title: 'Thuê Acc Valorant Full Bộ Sưu Tập Dao & Vandal VIP', ratePerHour: 10000, badge: 'FULL SKIN', specs: ['50+ Skin VIP', 'Dao RGX', 'Rank Bất Tử'], img: 'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=500&q=80', user: 'Rent_ValFullSkin', pass: 'ValRent@404', cookie: 'Riot Client đăng nhập trực tiếp' }
     ];
 
-    const FREE_POOL = [
+    const BASE_FREE_POOL = [
       { id: 'FR01', game: 'Roblox', title: 'Acc Free Blox Fruits Lv 2000 + Trái Phật Tổ', desc: 'Tài khoản random từ kho ẩn Admin', user: 'MinhFree_Buddha01', pass: 'MinhFree@2026_1' },
       { id: 'FR02', game: 'Roblox', title: 'Acc Free Pet Sim 99 + 25M Gems + Huge', desc: 'Tài khoản random từ kho ẩn Admin', user: 'MinhFree_Pet99_02', pass: 'MinhFree@2026_2' },
       { id: 'FR03', game: 'Roblox', title: 'Acc Free Blade Ball + 100k Coins', desc: 'Tài khoản random từ kho ẩn Admin', user: 'MinhFree_Ball03', pass: 'MinhFree@2026_3' },
@@ -666,6 +731,53 @@
       { label: 'Giảm 25K', type: 'fixed', value: 25000, color: '#14b8a6' }
     ];
 
+    function getBuyAccounts() {
+      const customBuy = dbAccounts.filter(a => a.kind === 'BUY').map(a => ({
+        id: 'DB_' + a.id,
+        dbId: a.id,
+        game: a.game,
+        title: a.title,
+        price: Number(a.price || 0),
+        oldPrice: Number(a.old_price || Math.round((a.price || 0) * 1.3)),
+        badge: a.badge || 'MỚI',
+        specs: Array.isArray(a.specs) && a.specs.length ? a.specs : [a.game, 'Trắng TT'],
+        img: a.img || 'https://images.unsplash.com/photo-1614680376593-902f74cf0d41?w=500&q=80',
+        user: a.account_user,
+        pass: a.account_pass,
+        note: a.note || 'Giao tự động'
+      }));
+      return [...customBuy, ...BASE_BUY_ACCOUNTS];
+    }
+
+    function getRentAccounts() {
+      const customRent = dbAccounts.filter(a => a.kind === 'RENT').map(a => ({
+        id: 'DB_' + a.id,
+        dbId: a.id,
+        game: a.game,
+        title: a.title,
+        ratePerHour: Number(a.rate_per_hour || 8000),
+        badge: a.badge || 'MỚI',
+        specs: Array.isArray(a.specs) && a.specs.length ? a.specs : [a.game, 'Có Cookie'],
+        img: a.img || 'https://images.unsplash.com/photo-1614680376593-902f74cf0d41?w=500&q=80',
+        user: a.account_user,
+        pass: a.account_pass,
+        cookie: a.account_cookie || ''
+      }));
+      return [...customRent, ...BASE_RENT_ACCOUNTS];
+    }
+
+    function getFreePool() {
+      const customFree = dbAccounts.filter(a => a.kind === 'FREE_HIDDEN').map(a => ({
+        id: 'DB_' + a.id,
+        game: a.game,
+        title: a.title,
+        desc: a.note || 'Tài khoản random từ kho ẩn Admin',
+        user: a.account_user,
+        pass: a.account_pass
+      }));
+      return customFree.length > 0 ? [...customFree, ...BASE_FREE_POOL] : BASE_FREE_POOL;
+    }
+
     function makeDefaultState(username = 'MinhGamer') {
       return {
         username,
@@ -685,6 +797,10 @@
     let state = makeDefaultState();
     let currentUser = null;
     let isSyncingCloud = false;
+
+    function isAdminLoggedIn() {
+      return Boolean(currentUser && currentUser.email && currentUser.email.toLowerCase() === ADMIN_EMAIL);
+    }
 
     function normalizeState(raw, fallbackName = 'MinhGamer') {
       const base = makeDefaultState(fallbackName);
@@ -811,11 +927,45 @@
       }
     }
 
+    async function loadAdminAndCatalogFromSupabase() {
+      if (!currentUser) {
+        dbAccounts = [];
+        dbFreeCodes = [];
+        renderBuyGrid();
+        renderRentGrid();
+        renderAdminPanel();
+        return;
+      }
+
+      const { data: accs } = await sb
+        .from('game_accounts')
+        .select('*')
+        .eq('is_available', true)
+        .order('created_at', { ascending: false });
+
+      if (Array.isArray(accs)) dbAccounts = accs;
+
+      if (isAdminLoggedIn()) {
+        const { data: codes } = await sb
+          .from('admin_free_codes')
+          .select('*')
+          .order('created_at', { ascending: false });
+        if (Array.isArray(codes)) dbFreeCodes = codes;
+      } else {
+        dbFreeCodes = [];
+      }
+
+      renderBuyGrid();
+      renderRentGrid();
+      renderAdminPanel();
+    }
+
     async function syncProfileFromSupabase(user) {
       if (!user) {
         currentUser = null;
         state = makeDefaultState();
         updateUI();
+        await loadAdminAndCatalogFromSupabase();
         return;
       }
 
@@ -859,6 +1009,7 @@
       }
 
       updateUI();
+      await loadAdminAndCatalogFromSupabase();
     }
 
     async function logTransactionSupabase(type, amount, description) {
@@ -908,7 +1059,9 @@
       await sb.auth.signOut();
       currentUser = null;
       state = makeDefaultState();
+      switchSection('home');
       updateUI();
+      await loadAdminAndCatalogFromSupabase();
       showToast('Đã đăng xuất.');
     }
 
@@ -979,30 +1132,76 @@
     }
 
     function switchSection(sec) {
+      if (sec === 'admin' && !isAdminLoggedIn()) {
+        showToast('Chỉ tài khoản Admin hc3321515@gmail.com mới truy cập được!');
+        return;
+      }
       document.querySelectorAll('.app-section').forEach(el => el.classList.add('hidden'));
       document.getElementById('sec-' + sec)?.classList.remove('hidden');
       document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.nav === sec));
       document.querySelectorAll('.pill-btn').forEach(btn => {
-        btn.className = btn.dataset.pill === sec
-          ? 'pill-btn bg-cyan-500/20 border border-cyan-500/60 text-cyan-300 px-2 py-1.5 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1.5 transition'
-          : 'pill-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-600 px-2 py-1.5 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1.5 transition';
+        if (btn.dataset.pill === 'admin') {
+          btn.className = btn.dataset.pill === sec
+            ? 'pill-btn bg-amber-500/30 border border-amber-400 text-amber-200 px-2 py-1.5 rounded-lg text-[11px] font-black flex items-center justify-center gap-1.5 transition col-span-2 sm:col-span-4 lg:col-span-7'
+            : 'pill-btn bg-amber-500/15 border border-amber-500/50 text-amber-300 hover:bg-amber-500/25 px-2 py-1.5 rounded-lg text-[11px] font-black flex items-center justify-center gap-1.5 transition col-span-2 sm:col-span-4 lg:col-span-7';
+        } else {
+          btn.className = btn.dataset.pill === sec
+            ? 'pill-btn bg-cyan-500/20 border border-cyan-500/60 text-cyan-300 px-2 py-1.5 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1.5 transition'
+            : 'pill-btn bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-600 px-2 py-1.5 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1.5 transition';
+        }
       });
       if (sec === 'wheel') drawWheel();
+      if (sec === 'admin') renderAdminPanel();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function redeemAdminFreeCode() {
+    async function redeemAdminFreeCode() {
       const input = document.getElementById('admin-free-code');
       const code = input.value.trim().toUpperCase();
       if (!code) { showToast('Vui lòng nhập mã code của Admin!'); return; }
-      if (!ADMIN_FREE_CODES[code]) { showToast('Mã code Admin không hợp lệ!'); return; }
       if (state.usedAdminCodes.includes(code)) { showToast('Bạn đã sử dụng mã code này rồi!'); return; }
 
-      const bonusSpins = ADMIN_FREE_CODES[code];
+      let bonusSpins = 0;
+      let matchedDbCode = null;
+
+      if (currentUser) {
+        const { data: found } = await sb
+          .from('admin_free_codes')
+          .select('*')
+          .eq('code', code)
+          .maybeSingle();
+
+        if (found) {
+          if (Number(found.used_count || 0) >= Number(found.max_uses || 100)) {
+            showToast('Mã code này đã hết lượt sử dụng!');
+            return;
+          }
+          bonusSpins = Number(found.spins || 1);
+          matchedDbCode = found;
+        }
+      }
+
+      if (!bonusSpins && ADMIN_FREE_CODES[code]) {
+        bonusSpins = ADMIN_FREE_CODES[code];
+      }
+
+      if (!bonusSpins) {
+        showToast('Mã code Admin không hợp lệ!');
+        return;
+      }
+
+      if (matchedDbCode && currentUser) {
+        await sb
+          .from('admin_free_codes')
+          .update({ used_count: Number(matchedDbCode.used_count || 0) + 1 })
+          .eq('id', matchedDbCode.id);
+      }
+
       state.usedAdminCodes.push(code);
       state.hiddenFreeSpins += bonusSpins;
       input.value = '';
       saveState();
+      if (isAdminLoggedIn()) await loadAdminAndCatalogFromSupabase();
       showToast(`Kích hoạt thành công! Nhận +${bonusSpins} lượt quay random acc free ẩn.`);
     }
 
@@ -1012,7 +1211,8 @@
         return;
       }
       state.hiddenFreeSpins -= 1;
-      const picked = FREE_POOL[Math.floor(Math.random() * FREE_POOL.length)];
+      const pool = getFreePool();
+      const picked = pool[Math.floor(Math.random() * pool.length)];
       const item = {
         uid: 'FREE-RND-' + Date.now(),
         kind: 'FREE',
@@ -1037,10 +1237,113 @@
       showToast(`Quay trúng: ${picked.title}!`);
     }
 
+    async function adminCreateAccount() {
+      if (!isAdminLoggedIn()) { showToast('Chỉ Admin hc3321515@gmail.com mới có quyền đăng acc!'); return; }
+
+      const kind = document.getElementById('adm-acc-kind').value;
+      const game = document.getElementById('adm-acc-game').value;
+      const rawPrice = Number(document.getElementById('adm-acc-price').value || 0);
+      const title = document.getElementById('adm-acc-title').value.trim();
+      const account_user = document.getElementById('adm-acc-user').value.trim();
+      const account_pass = document.getElementById('adm-acc-pass').value.trim();
+      const account_cookie = document.getElementById('adm-acc-cookie').value.trim();
+
+      if (!title || !account_user || !account_pass) {
+        showToast('Nhập đủ Tiêu đề, Tài khoản và Mật khẩu!');
+        return;
+      }
+
+      const payload = {
+        code: 'ACC-' + Math.floor(1000 + Math.random() * 9000),
+        kind,
+        game,
+        title,
+        price: kind === 'BUY' ? rawPrice : 0,
+        old_price: kind === 'BUY' ? Math.round(rawPrice * 1.3) : 0,
+        rate_per_hour: kind === 'RENT' ? (rawPrice || 8000) : 0,
+        badge: kind === 'FREE_HIDDEN' ? 'FREE ẨN' : 'MỚI',
+        specs: [game, 'Giao tự động'],
+        account_user,
+        account_pass,
+        account_cookie,
+        created_by: currentUser.id
+      };
+
+      const { error } = await sb.from('game_accounts').insert(payload);
+      if (error) { showToast('Lỗi đăng acc: ' + error.message); return; }
+
+      document.getElementById('adm-acc-price').value = '';
+      document.getElementById('adm-acc-title').value = '';
+      document.getElementById('adm-acc-user').value = '';
+      document.getElementById('adm-acc-pass').value = '';
+      document.getElementById('adm-acc-cookie').value = '';
+      showToast('Đã đăng acc lên Supabase thành công!');
+      await loadAdminAndCatalogFromSupabase();
+    }
+
+    async function adminDeleteAccount(id) {
+      if (!isAdminLoggedIn()) return;
+      const { error } = await sb.from('game_accounts').delete().eq('id', id);
+      if (error) { showToast('Lỗi xóa acc: ' + error.message); return; }
+      showToast('Đã xóa acc.');
+      await loadAdminAndCatalogFromSupabase();
+    }
+
+    async function adminCreateFreeCode() {
+      if (!isAdminLoggedIn()) { showToast('Chỉ Admin mới tạo được code!'); return; }
+      const code = document.getElementById('adm-code-name').value.trim().toUpperCase();
+      const spins = Math.max(1, Number(document.getElementById('adm-code-spins').value || 1));
+      const max_uses = Math.max(1, Number(document.getElementById('adm-code-max').value || 100));
+
+      if (!code) { showToast('Nhập mã code!'); return; }
+
+      const { error } = await sb.from('admin_free_codes').insert({
+        code,
+        spins,
+        max_uses,
+        used_count: 0,
+        created_by: currentUser.id
+      });
+
+      if (error) { showToast('Lỗi tạo code: ' + error.message); return; }
+      document.getElementById('adm-code-name').value = '';
+      showToast(`Đã tạo code ${code} (+${spins} lượt quay)!`);
+      await loadAdminAndCatalogFromSupabase();
+    }
+
+    function renderAdminPanel() {
+      const accBox = document.getElementById('adm-accounts-list');
+      const codeBox = document.getElementById('adm-codes-list');
+      if (!accBox || !codeBox) return;
+
+      accBox.innerHTML = dbAccounts.length === 0
+        ? `<div class="text-xs text-slate-500">Chưa có acc nào trong bảng game_accounts.</div>`
+        : dbAccounts.map(a => `
+          <div class="flex items-center justify-between gap-2 bg-slate-900 border border-slate-800 px-3 py-2 rounded-xl text-xs">
+            <div>
+              <span class="font-black text-cyan-300">[${a.kind}]</span>
+              <strong class="text-white ml-1">${a.title}</strong>
+              <div class="text-[11px] font-mono text-slate-400">TK: ${a.account_user} | MK: ${a.account_pass}</div>
+            </div>
+            <button onclick="adminDeleteAccount('${a.id}')" class="bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white px-2.5 py-1 rounded-lg font-bold">Xóa</button>
+          </div>
+        `).join('');
+
+      codeBox.innerHTML = dbFreeCodes.length === 0
+        ? `<div class="text-xs text-slate-500">Chưa có code nào được tạo.</div>`
+        : dbFreeCodes.map(c => `
+          <div class="flex items-center justify-between bg-slate-900 border border-slate-800 px-3 py-2 rounded-xl text-xs font-mono">
+            <span class="text-emerald-300 font-black">${c.code}</span>
+            <span class="text-amber-300">+${c.spins} lượt</span>
+            <span class="text-slate-400">Đã dùng: ${c.used_count}/${c.max_uses}</span>
+          </div>
+        `).join('');
+    }
+
     function renderBuyGrid() {
       const game = document.getElementById('buy-game-filter')?.value || 'ALL';
       const price = document.getElementById('buy-price-filter')?.value || 'ALL';
-      const list = BUY_ACCOUNTS.filter(a => {
+      const list = getBuyAccounts().filter(a => {
         if (game !== 'ALL' && a.game !== game) return false;
         if (price === 'UNDER100' && a.price >= 100000) return false;
         if (price === '100TO300' && (a.price < 100000 || a.price > 300000)) return false;
@@ -1075,7 +1378,7 @@
 
     function renderRentGrid() {
       const game = document.getElementById('rent-game-filter')?.value || 'ALL';
-      const list = RENT_ACCOUNTS.filter(a => game === 'ALL' || a.game === game);
+      const list = getRentAccounts().filter(a => game === 'ALL' || a.game === game);
       document.getElementById('rent-grid').innerHTML = list.map(acc => `
         <div class="bg-cardbg hover:bg-cardhover border border-slate-800 hover:border-purple-500/50 rounded-2xl overflow-hidden flex flex-col justify-between transition group">
           <div>
@@ -1124,7 +1427,7 @@
     function closeModal() { document.getElementById('action-modal').classList.add('hidden'); }
 
     function openBuyModal(id) {
-      const acc = BUY_ACCOUNTS.find(a => a.id === id);
+      const acc = getBuyAccounts().find(a => a.id === id);
       if (!acc) return;
       const voucherOptions = `<option value="">-- Không dùng Voucher (${state.vouchers.length} mã) --</option>` +
         state.vouchers.map((v, idx) => `<option value="${idx}">${v.label}</option>`).join('');
@@ -1148,7 +1451,7 @@
       const btn = document.getElementById('modal-confirm-btn');
       btn.className = 'bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black py-2.5 rounded-xl text-xs shadow-lg';
       btn.textContent = 'Thanh Toán & Nhận Acc';
-      btn.onclick = () => {
+      btn.onclick = async () => {
         const idx = document.getElementById('buy-voucher-select').value;
         let final = acc.price;
         if (idx !== '') {
@@ -1160,6 +1463,10 @@
         if (idx !== '') state.vouchers.splice(Number(idx), 1);
         state.inventory.unshift({ uid: 'INV-' + Date.now(), kind: 'BUY', game: acc.game, title: acc.title, user: acc.user, pass: acc.pass });
         state.history.unshift({ time: 'Vừa xong', text: `Mua ${acc.title}`, amount: '-' + fmtMoney(final), positive: false });
+        if (acc.dbId && currentUser) {
+          await sb.from('game_accounts').update({ is_available: false }).eq('id', acc.dbId);
+          await loadAdminAndCatalogFromSupabase();
+        }
         saveState();
         logTransactionSupabase('buy_acc', -final, `Mua ${acc.title}`);
         closeModal(); showToast('Mua Acc thành công!'); switchSection('profile');
@@ -1178,7 +1485,7 @@
     }
 
     function openRentModal(id) {
-      const acc = RENT_ACCOUNTS.find(a => a.id === id);
+      const acc = getRentAccounts().find(a => a.id === id);
       if (!acc) return;
       document.getElementById('modal-badge').textContent = '6. THUÊ ACC';
       document.getElementById('modal-title').textContent = acc.title;
@@ -1349,6 +1656,14 @@
       document.getElementById('profile-avatar').textContent = initial;
       document.getElementById('wheel-spins-left').textContent = state.freeSpins;
 
+      const isAdmin = isAdminLoggedIn();
+      document.getElementById('nav-admin-pc')?.classList.toggle('hidden', !isAdmin);
+      const pillAdmin = document.getElementById('pill-admin');
+      if (pillAdmin) {
+        pillAdmin.classList.toggle('hidden', !isAdmin);
+        if (isAdmin && !pillAdmin.classList.contains('flex')) pillAdmin.classList.add('flex');
+      }
+
       const authBadge = document.getElementById('header-auth-badge');
       const authStatus = document.getElementById('auth-status-text');
       const authEmail = document.getElementById('auth-user-email');
@@ -1356,9 +1671,9 @@
       const loggedBox = document.getElementById('auth-logged-box');
 
       if (currentUser) {
-        authBadge.textContent = 'Đã đăng nhập';
+        authBadge.textContent = isAdmin ? 'Admin' : 'Đã đăng nhập';
         authBadge.className = 'text-[9px] text-emerald-400 font-semibold mt-0.5';
-        authStatus.textContent = 'Đã đăng nhập';
+        authStatus.textContent = isAdmin ? 'Đã đăng nhập (Admin)' : 'Đã đăng nhập';
         authStatus.className = 'text-emerald-400 font-semibold';
         authEmail.textContent = `(${currentUser.email})`;
         guestBox.classList.add('hidden');
@@ -1474,6 +1789,7 @@
       renderBuyGrid();
       renderRentGrid();
       renderBoostGrid();
+      renderAdminPanel();
       drawWheel();
       updateBankContentBox();
       updateUI();
