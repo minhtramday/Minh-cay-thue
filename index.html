@@ -252,7 +252,7 @@
         </div>
 
         <div id="auth-logged-box" class="hidden flex items-center justify-between bg-emerald-950/30 border border-emerald-500/30 rounded-xl px-3.5 py-2.5 text-xs">
-          <span class="text-emerald-300 font-semibold">Đã đồng bộ dữ liệu theo tài khoản Supabase.</span>
+          <span class="text-emerald-300 font-semibold">Đã đồng bộ trực tiếp với tài khoản Supabase (không dùng localStorage).</span>
           <button onclick="logoutSupabase()" class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-3 py-1.5 rounded-lg">Đăng Xuất</button>
         </div>
 
@@ -682,7 +682,7 @@
       };
     }
 
-    let state = JSON.parse(localStorage.getItem('minhcaythue_guest_state')) || makeDefaultState();
+    let state = makeDefaultState();
     let currentUser = null;
     let isSyncingCloud = false;
 
@@ -738,10 +738,7 @@
 
     function saveState() {
       if (currentUser) {
-        localStorage.setItem(`minhcaythue_acc_${currentUser.id}`, JSON.stringify(state));
         pushAccountDataToSupabase();
-      } else {
-        localStorage.setItem('minhcaythue_guest_state', JSON.stringify(state));
       }
       updateUI();
     }
@@ -817,7 +814,7 @@
     async function syncProfileFromSupabase(user) {
       if (!user) {
         currentUser = null;
-        state = JSON.parse(localStorage.getItem('minhcaythue_guest_state')) || makeDefaultState();
+        state = makeDefaultState();
         updateUI();
         return;
       }
@@ -842,8 +839,7 @@
         user.user_metadata?.username ||
         (user.email ? user.email.split('@')[0] : 'MinhGamer');
 
-      const cachedLocal = JSON.parse(localStorage.getItem(`minhcaythue_acc_${user.id}`) || 'null');
-      const cloudData = (data?.user_data && Object.keys(data.user_data).length > 0) ? data.user_data : cachedLocal;
+      const cloudData = (data?.user_data && Object.keys(data.user_data).length > 0) ? data.user_data : null;
 
       state = normalizeState(cloudData, fallbackName);
       if (data && typeof data.balance !== 'undefined') {
@@ -856,7 +852,6 @@
         state.hiddenFreeSpins = Number(data.hidden_free_spins ?? state.hiddenFreeSpins);
       }
 
-      localStorage.setItem(`minhcaythue_acc_${user.id}`, JSON.stringify(state));
       isSyncingCloud = false;
 
       if (!error && data && (!data.user_data || Object.keys(data.user_data).length === 0)) {
@@ -912,7 +907,7 @@
       await pushAccountDataToSupabase();
       await sb.auth.signOut();
       currentUser = null;
-      state = JSON.parse(localStorage.getItem('minhcaythue_guest_state')) || makeDefaultState();
+      state = makeDefaultState();
       updateUI();
       showToast('Đã đăng xuất.');
     }
