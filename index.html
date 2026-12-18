@@ -555,12 +555,18 @@
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-[#0b1220] border border-slate-700/90 rounded-2xl p-3.5 sm:p-4">
-            <div class="md:col-span-4 flex flex-col items-center justify-center bg-white rounded-xl p-2.5">
+            <div class="md:col-span-4 flex flex-col items-center justify-center bg-white rounded-xl p-2.5 min-h-[180px]">
               <img
-                src="https://raw.githubusercontent.com/minhtramday/kuzen-storage/14ff8ae1d453032775da63f0aa4fe1e1d6963c12/2524995646_download.jpg"
+                id="momo-qr-img"
+                src="https://raw.githubusercontent.com/minhtramday/kuzen-storage/14ff8ae1d453032775da63f0aa4fe1e1d6963c12/2524995646_download.jpg?token=GHSAT0AAAAAAETMHLWTG46LQ6BNLNQKMTYK2ZFIVLA"
                 alt="QR nhận tiền TRAN TIEN MINH"
+                onerror="this.style.display='none'; document.getElementById('momo-qr-fallback').classList.remove('hidden');"
                 class="w-40 h-40 object-contain rounded-lg"
               />
+              <div id="momo-qr-fallback" class="hidden text-center py-4 px-2 space-y-1">
+                <div class="text-xs font-black text-rose-600">Không tải được ảnh QR</div>
+                <div class="text-[11px] text-slate-600">Kiểm tra lại token/link ảnh hoặc chuyển khoản theo nội dung bên cạnh.</div>
+              </div>
               <span class="text-[11px] font-black text-slate-900 mt-1">TRAN TIEN MINH</span>
             </div>
 
@@ -645,6 +651,33 @@
           <span class="text-xs font-mono text-emerald-400">Admin: hc3321515@gmail.com</span>
         </div>
 
+        <!-- NẠP TIỀN NHANH THEO GMAIL (TỰ ĐỘNG THÊM DẤU CHẤM SỐ TIỀN) -->
+        <div class="bg-slate-950/80 border border-emerald-500/35 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <div class="text-xs font-extrabold text-emerald-300 uppercase">Nạp Tiền Nhanh Theo Gmail</div>
+            <span class="text-[11px] text-slate-400">Ví dụ: <code class="text-cyan-300 font-mono">mt3321515@gmail.com</code> + gõ <code class="text-amber-300 font-mono">10000</code> → tự thành <code class="text-amber-300 font-mono">10.000</code></span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <div class="sm:col-span-5">
+              <label class="text-[11px] text-slate-400 block mb-1">Gmail người nhận:</label>
+              <input id="adm-topup-email" type="email" placeholder="mt3321515@gmail.com" class="w-full bg-slate-900 border border-slate-700 focus:border-emerald-400 rounded-xl px-3 py-2 text-xs text-white font-mono outline-none">
+            </div>
+            <div class="sm:col-span-4">
+              <label class="text-[11px] text-slate-400 block mb-1">Số tiền (tự thêm dấu chấm):</label>
+              <div class="relative">
+                <input id="adm-topup-amount" type="text" inputmode="numeric" oninput="handleAdminTopupAmountInput(this)" placeholder="20.000" class="w-full bg-slate-900 border border-slate-700 focus:border-emerald-400 rounded-xl px-3 py-2 pr-8 text-xs text-white font-mono font-bold outline-none">
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-mono text-emerald-400 font-bold">đ</span>
+              </div>
+            </div>
+            <div class="sm:col-span-3 flex items-end">
+              <button type="button" onclick="adminTopupByEmail()" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-2 px-3 rounded-xl text-xs transition">
+                Cộng Tiền Cho Gmail
+              </button>
+            </div>
+          </div>
+          <div id="adm-topup-result" class="hidden rounded-xl px-3 py-2 text-xs border"></div>
+        </div>
+
         <div class="bg-slate-950/80 border border-cyan-500/30 rounded-2xl p-4 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="text-xs font-extrabold text-cyan-300 uppercase">0. Quản Lý Người Dùng, Trừ Tiền & Kiểm Tra Dòng Tiền</div>
@@ -698,6 +731,7 @@
                 <option value="all">Tất cả loại giao dịch</option>
                 <option value="bank_deposit">bank_deposit</option>
                 <option value="card_deposit">card_deposit</option>
+                <option value="admin_topup">admin_topup</option>
                 <option value="topup">topup</option>
                 <option value="deposit">deposit</option>
                 <option value="admin_deduct">admin_deduct</option>
@@ -860,7 +894,6 @@
     let adminUsersCashflowCache = [];
     let adminUserEmailMap = {};
 
-    // Code hên xui: có thể ra 0 lượt (không có), 1 lượt hoặc 2 lượt
     const LUCKY_WHEEL_SPIN_RATES = {
       'MINHCAYTHUE': [
         { spins: 0, w: 40, label: '0 lượt (hên xui không có lượt)' },
@@ -897,7 +930,6 @@
       { id: 'BST04', game: 'Liên Quân', title: 'Kéo Rank Tinh Anh → Cao Thủ', price: 90000, time: 'Trong ngày', desc: 'Cày tay 100%, không hack/tool.' }
     ];
 
-    // Bỏ toàn bộ ô nhận tiền; voucher càng ngon tỉ lệ (weight) càng thấp; thêm "Chúc may mắn"
     const WHEEL_PRIZES = [
       { label: 'Chúc may mắn', type: 'none', value: 0, weight: 40, color: '#475569' },
       { label: 'Giảm 10%', type: 'percent', value: 10, weight: 25, color: '#ec4899' },
@@ -912,6 +944,21 @@
       return String(str || '').replace(/[&<>"']/g, s => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[s]));
+    }
+
+    function formatDotNumber(rawVal) {
+      const digits = String(rawVal || '').replace(/\D+/g, '');
+      if (!digits) return '';
+      return digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function parseDotNumber(rawVal) {
+      const digits = String(rawVal || '').replace(/\D+/g, '');
+      return digits ? Number(digits) : 0;
+    }
+
+    function handleAdminTopupAmountInput(inputEl) {
+      inputEl.value = formatDotNumber(inputEl.value);
     }
 
     function getBuyAccounts() {
@@ -965,7 +1012,6 @@
         }));
     }
 
-    // Mặc định vòng quay voucher = 0 lượt
     function makeDefaultState(username = 'MinhGamer') {
       return {
         username,
@@ -1068,7 +1114,6 @@
       return items[items.length - 1];
     }
 
-    // Đánh dấu acc đã bán / đã quay trúng để người khác không thể mua hoặc trúng lại
     async function markAccountClaimed(dbId) {
       if (!dbId) return;
       dbAccounts = dbAccounts.map(a => a.id === dbId ? { ...a, is_available: false } : a);
@@ -1265,6 +1310,96 @@
       }
     }
 
+    async function adminTopupByEmail() {
+      if (!isAdminLoggedIn()) { showToast('Chỉ Admin mới có quyền nạp tiền!'); return; }
+
+      const emailInput = document.getElementById('adm-topup-email');
+      const amtInput = document.getElementById('adm-topup-amount');
+      const resBox = document.getElementById('adm-topup-result');
+
+      const targetEmail = String(emailInput?.value || '').trim().toLowerCase();
+      const amount = parseDotNumber(amtInput?.value || '');
+
+      if (!targetEmail || !targetEmail.includes('@')) {
+        showToast('Nhập Gmail hợp lệ!');
+        return;
+      }
+      if (!amount || amount <= 0) {
+        showToast('Nhập số tiền lớn hơn 0!');
+        return;
+      }
+
+      if (adminUsersCashflowCache.length === 0) {
+        const { data: users } = await sb.rpc('admin_get_users_cashflow');
+        if (Array.isArray(users)) adminUsersCashflowCache = users;
+      }
+
+      const matched = adminUsersCashflowCache.find(u => String(u.email || '').trim().toLowerCase() === targetEmail);
+      if (!matched || !matched.user_id) {
+        resBox.classList.remove('hidden');
+        resBox.className = 'rounded-xl px-3 py-2 text-xs border border-rose-500/40 bg-rose-950/40 text-rose-200';
+        resBox.textContent = `Không tìm thấy tài khoản có Gmail ${targetEmail}. Người dùng cần đăng ký/đăng nhập trước.`;
+        showToast('Không tìm thấy Gmail này!');
+        return;
+      }
+
+      const { data: targetProfile, error: profErr } = await sb
+        .from('profiles')
+        .select('id, username, balance, free_spins, hidden_free_spins, user_data')
+        .eq('id', matched.user_id)
+        .maybeSingle();
+
+      if (profErr || !targetProfile) {
+        showToast('Không đọc được hồ sơ người dùng: ' + (profErr?.message || 'Lỗi không xác định'));
+        return;
+      }
+
+      const nextBalance = Number(targetProfile.balance || 0) + amount;
+      const prevData = (targetProfile.user_data && typeof targetProfile.user_data === 'object') ? targetProfile.user_data : {};
+      const prevTopup = Number(prevData.totalTopup ?? matched.total_deposited ?? 0);
+      const prevHistory = Array.isArray(prevData.history) ? prevData.history : [];
+
+      const nextUserData = {
+        ...prevData,
+        username: targetProfile.username || prevData.username || targetEmail.split('@')[0],
+        balance: nextBalance,
+        totalTopup: prevTopup + amount,
+        history: [
+          { time: 'Vừa xong', text: `Admin nạp tiền (${targetEmail})`, amount: '+' + fmtMoney(amount), positive: true },
+          ...prevHistory
+        ]
+      };
+
+      const { error: updErr } = await sb
+        .from('profiles')
+        .update({
+          balance: nextBalance,
+          user_data: nextUserData
+        })
+        .eq('id', matched.user_id);
+
+      if (updErr) {
+        showToast('Cộng tiền thất bại: ' + updErr.message);
+        return;
+      }
+
+      await logTransactionSupabase('admin_topup', amount, `Admin nạp ${fmtMoney(amount)} cho ${targetEmail}`);
+
+      emailInput.value = '';
+      amtInput.value = '';
+
+      resBox.classList.remove('hidden');
+      resBox.className = 'rounded-xl px-3 py-2 text-xs border border-emerald-500/40 bg-emerald-950/40 text-emerald-200';
+      resBox.textContent = `Đã cộng ${fmtMoney(amount)} cho ${targetEmail} (Số dư mới: ${fmtMoney(nextBalance)}).`;
+
+      if (currentUser && currentUser.id === matched.user_id) {
+        await syncProfileFromSupabase(currentUser);
+      } else {
+        await loadAdminCashflowData();
+      }
+      showToast(`Đã cộng ${fmtMoney(amount)} cho ${targetEmail}!`);
+    }
+
     async function loadAdminCashflowData() {
       const tbody = document.getElementById('adm-users-cashflow-tbody');
       const txTbody = document.getElementById('adm-tx-cashflow-tbody');
@@ -1363,7 +1498,7 @@
           <td class="p-2.5 font-mono font-bold text-rose-400">${fmtMoney(u.total_spent)}</td>
           <td class="p-2.5">
             <div class="flex flex-wrap items-center gap-1.5">
-              <input type="number" id="adm-deduct-amt-${u.user_id}" min="1" placeholder="Số tiền" class="w-24 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs font-mono text-white">
+              <input type="text" inputmode="numeric" oninput="handleAdminTopupAmountInput(this)" id="adm-deduct-amt-${u.user_id}" placeholder="Số tiền" class="w-24 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs font-mono text-white">
               <input type="text" id="adm-deduct-reason-${u.user_id}" placeholder="Lý do trừ" class="w-32 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white">
               <button type="button" onclick="handleAdminDeductUser('${u.user_id}')" class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-2.5 py-1 rounded-lg text-xs transition">Trừ tiền</button>
             </div>
@@ -1376,7 +1511,7 @@
       if (!isAdminLoggedIn()) { showToast('Chỉ Admin mới có quyền trừ tiền!'); return; }
       const amtInput = document.getElementById(`adm-deduct-amt-${targetUserId}`);
       const reasonInput = document.getElementById(`adm-deduct-reason-${targetUserId}`);
-      const amount = Number(amtInput?.value || 0);
+      const amount = parseDotNumber(amtInput?.value || '');
       const reason = (reasonInput?.value || '').trim() || 'Admin trừ tiền';
 
       if (!amount || amount <= 0) {
@@ -1681,7 +1816,6 @@
       state.hiddenFreeSpins -= 1;
       const picked = pool[Math.floor(Math.random() * pool.length)];
 
-      // Khóa acc ngay để người khác không thể quay trúng nữa
       await markAccountClaimed(picked.dbId);
 
       const item = {
