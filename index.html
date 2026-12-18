@@ -147,8 +147,8 @@
       <div id="user-inbox-list" class="space-y-1.5"></div>
     </div>
 
-    <!-- KHUNG CHAT LỆNH / CHỈ DÀNH CHO ADMIN (CÓ TỰ ĐỘNG GỢI Ý KHI GÕ /) -->
-    <section id="admin-command-bar" class="hidden bg-slate-900/95 border border-cyan-500/40 rounded-2xl p-3 sm:p-4 space-y-2 shadow-lg relative">
+    <!-- KHUNG CHAT LỆNH / CHỈ DÀNH CHO ADMIN (CÓ TỰ ĐỘNG GỢI Ý KHI GÕ / VÀ Ô NHẬP LÝ DO BAN) -->
+    <section id="admin-command-bar" class="hidden bg-slate-900/95 border border-cyan-500/40 rounded-2xl p-3 sm:p-4 space-y-2.5 shadow-lg relative">
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
         <span class="font-black text-cyan-300 flex items-center gap-1.5">
           <i data-lucide="terminal" class="w-4 h-4"></i> Chat Lệnh Admin (/)
@@ -158,8 +158,9 @@
         </span>
       </div>
       <div class="relative">
-        <div class="flex items-center gap-2">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
           <input id="admin-slash-input" type="text" autocomplete="off" oninput="updateSlashSuggestions()" onfocus="updateSlashSuggestions()" placeholder="Nhập / để chọn lệnh (VD: /Ban@..., /Ban@...(Số)day, /unban @..., /thongbao: ...)" class="flex-1 bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2 text-xs font-mono text-white outline-none">
+          <input id="admin-ban-reason-input" type="text" placeholder="Lý do ban vĩnh viễn / tạm thời (hiện cho người bị ban)..." class="sm:w-72 bg-slate-950 border border-amber-500/40 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-white outline-none">
           <button type="button" onclick="handleAdminSlashCommand()" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black px-4 py-2 rounded-xl text-xs shrink-0 transition">
             Gửi Lệnh
           </button>
@@ -169,11 +170,11 @@
         <div id="slash-autocomplete-dropdown" class="hidden mt-1.5 bg-slate-950 border border-cyan-500/40 rounded-xl p-1.5 space-y-1 shadow-2xl z-30">
           <button type="button" onclick="applySlashTemplate('/Ban@')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-800/90 flex items-center justify-between text-xs font-mono">
             <span class="text-rose-300 font-bold">/Ban@gmail_hoac_user</span>
-            <span class="text-[11px] text-slate-400 font-sans">Ban vĩnh viễn</span>
+            <span class="text-[11px] text-slate-400 font-sans">Ban vĩnh viễn + lý do</span>
           </button>
           <button type="button" onclick="applySlashTemplate('/Ban@')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-800/90 flex items-center justify-between text-xs font-mono">
             <span class="text-amber-300 font-bold">/Ban@gmail_hoac_user7day</span>
-            <span class="text-[11px] text-slate-400 font-sans">Ban theo số ngày</span>
+            <span class="text-[11px] text-slate-400 font-sans">Ban tạm thời theo ngày + lý do</span>
           </button>
           <button type="button" onclick="applySlashTemplate('/unban @')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-800/90 flex items-center justify-between text-xs font-mono">
             <span class="text-emerald-300 font-bold">/unban @gmail_hoac_user</span>
@@ -978,7 +979,7 @@
     const DISCORD_SUPPORT_HANDLE = 'discord.gg/YmrYuvKDj';
     const DISCORD_SUPPORT_URL = 'https://discord.gg/YmrYuvKDj';
     const TSR_CARD_ENDPOINT = `${SUPABASE_URL}/functions/v1/Tsr-card`;
-    const ANNOUNCEMENT_TTL_MS = 3600 * 1000; // 1 giờ
+    const ANNOUNCEMENT_TTL_MS = 3600 * 1000;
     const BANK_CODE_BY_AMOUNT = {
       20000: 'Nap20k',
       50000: 'Nap50k',
@@ -1213,15 +1214,17 @@
         return;
       }
       const input = document.getElementById('admin-slash-input');
+      const reasonInput = document.getElementById('admin-ban-reason-input');
       const dd = document.getElementById('slash-autocomplete-dropdown');
       const raw = String(input?.value || '').trim();
+      const customBanReason = String(reasonInput?.value || '').trim();
+
       if (!raw.startsWith('/')) {
         setSlashFeedback('Lệnh phải bắt đầu bằng dấu /');
         return;
       }
       if (dd) dd.classList.add('hidden');
 
-      // 1. /thongbao: (nội dung) -> chạy băng rôn 1 giờ cho mọi người
       const noticeMatch = raw.match(/^\/thongbao:\s*(.+)$/i);
       if (noticeMatch) {
         const content = noticeMatch[1].trim();
@@ -1232,7 +1235,6 @@
         return;
       }
 
-      // 2. /unban @... -> mở ban
       const unbanMatch = raw.match(/^\/unban\s*@?(.+)$/i);
       if (unbanMatch) {
         const targetRaw = unbanMatch[1].trim();
@@ -1257,13 +1259,13 @@
         return;
       }
 
-      // 3. /Ban@...(Số)day -> ban theo số ngày
+      // Ban tạm thời: /Ban@...(Số)day
       const tempBanMatch = raw.match(/^\/Ban@(.+?)(\d+)\s*day$/i);
       if (tempBanMatch) {
         const target = tempBanMatch[1].trim();
         const days = Math.max(1, Number(tempBanMatch[2]));
         const bannedUntil = new Date(Date.now() + days * 86400000).toISOString();
-        const reason = `Bị Ban ${days} ngày bởi Admin`;
+        const reason = customBanReason || `Bị Ban ${days} ngày bởi Admin`;
 
         const matched = await findUserByEmailOrName(target);
         if (!matched?.user_id) {
@@ -1283,16 +1285,17 @@
         }
 
         if (input) input.value = '';
-        setSlashFeedback(`Đã ban "${matched.email || target}" trong ${days} ngày.`);
+        if (reasonInput) reasonInput.value = '';
+        setSlashFeedback(`Đã ban "${matched.email || target}" ${days} ngày — Lý do: ${reason}`);
         showToast(`Đã ban ${matched.email || target} ${days} ngày!`);
         return;
       }
 
-      // 4. /Ban@..... -> ban vĩnh viễn
+      // Ban vĩnh viễn: /Ban@.....
       const permBanMatch = raw.match(/^\/Ban@(.+)$/i);
       if (permBanMatch) {
         const target = permBanMatch[1].trim();
-        const reason = 'Bị Ban vĩnh viễn bởi Admin';
+        const reason = customBanReason || 'Bị Ban vĩnh viễn bởi Admin';
 
         const matched = await findUserByEmailOrName(target);
         if (!matched?.user_id) {
@@ -1312,7 +1315,8 @@
         }
 
         if (input) input.value = '';
-        setSlashFeedback(`Đã ban vĩnh viễn "${matched.email || target}".`);
+        if (reasonInput) reasonInput.value = '';
+        setSlashFeedback(`Đã ban vĩnh viễn "${matched.email || target}" — Lý do: ${reason}`);
         showToast(`Đã ban vĩnh viễn ${matched.email || target}!`);
         return;
       }
@@ -1953,13 +1957,12 @@
 
       await appendNoticeToTargetUser(
         targetUserId,
-        `Admin đã trừ -${fmtMoney(amount)} của ${targetLabel || 'tài khoản'}`,
-        `Lý do: ${reason}`
+        `Admin đã trừ -${fmtMoney(amount)}`,
+        `Tài khoản ${targetLabel || targetUserId} bị trừ ${fmtMoney(amount)} — Lý do: ${reason}`
       );
 
       amtInput.value = '';
       reasonInput.value = '';
-      alert(`THÔNG BÁO TRỪ TIỀN:\nTài khoản: ${targetLabel || targetUserId}\nSố tiền trừ: -${fmtMoney(amount)}\nLý do: ${reason}`);
       showToast(`Đã trừ ${fmtMoney(amount)} — Lý do: ${reason}`);
       if (currentUser && currentUser.id === targetUserId) {
         await syncProfileFromSupabase(currentUser);
@@ -2047,12 +2050,10 @@
       updateUI();
       await loadAdminAndCatalogFromSupabase();
 
-      // Khi F5 / tải lại: nếu bị ban -> hiện thông báo của Admin, sau khi tắt sẽ đăng xuất
       if (showBanModalIfNeeded(cloudData)) {
         return;
       }
 
-      // Nếu có thông báo mới từ Admin (cộng tiền / trừ tiền / mở ban) -> hiện modal thông báo
       if (Array.isArray(state.inboxNotices) && state.inboxNotices.length > 0) {
         const latest = state.inboxNotices[0];
         openAdminNoticeModal({
