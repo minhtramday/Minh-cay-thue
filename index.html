@@ -35,10 +35,31 @@
     .glass { background: rgba(17, 24, 39, 0.88); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
     @keyframes pulse-fast { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
     .animate-pulse-fast { animation: pulse-fast 1.5s infinite; }
+    @keyframes banner-marquee {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    .animate-banner-marquee {
+      display: inline-block;
+      white-space: nowrap;
+      animation: banner-marquee 18s linear infinite;
+    }
     .tab-btn.active { background: linear-gradient(135deg, #06b6d4, #2563eb); color: #fff; box-shadow: 0 4px 15px rgba(6, 182, 212, 0.35); border-color: transparent; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-cyan-500 selection:text-slate-950 pb-20 md:pb-6">
+
+  <!-- BĂNG RÔN THÔNG BÁO CHẠY NGANG TRÊN CÙNG (KÍCH HOẠT BẰNG /thongbao: ...) -->
+  <div id="top-announcement-banner" class="hidden bg-gradient-to-r from-amber-500/20 via-fuchsia-600/25 to-cyan-500/20 border-b border-amber-400/40 overflow-hidden py-2 px-3">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+      <div class="overflow-hidden flex-1">
+        <div class="animate-banner-marquee text-xs sm:text-sm font-extrabold text-amber-200">
+          <span id="top-announcement-text"></span>
+        </div>
+      </div>
+      <button type="button" onclick="setAnnouncementBanner('')" title="Ẩn băng rôn" class="text-xs text-slate-300 hover:text-white px-2 py-0.5 rounded bg-slate-900/70 shrink-0">✕</button>
+    </div>
+  </div>
 
   <!-- HEADER KHUNG GIAO DIỆN WEB -->
   <header class="sticky top-0 z-40 glass border-b border-slate-800/90">
@@ -112,6 +133,25 @@
 
   <!-- NỘI DUNG CHÍNH -->
   <main class="max-w-7xl w-full mx-auto px-3 sm:px-5 pt-4 flex-1 space-y-4">
+
+    <!-- KHUNG CHAT LỆNH / CHỈ DÀNH CHO ADMIN -->
+    <section id="admin-command-bar" class="hidden bg-slate-900/95 border border-cyan-500/40 rounded-2xl p-3 sm:p-4 space-y-2 shadow-lg">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="font-black text-cyan-300 flex items-center gap-1.5">
+          <i data-lucide="terminal" class="w-4 h-4"></i> Chat Lệnh Admin (/)
+        </span>
+        <span class="text-[11px] font-mono text-slate-400">
+          /Ban@... · /Ban@...(Số)day · /thongbao: nội dung
+        </span>
+      </div>
+      <div class="flex items-center gap-2">
+        <input id="admin-slash-input" type="text" placeholder="Nhập lệnh bắt đầu bằng / (VD: /thongbao: Bảo trì 10p hoặc /Ban@user@gmail.com7day)" class="flex-1 bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2 text-xs font-mono text-white outline-none">
+        <button type="button" onclick="handleAdminSlashCommand()" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black px-4 py-2 rounded-xl text-xs shrink-0 transition">
+          Gửi Lệnh
+        </button>
+      </div>
+      <div id="admin-slash-feedback" class="text-[11px] text-amber-300 font-semibold hidden"></div>
+    </section>
 
     <!-- Ô NHẬP CODE ĐA NĂNG ĐƯA RA NGOÀI -->
     <div class="bg-cardbg/95 border border-slate-800 rounded-2xl p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center gap-2.5">
@@ -316,11 +356,16 @@
         <div id="inventory-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       </div>
 
-      <div class="grid grid-cols-2 gap-3 sm:gap-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
         <div class="bg-cardbg border border-slate-800 rounded-2xl p-3.5 sm:p-4 space-y-3">
-          <h3 class="font-extrabold text-xs sm:text-sm flex items-center gap-2 text-cyan-300">
-            <i data-lucide="history" class="w-4 h-4"></i> Lịch sử mua hàng, thuê
-          </h3>
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-extrabold text-xs sm:text-sm flex items-center gap-2 text-cyan-300">
+              <i data-lucide="history" class="w-4 h-4"></i> Lịch sử mua hàng, thuê
+            </h3>
+            <button type="button" onclick="clearMyHistory()" class="bg-rose-600/20 hover:bg-rose-600 border border-rose-500/40 text-rose-300 hover:text-white px-2.5 py-1 rounded-lg text-[11px] font-bold transition">
+              Xóa lịch sử của tôi
+            </button>
+          </div>
           <div id="history-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
         </div>
         <div class="bg-cardbg border border-slate-800 rounded-2xl p-3.5 sm:p-4 space-y-3">
@@ -522,10 +567,11 @@
           </button>
         </div>
 
+        <!-- CÁCH 1: NGÂN HÀNG / QR (ĐÃ XÓA NÚT KIỂM TRA CỘNG TIỀN & THÊM MIỄN TRỪ TRÁCH NHIỆM) -->
         <div id="topup-panel-bank" class="bg-slate-950/80 border border-cyan-500/30 rounded-2xl p-4 sm:p-5 space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-sm sm:text-base font-black text-cyan-300">Cách 1: Nạp Qua Ngân Hàng / MoMo QR</h3>
-            <span class="text-[11px] bg-cyan-500/15 text-cyan-300 px-2.5 py-1 rounded-lg font-bold">Ghi Gmail + Mã khi chuyển khoản</span>
+            <span class="text-[11px] bg-cyan-500/15 text-cyan-300 px-2.5 py-1 rounded-lg font-bold">Admin đọc nội dung & cộng thủ công</span>
           </div>
 
           <div>
@@ -578,16 +624,15 @@
               <div id="bank-note-for-bank" class="font-mono text-sm sm:text-base font-bold text-white break-all">gmail@gmail.com Nap50k</div>
               <div class="text-[11px] text-slate-400 pt-2 border-t border-slate-800/80 space-y-1">
                 <div>Người nhận: <strong class="text-white">TRAN TIEN MINH</strong> • Số tiền: <strong id="bank-summary-amt" class="font-mono text-cyan-400">50.000đ</strong></div>
-                <div>Hỗ trợ Discord: <a href="https://discord.gg/YmrYuvKDj" target="_blank" rel="noopener noreferrer" class="text-indigo-300 underline font-bold">discord.gg/YmrYuvKDj</a></div>
+                <div>Admin đọc nội dung chuyển khoản và nạp thủ công vào Gmail của bạn.</div>
               </div>
             </div>
           </div>
 
-          <button type="button" onclick="submitBankDeposit()" class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black py-2.5 rounded-xl text-xs sm:text-sm transition">
-            Tôi Đã Chuyển Khoản — Kiểm Tra Cộng Tiền
-          </button>
-
-          <div id="bank-status-box" class="hidden rounded-xl p-3 text-xs space-y-1.5 border"></div>
+          <div class="rounded-xl border border-amber-500/40 bg-amber-950/35 p-3 text-xs leading-relaxed text-amber-200">
+            <strong class="font-semibold text-amber-300">⚠️ Miễn trừ trách nhiệm:</strong>
+            Khi chuyển khoản, Admin sẽ đọc nội dung chuyển khoản và cộng tiền thủ công. Nếu bạn chuyển tiền nhầm tài khoản/nội dung hoặc nhập <strong>Gmail chưa tồn tại trên hệ thống</strong>, hệ thống sẽ cảnh báo không thể nạp tiền vào Gmail đó và <strong>không chịu trách nhiệm</strong> với các trường hợp chuyển nhầm hoặc sai thông tin.
+          </div>
         </div>
 
         <div id="topup-panel-card" class="hidden bg-slate-950/80 border border-purple-500/30 rounded-2xl p-4 sm:p-5 space-y-4">
@@ -651,11 +696,11 @@
           <span class="text-xs font-mono text-emerald-400">Admin: hc3321515@gmail.com</span>
         </div>
 
-        <!-- NẠP TIỀN NHANH THEO GMAIL (TỰ ĐỘNG THÊM DẤU CHẤM SỐ TIỀN) -->
+        <!-- NẠP TIỀN NHANH THEO GMAIL (CẢNH BÁO NẾU GMAIL CHƯA TỒN TẠI) -->
         <div class="bg-slate-950/80 border border-emerald-500/35 rounded-2xl p-4 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <div class="text-xs font-extrabold text-emerald-300 uppercase">Nạp Tiền Nhanh Theo Gmail</div>
-            <span class="text-[11px] text-slate-400">Ví dụ: <code class="text-cyan-300 font-mono">mt3321515@gmail.com</code> + gõ <code class="text-amber-300 font-mono">10000</code> → tự thành <code class="text-amber-300 font-mono">10.000</code></span>
+            <span class="text-[11px] text-slate-400">Cảnh báo ngay nếu Gmail chưa tồn tại trên hệ thống</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
             <div class="sm:col-span-5">
@@ -715,7 +760,7 @@
                   <th class="p-2.5">Số dư</th>
                   <th class="p-2.5">Tổng đã nạp</th>
                   <th class="p-2.5">Tổng đã chi</th>
-                  <th class="p-2.5">Trừ tiền (Số tiền / Lý do)</th>
+                  <th class="p-2.5">Trừ tiền (Số tiền / Lý do bắt buộc)</th>
                 </tr>
               </thead>
               <tbody id="adm-users-cashflow-tbody" class="divide-y divide-slate-800/80">
@@ -961,6 +1006,121 @@
       inputEl.value = formatDotNumber(inputEl.value);
     }
 
+    function setAnnouncementBanner(message) {
+      const banner = document.getElementById('top-announcement-banner');
+      const textEl = document.getElementById('top-announcement-text');
+      if (!banner || !textEl) return;
+      const clean = String(message || '').trim();
+      if (!clean) {
+        banner.classList.add('hidden');
+        textEl.textContent = '';
+        return;
+      }
+      textEl.textContent = '📢 THÔNG BÁO: ' + clean;
+      banner.classList.remove('hidden');
+    }
+
+    function setSlashFeedback(msg) {
+      const el = document.getElementById('admin-slash-feedback');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    async function handleAdminSlashCommand() {
+      if (!isAdminLoggedIn()) {
+        showToast('Chỉ Admin mới dùng được khung chat lệnh /!');
+        return;
+      }
+      const input = document.getElementById('admin-slash-input');
+      const raw = String(input?.value || '').trim();
+      if (!raw.startsWith('/')) {
+        setSlashFeedback('Lệnh phải bắt đầu bằng dấu /');
+        return;
+      }
+
+      // 1. /thongbao: (nội dung) -> chạy băng rôn ngang trên đầu web
+      const noticeMatch = raw.match(/^\/thongbao:\s*(.+)$/i);
+      if (noticeMatch) {
+        const content = noticeMatch[1].trim();
+        setAnnouncementBanner(content);
+        if (input) input.value = '';
+        setSlashFeedback(`Đã bật băng rôn thông báo: "${content}"`);
+        showToast('Đã bật băng rôn thông báo!');
+        return;
+      }
+
+      // 2. /Ban@...(Số)day -> ban tạm thời theo số ngày
+      const tempBanMatch = raw.match(/^\/Ban@(.+?)(\d+)\s*day$/i);
+      if (tempBanMatch) {
+        const target = tempBanMatch[1].trim().toLowerCase();
+        const days = Math.max(1, Number(tempBanMatch[2]));
+        const bannedUntil = new Date(Date.now() + days * 86400000).toISOString();
+
+        if (adminUsersCashflowCache.length === 0) {
+          const { data: users } = await sb.rpc('admin_get_users_cashflow');
+          if (Array.isArray(users)) adminUsersCashflowCache = users;
+        }
+        const matched = adminUsersCashflowCache.find(u =>
+          String(u.email || '').trim().toLowerCase() === target ||
+          String(u.username || '').trim().toLowerCase() === target
+        );
+
+        if (matched?.user_id) {
+          const { data: prof } = await sb.from('profiles').select('user_data').eq('id', matched.user_id).maybeSingle();
+          const prevData = (prof?.user_data && typeof prof.user_data === 'object') ? prof.user_data : {};
+          await sb.from('profiles').update({
+            user_data: {
+              ...prevData,
+              isBanned: true,
+              bannedUntil,
+              banReason: `Bị Ban ${days} ngày bởi Admin`
+            }
+          }).eq('id', matched.user_id);
+        }
+
+        if (input) input.value = '';
+        setSlashFeedback(`Đã ban "${target}" trong ${days} ngày (đến ${new Date(bannedUntil).toLocaleString('vi-VN')}).`);
+        showToast(`Đã ban ${target} ${days} ngày!`);
+        return;
+      }
+
+      // 3. /Ban@..... -> ban vĩnh viễn
+      const permBanMatch = raw.match(/^\/Ban@(.+)$/i);
+      if (permBanMatch) {
+        const target = permBanMatch[1].trim().toLowerCase();
+
+        if (adminUsersCashflowCache.length === 0) {
+          const { data: users } = await sb.rpc('admin_get_users_cashflow');
+          if (Array.isArray(users)) adminUsersCashflowCache = users;
+        }
+        const matched = adminUsersCashflowCache.find(u =>
+          String(u.email || '').trim().toLowerCase() === target ||
+          String(u.username || '').trim().toLowerCase() === target
+        );
+
+        if (matched?.user_id) {
+          const { data: prof } = await sb.from('profiles').select('user_data').eq('id', matched.user_id).maybeSingle();
+          const prevData = (prof?.user_data && typeof prof.user_data === 'object') ? prof.user_data : {};
+          await sb.from('profiles').update({
+            user_data: {
+              ...prevData,
+              isBanned: true,
+              bannedUntil: null,
+              banReason: 'Bị Ban vĩnh viễn bởi Admin'
+            }
+          }).eq('id', matched.user_id);
+        }
+
+        if (input) input.value = '';
+        setSlashFeedback(`Đã ban vĩnh viễn "${target}".`);
+        showToast(`Đã ban vĩnh viễn ${target}!`);
+        return;
+      }
+
+      setSlashFeedback('Cú pháp chưa đúng. Dùng /Ban@..., /Ban@...(Số)day hoặc /thongbao: nội dung');
+    }
+
     function getBuyAccounts() {
       return dbAccounts
         .filter(a => a.kind === 'BUY' && a.is_available !== false)
@@ -1050,7 +1210,7 @@
         unlockedFreePool: Array.isArray(raw.unlockedFreePool) ? raw.unlockedFreePool : [],
         inventory: Array.isArray(raw.inventory) ? raw.inventory : [],
         vouchers: Array.isArray(raw.vouchers) ? raw.vouchers : base.vouchers,
-        history: Array.isArray(raw.history) && raw.history.length > 0 ? raw.history : base.history
+        history: Array.isArray(raw.history) ? raw.history : base.history
       };
     }
 
@@ -1101,6 +1261,23 @@
       toast.classList.remove('hidden');
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    async function clearMyHistory() {
+      if (!currentUser) {
+        showToast('Vui lòng đăng nhập để xóa lịch sử của bạn!');
+        return;
+      }
+      if (!confirm('Bạn có chắc muốn xóa toàn bộ lịch sử của chính mình không?')) return;
+
+      state.history = [];
+      saveState();
+
+      try {
+        await sb.from('transactions').delete().eq('user_id', currentUser.id);
+      } catch (_) {}
+
+      showToast('Đã xóa lịch sử của bạn!');
     }
 
     function pickWeightedItem(items, weightKey = 'w') {
@@ -1336,10 +1513,12 @@
 
       const matched = adminUsersCashflowCache.find(u => String(u.email || '').trim().toLowerCase() === targetEmail);
       if (!matched || !matched.user_id) {
+        const warnMsg = `Cảnh báo: Gmail "${targetEmail}" chưa tồn tại trên hệ thống, không thể nạp tiền vào gmail đó!`;
         resBox.classList.remove('hidden');
-        resBox.className = 'rounded-xl px-3 py-2 text-xs border border-rose-500/40 bg-rose-950/40 text-rose-200';
-        resBox.textContent = `Không tìm thấy tài khoản có Gmail ${targetEmail}. Người dùng cần đăng ký/đăng nhập trước.`;
-        showToast('Không tìm thấy Gmail này!');
+        resBox.className = 'rounded-xl px-3 py-2 text-xs border border-rose-500/40 bg-rose-950/40 text-rose-200 font-semibold';
+        resBox.textContent = warnMsg;
+        alert(warnMsg);
+        showToast('Gmail chưa tồn tại trên hệ thống!');
         return;
       }
 
@@ -1499,23 +1678,28 @@
           <td class="p-2.5">
             <div class="flex flex-wrap items-center gap-1.5">
               <input type="text" inputmode="numeric" oninput="handleAdminTopupAmountInput(this)" id="adm-deduct-amt-${u.user_id}" placeholder="Số tiền" class="w-24 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs font-mono text-white">
-              <input type="text" id="adm-deduct-reason-${u.user_id}" placeholder="Lý do trừ" class="w-32 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white">
-              <button type="button" onclick="handleAdminDeductUser('${u.user_id}')" class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-2.5 py-1 rounded-lg text-xs transition">Trừ tiền</button>
+              <input type="text" id="adm-deduct-reason-${u.user_id}" placeholder="Lý do trừ *" class="w-32 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white">
+              <button type="button" onclick="handleAdminDeductUser('${u.user_id}', '${escapeHtml(u.email || u.username || '')}')" class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-2.5 py-1 rounded-lg text-xs transition">Trừ tiền</button>
             </div>
           </td>
         </tr>
       `).join('');
     }
 
-    async function handleAdminDeductUser(targetUserId) {
+    async function handleAdminDeductUser(targetUserId, targetLabel = '') {
       if (!isAdminLoggedIn()) { showToast('Chỉ Admin mới có quyền trừ tiền!'); return; }
       const amtInput = document.getElementById(`adm-deduct-amt-${targetUserId}`);
       const reasonInput = document.getElementById(`adm-deduct-reason-${targetUserId}`);
       const amount = parseDotNumber(amtInput?.value || '');
-      const reason = (reasonInput?.value || '').trim() || 'Admin trừ tiền';
+      const reason = (reasonInput?.value || '').trim();
 
       if (!amount || amount <= 0) {
         showToast('Nhập số tiền trừ lớn hơn 0!');
+        return;
+      }
+      if (!reason) {
+        alert('Vui lòng nhập lý do trừ tiền!');
+        showToast('Bắt buộc nhập lý do trừ tiền!');
         return;
       }
 
@@ -1532,7 +1716,8 @@
 
       amtInput.value = '';
       reasonInput.value = '';
-      showToast(`Đã trừ ${fmtMoney(amount)} thành công!`);
+      alert(`THÔNG BÁO TRỪ TIỀN:\nTài khoản: ${targetLabel || targetUserId}\nSố tiền trừ: -${fmtMoney(amount)}\nLý do: ${reason}`);
+      showToast(`Đã trừ ${fmtMoney(amount)} — Lý do: ${reason}`);
       if (currentUser && currentUser.id === targetUserId) {
         await syncProfileFromSupabase(currentUser);
       }
@@ -1596,6 +1781,24 @@
 
       const cloudData = (data?.user_data && Object.keys(data.user_data).length > 0) ? data.user_data : null;
 
+      // Kiểm tra trạng thái bị ban nếu không phải Admin
+      if (cloudData?.isBanned && !isAdminLoggedIn()) {
+        const until = cloudData.bannedUntil ? new Date(cloudData.bannedUntil) : null;
+        if (!until || until > new Date()) {
+          alert(
+            until
+              ? `Tài khoản của bạn đang bị khóa đến ${until.toLocaleString('vi-VN')}.`
+              : 'Tài khoản của bạn đã bị khóa vĩnh viễn.'
+          );
+          isSyncingCloud = false;
+          await sb.auth.signOut();
+          currentUser = null;
+          state = makeDefaultState();
+          updateUI();
+          return;
+        }
+      }
+
       state = normalizeState(cloudData, fallbackName);
       if (data && typeof data.balance !== 'undefined') {
         state.balance = Number(data.balance ?? state.balance);
@@ -1650,13 +1853,8 @@
         options: { data: { username } }
       });
       if (error) { showToast('Đăng ký thất bại: ' + error.message); return; }
-      if (data.user) {
-        currentUser = data.user;
-        state = makeDefaultState(username);
-        saveState();
-        await syncProfileFromSupabase(data.user);
-      }
-      showToast('Đăng ký thành công! Vui lòng xác thực email nếu được yêu cầu.');
+      alert('Vui lòng xác minh gmail đã được gửi về để đăng nhập vào lần sau.');
+      showToast('Vui lòng xác minh gmail đã được gửi về để đăng nhập vào lần sau.');
     }
 
     async function logoutSupabase() {
@@ -1670,51 +1868,6 @@
       showToast('Đã đăng xuất.');
     }
 
-    function submitBankDeposit() {
-      const gmail = document.getElementById('bank-gmail').value.trim().toLowerCase();
-      const expectedCode = BANK_CODE_BY_AMOUNT[selectedBankAmount] || ('Nap' + Math.round(selectedBankAmount / 1000) + 'k');
-      const box = document.getElementById('bank-status-box');
-
-      const emailValid = /^[^\s@]+@gmail\.com$/i.test(gmail);
-      const sessionMismatch = currentUser && currentUser.email && currentUser.email.toLowerCase() !== gmail;
-      const alreadyUsed = state.usedBankCodes.includes(expectedCode);
-
-      if (!emailValid || sessionMismatch || alreadyUsed) {
-        box.classList.remove('hidden');
-        box.className = 'rounded-xl p-3 text-xs space-y-1.5 border border-rose-500/40 bg-rose-950/40 text-rose-200';
-        const reason = !emailValid
-          ? 'Gmail chưa hợp lệ hoặc chưa đúng định dạng @gmail.com.'
-          : sessionMismatch
-            ? `Gmail (${gmail}) không khớp tài khoản đang đăng nhập (${currentUser.email}).`
-            : `Mã nạp ${expectedCode} đã được dùng trước đó.`;
-
-        box.innerHTML = `
-          <div class="font-black text-rose-300">❌ Không tự cộng tiền vào tài khoản</div>
-          <div>${reason} Nếu ghi sai Gmail hoặc mã trên ngân hàng, vui lòng vào Discord <strong class="text-white">${DISCORD_SUPPORT_HANDLE}</strong> hỗ trợ.</div>
-          <a href="${DISCORD_SUPPORT_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-cyan-300 font-extrabold underline pt-1">Vào Discord hỗ trợ (${DISCORD_SUPPORT_HANDLE}) →</a>
-        `;
-        showToast('Chưa khớp Gmail hoặc mã nạp — vào Discord hỗ trợ!');
-        return;
-      }
-
-      state.usedBankCodes.push(expectedCode);
-      state.balance += selectedBankAmount;
-      state.totalTopup += selectedBankAmount;
-      state.history.unshift({
-        time: 'Vừa xong',
-        text: `Nạp ngân hàng [${gmail}] - ${expectedCode}`,
-        amount: '+' + fmtMoney(selectedBankAmount),
-        positive: true
-      });
-      saveState();
-      logTransactionSupabase('bank_deposit', selectedBankAmount, `Nạp ngân hàng [${gmail}] - ${expectedCode}`);
-
-      box.classList.remove('hidden');
-      box.className = 'rounded-xl p-3 text-xs space-y-1 border border-emerald-500/40 bg-emerald-950/40 text-emerald-200';
-      box.innerHTML = `<div class="font-black text-emerald-300">✅ Đã xác nhận [${gmail} ${expectedCode}] — Cộng ${fmtMoney(selectedBankAmount)}!</div>`;
-      showToast(`Đã cộng ${fmtMoney(selectedBankAmount)} vào tài khoản!`);
-    }
-
     async function submitScratchCard() {
       const amount = Number(document.getElementById('card-amount').value);
       const telco = document.getElementById('card-telco').value;
@@ -1726,7 +1879,7 @@
         return;
       }
 
-      const requestId = `CARD_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+      const requestId = `CARD_${Date.now()}_${Math.floor(1000 + Math.random() * 9000)}`;
       showToast('Đang gửi thẻ lên hệ thống...');
 
       try {
@@ -2296,6 +2449,7 @@
 
       const isAdmin = isAdminLoggedIn();
       document.getElementById('nav-admin-pc')?.classList.toggle('hidden', !isAdmin);
+      document.getElementById('admin-command-bar')?.classList.toggle('hidden', !isAdmin);
 
       const headerAdminBtn = document.getElementById('header-admin-btn');
       if (headerAdminBtn) {
@@ -2404,12 +2558,14 @@
         ? `<div class="col-span-2 text-xs text-slate-500 py-3">Chưa có voucher.</div>`
         : state.vouchers.map(v => `<div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-2.5"><div class="text-xs font-black text-amber-300">${v.label}</div><div class="text-[10px] font-mono text-slate-400">${v.id}</div></div>`).join('');
 
-      document.getElementById('history-list').innerHTML = state.history.map(h => `
-        <div class="flex items-center justify-between gap-2 bg-slate-900/80 border border-slate-800/80 px-3 py-2 rounded-xl text-xs">
-          <div><div class="text-slate-200 font-medium">${h.text}</div><div class="text-[10px] text-slate-500">${h.time}</div></div>
-          <span class="font-mono font-bold shrink-0 ${h.positive ? 'text-emerald-400' : 'text-rose-400'}">${h.amount}</span>
-        </div>
-      `).join('');
+      document.getElementById('history-list').innerHTML = state.history.length === 0
+        ? `<div class="text-xs text-slate-500 py-3">Lịch sử của bạn đang trống.</div>`
+        : state.history.map(h => `
+          <div class="flex items-center justify-between gap-2 bg-slate-900/80 border border-slate-800/80 px-3 py-2 rounded-xl text-xs">
+            <div><div class="text-slate-200 font-medium">${h.text}</div><div class="text-[10px] text-slate-500">${h.time}</div></div>
+            <span class="font-mono font-bold shrink-0 ${h.positive ? 'text-emerald-400' : 'text-rose-400'}">${h.amount}</span>
+          </div>
+        `).join('');
     }
 
     setInterval(() => {
@@ -2429,6 +2585,13 @@
         el.textContent = `${String(Math.floor(diff / 3600)).padStart(2, '0')}:${String(Math.floor((diff % 3600) / 60)).padStart(2, '0')}:${String(diff % 60).padStart(2, '0')}`;
       });
     }, 1000);
+
+    document.getElementById('admin-slash-input')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        handleAdminSlashCommand();
+      }
+    });
 
     (async () => {
       renderBuyGrid();
