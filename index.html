@@ -49,7 +49,7 @@
 </head>
 <body class="min-h-screen flex flex-col selection:bg-cyan-500 selection:text-slate-950 pb-20 md:pb-6">
 
-  <!-- BĂNG RÔN THÔNG BÁO CHẠY NGANG TRÊN CÙNG (KÍCH HOẠT BẰNG /thongbao: ...) -->
+  <!-- BĂNG RÔN THÔNG BÁO CHẠY NGANG TRÊN CÙNG (HIỆU LỰC 1 GIỜ) -->
   <div id="top-announcement-banner" class="hidden bg-gradient-to-r from-amber-500/20 via-fuchsia-600/25 to-cyan-500/20 border-b border-amber-400/40 overflow-hidden py-2 px-3">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
       <div class="overflow-hidden flex-1">
@@ -57,7 +57,7 @@
           <span id="top-announcement-text"></span>
         </div>
       </div>
-      <button type="button" onclick="setAnnouncementBanner('')" title="Ẩn băng rôn" class="text-xs text-slate-300 hover:text-white px-2 py-0.5 rounded bg-slate-900/70 shrink-0">✕</button>
+      <button type="button" onclick="clearAnnouncementBanner()" title="Ẩn băng rôn" class="text-xs text-slate-300 hover:text-white px-2 py-0.5 rounded bg-slate-900/70 shrink-0">✕</button>
     </div>
   </div>
 
@@ -134,21 +134,67 @@
   <!-- NỘI DUNG CHÍNH -->
   <main class="max-w-7xl w-full mx-auto px-3 sm:px-5 pt-4 flex-1 space-y-4">
 
-    <!-- KHUNG CHAT LỆNH / CHỈ DÀNH CHO ADMIN -->
-    <section id="admin-command-bar" class="hidden bg-slate-900/95 border border-cyan-500/40 rounded-2xl p-3 sm:p-4 space-y-2 shadow-lg">
+    <!-- KHUNG THÔNG BÁO KHI BỊ BAN -->
+    <div id="banned-alert-box" class="hidden rounded-2xl border border-rose-500/50 bg-rose-950/50 p-4 text-xs sm:text-sm text-rose-100 space-y-1.5">
+      <div class="font-black text-rose-300 flex items-center gap-1.5">
+        <i data-lucide="shield-alert" class="w-4 h-4"></i> Tài khoản của bạn đang bị Ban
+      </div>
+      <div id="banned-reason-text"></div>
+      <div class="text-xs text-amber-200">
+        Vui lòng liên hệ Discord <a href="https://discord.gg/YmrYuvKDj" target="_blank" rel="noopener noreferrer" class="underline font-bold text-cyan-300">discord.gg/YmrYuvKDj</a> để được hỗ trợ.
+      </div>
+    </div>
+
+    <!-- HỘP THÔNG BÁO RIÊNG CHO TÀI KHOẢN ĐANG ĐĂNG NHẬP -->
+    <div id="user-inbox-box" class="hidden rounded-2xl border border-cyan-500/40 bg-cyan-950/30 p-3.5 space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs font-black text-cyan-300 flex items-center gap-1.5">
+          <i data-lucide="bell-ring" class="w-4 h-4"></i> Thông Báo Gửi Đến Gmail Của Bạn
+        </span>
+        <button type="button" onclick="clearUserInboxNotices()" class="text-[11px] text-slate-300 hover:text-white bg-slate-900/80 border border-slate-700 px-2.5 py-0.5 rounded-lg font-bold">
+          Đã đọc / Xóa
+        </button>
+      </div>
+      <div id="user-inbox-list" class="space-y-1.5"></div>
+    </div>
+
+    <!-- KHUNG CHAT LỆNH / CHỈ DÀNH CHO ADMIN (CÓ TỰ ĐỘNG GỢI Ý KHI GÕ /) -->
+    <section id="admin-command-bar" class="hidden bg-slate-900/95 border border-cyan-500/40 rounded-2xl p-3 sm:p-4 space-y-2 shadow-lg relative">
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
         <span class="font-black text-cyan-300 flex items-center gap-1.5">
           <i data-lucide="terminal" class="w-4 h-4"></i> Chat Lệnh Admin (/)
         </span>
         <span class="text-[11px] font-mono text-slate-400">
-          /Ban@... · /Ban@...(Số)day · /thongbao: nội dung
+          Gõ / để hiện lệnh gợi ý • Băng rôn tự tắt sau 1 giờ
         </span>
       </div>
-      <div class="flex items-center gap-2">
-        <input id="admin-slash-input" type="text" placeholder="Nhập lệnh bắt đầu bằng / (VD: /thongbao: Bảo trì 10p hoặc /Ban@user@gmail.com7day)" class="flex-1 bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2 text-xs font-mono text-white outline-none">
-        <button type="button" onclick="handleAdminSlashCommand()" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black px-4 py-2 rounded-xl text-xs shrink-0 transition">
-          Gửi Lệnh
-        </button>
+      <div class="relative">
+        <div class="flex items-center gap-2">
+          <input id="admin-slash-input" type="text" autocomplete="off" oninput="updateSlashSuggestions()" onfocus="updateSlashSuggestions()" placeholder="Nhập / để chọn lệnh (VD: /Ban@..., /Ban@...(Số)day, /unban @..., /thongbao: ...)" class="flex-1 bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2 text-xs font-mono text-white outline-none">
+          <button type="button" onclick="handleAdminSlashCommand()" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black px-4 py-2 rounded-xl text-xs shrink-0 transition">
+            Gửi Lệnh
+          </button>
+        </div>
+
+        <!-- DANH SÁCH LỆNH TỰ ĐỘNG KHI GÕ / -->
+        <div id="slash-autocomplete-dropdown" class="hidden mt-1.5 bg-slate-950 border border-cyan-500/40 rounded-xl p-1.5 space-y-1 shadow-2xl z-30">
+          <button type="button" onclick="applySlashTemplate('/Ban@')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-800/90 flex items-center justify-between text-xs font-mono">
+            <span class="text-rose-300 font-bold">/Ban@gmail_hoac_user</span>
+            <span class="text-[11px] text-slate-400 font-sans">Ban vĩnh viễn</span>
+          </button>
+          <button type="button" onclick="applySlashTemplate('/Ban@')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-800/90 flex items-center justify-between text-xs font-mono">
+            <span class="text-amber-300 font-bold">/Ban@gmail_hoac_user7day</span>
+            <span class="text-[11px] text-slate-400 font-sans">Ban theo số ngày</span>
+          </button>
+          <button type="button" onclick="applySlashTemplate('/unban @')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-800/90 flex items-center justify-between text-xs font-mono">
+            <span class="text-emerald-300 font-bold">/unban @gmail_hoac_user</span>
+            <span class="text-[11px] text-slate-400 font-sans">Mở ban tài khoản</span>
+          </button>
+          <button type="button" onclick="applySlashTemplate('/thongbao: ')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-800/90 flex items-center justify-between text-xs font-mono">
+            <span class="text-cyan-300 font-bold">/thongbao: nội dung</span>
+            <span class="text-[11px] text-slate-400 font-sans">Băng rôn 1 giờ cho mọi người</span>
+          </button>
+        </div>
       </div>
       <div id="admin-slash-feedback" class="text-[11px] text-amber-300 font-semibold hidden"></div>
     </section>
@@ -924,6 +970,7 @@
     const DISCORD_SUPPORT_HANDLE = 'discord.gg/YmrYuvKDj';
     const DISCORD_SUPPORT_URL = 'https://discord.gg/YmrYuvKDj';
     const TSR_CARD_ENDPOINT = `${SUPABASE_URL}/functions/v1/Tsr-card`;
+    const ANNOUNCEMENT_TTL_MS = 3600 * 1000; // 1 giờ
     const BANK_CODE_BY_AMOUNT = {
       20000: 'Nap20k',
       50000: 'Nap50k',
@@ -938,6 +985,7 @@
     let dbFreeCodes = [];
     let adminUsersCashflowCache = [];
     let adminUserEmailMap = {};
+    let activeAnnouncement = { text: '', expiresAt: 0 };
 
     const LUCKY_WHEEL_SPIN_RATES = {
       'MINHCAYTHUE': [
@@ -1006,18 +1054,82 @@
       inputEl.value = formatDotNumber(inputEl.value);
     }
 
-    function setAnnouncementBanner(message) {
+    function renderAnnouncementBanner() {
       const banner = document.getElementById('top-announcement-banner');
       const textEl = document.getElementById('top-announcement-text');
       if (!banner || !textEl) return;
-      const clean = String(message || '').trim();
-      if (!clean) {
+
+      const now = Date.now();
+      if (!activeAnnouncement.text || !activeAnnouncement.expiresAt || activeAnnouncement.expiresAt <= now) {
+        activeAnnouncement = { text: '', expiresAt: 0 };
         banner.classList.add('hidden');
         textEl.textContent = '';
         return;
       }
-      textEl.textContent = '📢 THÔNG BÁO: ' + clean;
+
+      const minsLeft = Math.max(1, Math.ceil((activeAnnouncement.expiresAt - now) / 60000));
+      textEl.textContent = `📢 THÔNG BÁO (còn ${minsLeft}p): ${activeAnnouncement.text}`;
       banner.classList.remove('hidden');
+    }
+
+    async function saveAnnouncementGlobal(message) {
+      const clean = String(message || '').trim();
+      const expiresAt = clean ? Date.now() + ANNOUNCEMENT_TTL_MS : 0;
+      activeAnnouncement = { text: clean, expiresAt };
+      renderAnnouncementBanner();
+
+      if (currentUser && isAdminLoggedIn()) {
+        const { data: prof } = await sb.from('profiles').select('user_data').eq('id', currentUser.id).maybeSingle();
+        const prevData = (prof?.user_data && typeof prof.user_data === 'object') ? prof.user_data : {};
+        await sb.from('profiles').update({
+          user_data: {
+            ...prevData,
+            globalAnnouncement: activeAnnouncement
+          }
+        }).eq('id', currentUser.id);
+      }
+    }
+
+    async function clearAnnouncementBanner() {
+      await saveAnnouncementGlobal('');
+    }
+
+    async function loadGlobalAnnouncementFromSupabase() {
+      if (adminUsersCashflowCache.length > 0) {
+        const admRow = adminUsersCashflowCache.find(u => String(u.email || '').toLowerCase() === ADMIN_EMAIL);
+        if (admRow?.user_id) {
+          const { data: prof } = await sb.from('profiles').select('user_data').eq('id', admRow.user_id).maybeSingle();
+          const ann = prof?.user_data?.globalAnnouncement;
+          if (ann && ann.text && Number(ann.expiresAt || 0) > Date.now()) {
+            activeAnnouncement = { text: String(ann.text), expiresAt: Number(ann.expiresAt) };
+            renderAnnouncementBanner();
+            return;
+          }
+        }
+      }
+      renderAnnouncementBanner();
+    }
+
+    function updateSlashSuggestions() {
+      const input = document.getElementById('admin-slash-input');
+      const dd = document.getElementById('slash-autocomplete-dropdown');
+      if (!input || !dd) return;
+      const val = input.value;
+      if (val.startsWith('/')) {
+        dd.classList.remove('hidden');
+      } else {
+        dd.classList.add('hidden');
+      }
+    }
+
+    function applySlashTemplate(tpl) {
+      const input = document.getElementById('admin-slash-input');
+      const dd = document.getElementById('slash-autocomplete-dropdown');
+      if (input) {
+        input.value = tpl;
+        input.focus();
+      }
+      if (dd) dd.classList.add('hidden');
     }
 
     function setSlashFeedback(msg) {
@@ -1027,43 +1139,107 @@
       el.classList.remove('hidden');
     }
 
+    async function findUserByEmailOrName(target) {
+      const clean = String(target || '').trim().toLowerCase().replace(/^@+/, '');
+      if (adminUsersCashflowCache.length === 0) {
+        const { data: users } = await sb.rpc('admin_get_users_cashflow');
+        if (Array.isArray(users)) adminUsersCashflowCache = users;
+      }
+      return adminUsersCashflowCache.find(u =>
+        String(u.email || '').trim().toLowerCase() === clean ||
+        String(u.username || '').trim().toLowerCase() === clean
+      ) || null;
+    }
+
+    async function appendNoticeToTargetUser(targetUserId, title, detail) {
+      if (!targetUserId) return;
+      const { data: prof } = await sb.from('profiles').select('user_data').eq('id', targetUserId).maybeSingle();
+      const prevData = (prof?.user_data && typeof prof.user_data === 'object') ? prof.user_data : {};
+      const prevNotices = Array.isArray(prevData.inboxNotices) ? prevData.inboxNotices : [];
+      const nextNotice = {
+        id: 'NTC-' + Date.now() + '-' + Math.floor(Math.random() * 999),
+        time: new Date().toLocaleString('vi-VN'),
+        title,
+        detail
+      };
+      await sb.from('profiles').update({
+        user_data: {
+          ...prevData,
+          inboxNotices: [nextNotice, ...prevNotices].slice(0, 20)
+        }
+      }).eq('id', targetUserId);
+    }
+
     async function handleAdminSlashCommand() {
       if (!isAdminLoggedIn()) {
         showToast('Chỉ Admin mới dùng được khung chat lệnh /!');
         return;
       }
       const input = document.getElementById('admin-slash-input');
+      const dd = document.getElementById('slash-autocomplete-dropdown');
       const raw = String(input?.value || '').trim();
       if (!raw.startsWith('/')) {
         setSlashFeedback('Lệnh phải bắt đầu bằng dấu /');
         return;
       }
+      if (dd) dd.classList.add('hidden');
 
+      // 1. /thongbao: (nội dung) -> chạy băng rôn 1 giờ cho mọi người
       const noticeMatch = raw.match(/^\/thongbao:\s*(.+)$/i);
       if (noticeMatch) {
         const content = noticeMatch[1].trim();
-        setAnnouncementBanner(content);
+        await saveAnnouncementGlobal(content);
         if (input) input.value = '';
-        setSlashFeedback(`Đã bật băng rôn thông báo: "${content}"`);
-        showToast('Đã bật băng rôn thông báo!');
+        setSlashFeedback(`Đã bật băng rôn (hiệu lực 1 giờ): "${content}"`);
+        showToast('Đã bật băng rôn thông báo trong 1 giờ!');
         return;
       }
 
+      // 2. /unban @... -> mở ban
+      const unbanMatch = raw.match(/^\/unban\s*@?(.+)$/i);
+      if (unbanMatch) {
+        const targetRaw = unbanMatch[1].trim();
+        const matched = await findUserByEmailOrName(targetRaw);
+        if (!matched?.user_id) {
+          setSlashFeedback(`Không tìm thấy tài khoản "${targetRaw}" để mở ban.`);
+          return;
+        }
+        const { data: prof } = await sb.from('profiles').select('user_data').eq('id', matched.user_id).maybeSingle();
+        const prevData = (prof?.user_data && typeof prof.user_data === 'object') ? prof.user_data : {};
+        const prevNotices = Array.isArray(prevData.inboxNotices) ? prevData.inboxNotices : [];
+        await sb.from('profiles').update({
+          user_data: {
+            ...prevData,
+            isBanned: false,
+            bannedUntil: null,
+            banReason: '',
+            inboxNotices: [
+              {
+                id: 'NTC-' + Date.now(),
+                time: new Date().toLocaleString('vi-VN'),
+                title: 'Tài khoản đã được mở Ban',
+                detail: 'Admin đã mở khóa cho tài khoản của bạn.'
+              },
+              ...prevNotices
+            ].slice(0, 20)
+          }
+        }).eq('id', matched.user_id);
+
+        if (input) input.value = '';
+        setSlashFeedback(`Đã mở ban cho "${matched.email || targetRaw}".`);
+        showToast(`Đã mở ban ${matched.email || targetRaw}!`);
+        return;
+      }
+
+      // 3. /Ban@...(Số)day -> ban theo số ngày
       const tempBanMatch = raw.match(/^\/Ban@(.+?)(\d+)\s*day$/i);
       if (tempBanMatch) {
-        const target = tempBanMatch[1].trim().toLowerCase();
+        const target = tempBanMatch[1].trim();
         const days = Math.max(1, Number(tempBanMatch[2]));
         const bannedUntil = new Date(Date.now() + days * 86400000).toISOString();
+        const reason = `Bị Ban ${days} ngày bởi Admin`;
 
-        if (adminUsersCashflowCache.length === 0) {
-          const { data: users } = await sb.rpc('admin_get_users_cashflow');
-          if (Array.isArray(users)) adminUsersCashflowCache = users;
-        }
-        const matched = adminUsersCashflowCache.find(u =>
-          String(u.email || '').trim().toLowerCase() === target ||
-          String(u.username || '').trim().toLowerCase() === target
-        );
-
+        const matched = await findUserByEmailOrName(target);
         if (matched?.user_id) {
           const { data: prof } = await sb.from('profiles').select('user_data').eq('id', matched.user_id).maybeSingle();
           const prevData = (prof?.user_data && typeof prof.user_data === 'object') ? prof.user_data : {};
@@ -1072,30 +1248,24 @@
               ...prevData,
               isBanned: true,
               bannedUntil,
-              banReason: `Bị Ban ${days} ngày bởi Admin`
+              banReason: reason
             }
           }).eq('id', matched.user_id);
         }
 
         if (input) input.value = '';
-        setSlashFeedback(`Đã ban "${target}" trong ${days} ngày (đến ${new Date(bannedUntil).toLocaleString('vi-VN')}).`);
+        setSlashFeedback(`Đã ban "${target}" trong ${days} ngày.`);
         showToast(`Đã ban ${target} ${days} ngày!`);
         return;
       }
 
+      // 4. /Ban@..... -> ban vĩnh viễn
       const permBanMatch = raw.match(/^\/Ban@(.+)$/i);
       if (permBanMatch) {
-        const target = permBanMatch[1].trim().toLowerCase();
+        const target = permBanMatch[1].trim();
+        const reason = 'Bị Ban vĩnh viễn bởi Admin';
 
-        if (adminUsersCashflowCache.length === 0) {
-          const { data: users } = await sb.rpc('admin_get_users_cashflow');
-          if (Array.isArray(users)) adminUsersCashflowCache = users;
-        }
-        const matched = adminUsersCashflowCache.find(u =>
-          String(u.email || '').trim().toLowerCase() === target ||
-          String(u.username || '').trim().toLowerCase() === target
-        );
-
+        const matched = await findUserByEmailOrName(target);
         if (matched?.user_id) {
           const { data: prof } = await sb.from('profiles').select('user_data').eq('id', matched.user_id).maybeSingle();
           const prevData = (prof?.user_data && typeof prof.user_data === 'object') ? prof.user_data : {};
@@ -1104,7 +1274,7 @@
               ...prevData,
               isBanned: true,
               bannedUntil: null,
-              banReason: 'Bị Ban vĩnh viễn bởi Admin'
+              banReason: reason
             }
           }).eq('id', matched.user_id);
         }
@@ -1115,7 +1285,61 @@
         return;
       }
 
-      setSlashFeedback('Cú pháp chưa đúng. Dùng /Ban@..., /Ban@...(Số)day hoặc /thongbao: nội dung');
+      setSlashFeedback('Cú pháp: /Ban@..., /Ban@...(Số)day, /unban @... hoặc /thongbao: nội dung');
+    }
+
+    function renderBannedState(cloudData) {
+      const banBox = document.getElementById('banned-alert-box');
+      const reasonEl = document.getElementById('banned-reason-text');
+      if (!banBox || !reasonEl) return false;
+
+      if (!cloudData?.isBanned || isAdminLoggedIn()) {
+        banBox.classList.add('hidden');
+        return false;
+      }
+
+      const until = cloudData.bannedUntil ? new Date(cloudData.bannedUntil) : null;
+      if (until && until <= new Date()) {
+        banBox.classList.add('hidden');
+        return false;
+      }
+
+      const baseReason = cloudData.banReason || 'Vi phạm quy định hệ thống';
+      const timeText = until ? ` (Hết hạn: ${until.toLocaleString('vi-VN')})` : ' (Vĩnh viễn)';
+      reasonEl.textContent = `Lý do: ${baseReason}${timeText}.`;
+      banBox.classList.remove('hidden');
+      alert(`TÀI KHOẢN BỊ BAN\n${reasonEl.textContent}\nVui lòng liên hệ Discord ${DISCORD_SUPPORT_HANDLE} để được hỗ trợ.`);
+      return true;
+    }
+
+    function renderUserInboxNotices() {
+      const box = document.getElementById('user-inbox-box');
+      const listEl = document.getElementById('user-inbox-list');
+      if (!box || !listEl) return;
+
+      const notices = Array.isArray(state.inboxNotices) ? state.inboxNotices : [];
+      if (!currentUser || notices.length === 0) {
+        box.classList.add('hidden');
+        listEl.innerHTML = '';
+        return;
+      }
+
+      box.classList.remove('hidden');
+      listEl.innerHTML = notices.map(n => `
+        <div class="bg-slate-950/85 border border-cyan-500/25 rounded-xl px-3 py-2 text-xs flex items-start justify-between gap-2">
+          <div>
+            <div class="font-bold text-white">${escapeHtml(n.title)}</div>
+            <div class="text-slate-300 mt-0.5">${escapeHtml(n.detail)}</div>
+          </div>
+          <span class="text-[10px] font-mono text-slate-400 shrink-0">${escapeHtml(n.time || '')}</span>
+        </div>
+      `).join('');
+    }
+
+    function clearUserInboxNotices() {
+      state.inboxNotices = [];
+      saveState();
+      renderUserInboxNotices();
     }
 
     function getBuyAccounts() {
@@ -1181,6 +1405,7 @@
         unlockedFreePool: [],
         inventory: [],
         vouchers: [],
+        inboxNotices: [],
         history: [{ time: 'Hôm nay', text: 'Khởi tạo tài khoản Minh Cày Thuê (Số dư: 0đ)', amount: '0đ', positive: true }]
       };
     }
@@ -1207,18 +1432,27 @@
         unlockedFreePool: Array.isArray(raw.unlockedFreePool) ? raw.unlockedFreePool : [],
         inventory: Array.isArray(raw.inventory) ? raw.inventory : [],
         vouchers: Array.isArray(raw.vouchers) ? raw.vouchers : base.vouchers,
+        inboxNotices: Array.isArray(raw.inboxNotices) ? raw.inboxNotices : [],
         history: Array.isArray(raw.history) ? raw.history : base.history
       };
     }
 
     async function pushAccountDataToSupabase() {
       if (!currentUser || isSyncingCloud) return;
+      const { data: existingProf } = await sb.from('profiles').select('user_data').eq('id', currentUser.id).maybeSingle();
+      const preservedFlags = {};
+      if (existingProf?.user_data && typeof existingProf.user_data === 'object') {
+        for (const k of ['isBanned', 'bannedUntil', 'banReason', 'globalAnnouncement']) {
+          if (k in existingProf.user_data) preservedFlags[k] = existingProf.user_data[k];
+        }
+      }
       const payload = {
         username: state.username,
         balance: Number(state.balance || 0),
         free_spins: Number(state.freeSpins || 0),
         hidden_free_spins: Number(state.hiddenFreeSpins || 0),
         user_data: {
+          ...preservedFlags,
           username: state.username,
           balance: Number(state.balance || 0),
           totalTopup: Number(state.totalTopup || 0),
@@ -1229,6 +1463,7 @@
           unlockedFreePool: state.unlockedFreePool,
           inventory: state.inventory,
           vouchers: state.vouchers,
+          inboxNotices: state.inboxNotices,
           history: state.history
         }
       };
@@ -1531,6 +1766,12 @@
         return;
       }
 
+      await appendNoticeToTargetUser(
+        matched.user_id,
+        `Admin đã cộng +${fmtMoney(amount)} vào ví`,
+        `Tài khoản ${targetEmail} được cộng ${fmtMoney(amount)} bởi Admin.`
+      );
+
       emailInput.value = '';
       amtInput.value = '';
 
@@ -1681,6 +1922,12 @@
         return;
       }
 
+      await appendNoticeToTargetUser(
+        targetUserId,
+        `Admin đã trừ -${fmtMoney(amount)} của ${targetLabel || 'tài khoản'}`,
+        `Lý do: ${reason}`
+      );
+
       amtInput.value = '';
       reasonInput.value = '';
       alert(`THÔNG BÁO TRỪ TIỀN:\nTài khoản: ${targetLabel || targetUserId}\nSố tiền trừ: -${fmtMoney(amount)}\nLý do: ${reason}`);
@@ -1711,6 +1958,7 @@
         dbFreeCodes = [];
       }
 
+      await loadGlobalAnnouncementFromSupabase();
       renderBuyGrid();
       renderRentGrid();
       renderAdminPanel();
@@ -1721,6 +1969,8 @@
       if (!user) {
         currentUser = null;
         state = makeDefaultState();
+        renderBannedState(null);
+        renderUserInboxNotices();
         updateUI();
         await loadAdminAndCatalogFromSupabase();
         return;
@@ -1748,21 +1998,13 @@
 
       const cloudData = (data?.user_data && Object.keys(data.user_data).length > 0) ? data.user_data : null;
 
-      if (cloudData?.isBanned && !isAdminLoggedIn()) {
-        const until = cloudData.bannedUntil ? new Date(cloudData.bannedUntil) : null;
-        if (!until || until > new Date()) {
-          alert(
-            until
-              ? `Tài khoản của bạn đang bị khóa đến ${until.toLocaleString('vi-VN')}.`
-              : 'Tài khoản của bạn đã bị khóa vĩnh viễn.'
-          );
-          isSyncingCloud = false;
-          await sb.auth.signOut();
-          currentUser = null;
-          state = makeDefaultState();
-          updateUI();
-          return;
-        }
+      if (renderBannedState(cloudData)) {
+        isSyncingCloud = false;
+        await sb.auth.signOut();
+        currentUser = null;
+        state = makeDefaultState();
+        updateUI();
+        return;
       }
 
       state = normalizeState(cloudData, fallbackName);
@@ -1782,6 +2024,7 @@
         await pushAccountDataToSupabase();
       }
 
+      renderUserInboxNotices();
       updateUI();
       await loadAdminAndCatalogFromSupabase();
     }
@@ -1828,6 +2071,8 @@
       await sb.auth.signOut();
       currentUser = null;
       state = makeDefaultState();
+      renderBannedState(null);
+      renderUserInboxNotices();
       switchSection('home');
       updateUI();
       await loadAdminAndCatalogFromSupabase();
@@ -2538,6 +2783,8 @@
     }
 
     setInterval(() => {
+      renderAnnouncementBanner();
+
       const now = Date.now();
       const activeRentals = state.inventory.filter(i => i.kind === 'RENT' && i.expiresAt > now);
       const bar = document.getElementById('active-rental-bar');
@@ -2588,8 +2835,9 @@
         .on('postgres_changes', { event: '*', schema: 'public', table: 'profiles' }, (payload) => {
           if (currentUser && payload.new?.id === currentUser.id && !isSyncingCloud) {
             syncProfileFromSupabase(currentUser);
-          } else if (isAdminLoggedIn()) {
-            loadAdminCashflowData();
+          } else {
+            loadGlobalAnnouncementFromSupabase();
+            if (isAdminLoggedIn()) loadAdminCashflowData();
           }
         })
         .subscribe();
