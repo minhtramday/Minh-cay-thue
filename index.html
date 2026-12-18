@@ -387,7 +387,7 @@
       <div id="free-grid" class="hidden grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4"></div>
     </section>
 
-    <!-- VÒNG QUAY VOUCHER (BỎ 3 LƯỢT MẶC ĐỊNH — CHỈ CÓ NHẬP CODE MỚI HÊN XUI CÓ LƯỢT QUAY) -->
+    <!-- VÒNG QUAY VOUCHER -->
     <section id="sec-wheel" class="app-section hidden space-y-4">
       <button type="button" onclick="switchSection('home')" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold transition">
         ← Quay lại
@@ -618,9 +618,87 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
           <div>
             <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">ADMIN PANEL</span>
-            <h2 class="text-lg sm:text-xl font-black text-white mt-1">Đăng Acc & Tạo Code Quà Tặng</h2>
+            <h2 class="text-lg sm:text-xl font-black text-white mt-1">Quản Lý Người Dùng, Dòng Tiền, Acc & Code</h2>
           </div>
           <span class="text-xs font-mono text-emerald-400">Admin: hc3321515@gmail.com</span>
+        </div>
+
+        <!-- QUẢN LÝ NGƯỜI DÙNG, TRỪ TIỀN & KIỂM TRA DÒNG TIỀN -->
+        <div class="bg-slate-950/80 border border-cyan-500/30 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="text-xs font-extrabold text-cyan-300 uppercase">0. Quản Lý Người Dùng, Trừ Tiền & Kiểm Tra Dòng Tiền</div>
+            <div class="flex items-center gap-2">
+              <input id="adm-user-search" type="text" oninput="renderAdminUsersCashflow()" placeholder="Tìm email / username..." class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white outline-none focus:border-cyan-400">
+              <button type="button" onclick="loadAdminCashflowData()" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black px-3 py-1.5 rounded-xl text-xs transition">Tải lại</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-3">
+              <div class="text-[10px] text-slate-400">Tổng người dùng</div>
+              <div id="adm-stat-users" class="font-mono font-black text-sm sm:text-base text-white mt-0.5">0</div>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-3">
+              <div class="text-[10px] text-slate-400">Tổng tiền đã nạp</div>
+              <div id="adm-stat-deposited" class="font-mono font-black text-sm sm:text-base text-emerald-400 mt-0.5">0đ</div>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-3">
+              <div class="text-[10px] text-slate-400">Tổng số dư hiện có</div>
+              <div id="adm-stat-balance" class="font-mono font-black text-sm sm:text-base text-cyan-400 mt-0.5">0đ</div>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-3">
+              <div class="text-[10px] text-slate-400">Tổng đã chi / bị trừ</div>
+              <div id="adm-stat-spent" class="font-mono font-black text-sm sm:text-base text-rose-400 mt-0.5">0đ</div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto border border-slate-800 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-900 text-slate-300 border-b border-slate-800">
+                  <th class="p-2.5">Email</th>
+                  <th class="p-2.5">Username</th>
+                  <th class="p-2.5">Số dư</th>
+                  <th class="p-2.5">Tổng đã nạp</th>
+                  <th class="p-2.5">Tổng đã chi</th>
+                  <th class="p-2.5">Trừ tiền (Số tiền / Lý do)</th>
+                </tr>
+              </thead>
+              <tbody id="adm-users-cashflow-tbody" class="divide-y divide-slate-800/80">
+                <tr><td colspan="6" class="p-3 text-slate-500">Chưa tải dữ liệu người dùng.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pt-2 space-y-2">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="text-xs font-bold text-amber-300">Lịch sử giao dịch & Dòng tiền gần đây</div>
+              <select id="adm-tx-filter" onchange="loadAdminCashflowData()" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs font-bold text-white outline-none">
+                <option value="all">Tất cả loại giao dịch</option>
+                <option value="bank_deposit">bank_deposit</option>
+                <option value="card_deposit">card_deposit</option>
+                <option value="topup">topup</option>
+                <option value="deposit">deposit</option>
+                <option value="admin_deduct">admin_deduct</option>
+              </select>
+            </div>
+            <div class="overflow-x-auto border border-slate-800 rounded-xl max-h-64 overflow-y-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-900 text-slate-300 border-b border-slate-800">
+                    <th class="p-2.5">Thời gian</th>
+                    <th class="p-2.5">Người dùng</th>
+                    <th class="p-2.5">Loại</th>
+                    <th class="p-2.5">Số tiền</th>
+                    <th class="p-2.5">Nội dung</th>
+                  </tr>
+                </thead>
+                <tbody id="adm-tx-cashflow-tbody" class="divide-y divide-slate-800/80">
+                  <tr><td colspan="5" class="p-3 text-slate-500">Chưa tải lịch sử giao dịch.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
 
         <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 space-y-3">
@@ -758,6 +836,8 @@
     let selectedBankAmount = 50000;
     let dbAccounts = [];
     let dbFreeCodes = [];
+    let adminUsersCashflowCache = [];
+    let adminUserEmailMap = {};
 
     const LUCKY_WHEEL_SPIN_RATES = {
       'MINHCAYTHUE': [
@@ -805,6 +885,12 @@
       { label: 'Giảm 10%', type: 'percent', value: 10, color: '#ec4899' },
       { label: 'Giảm 25K', type: 'fixed', value: 25000, color: '#14b8a6' }
     ];
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
 
     function getBuyAccounts() {
       return dbAccounts
@@ -1139,6 +1225,145 @@
       }
     }
 
+    async function loadAdminCashflowData() {
+      const tbody = document.getElementById('adm-users-cashflow-tbody');
+      const txTbody = document.getElementById('adm-tx-cashflow-tbody');
+      if (!tbody || !txTbody) return;
+
+      if (!isAdminLoggedIn()) {
+        tbody.innerHTML = '<tr><td colspan="6" class="p-3 text-slate-500">Chỉ dành cho Admin.</td></tr>';
+        txTbody.innerHTML = '<tr><td colspan="5" class="p-3 text-slate-500">Chỉ dành cho Admin.</td></tr>';
+        return;
+      }
+
+      const { data: users, error: usersErr } = await sb.rpc('admin_get_users_cashflow');
+      if (usersErr) {
+        tbody.innerHTML = `<tr><td colspan="6" class="p-3 text-rose-400">Lỗi tải người dùng: ${escapeHtml(usersErr.message)}</td></tr>`;
+      } else {
+        adminUsersCashflowCache = Array.isArray(users) ? users : [];
+        adminUserEmailMap = {};
+        let totalDep = 0;
+        let totalBal = 0;
+        let totalSpent = 0;
+
+        for (const u of adminUsersCashflowCache) {
+          if (u.user_id) adminUserEmailMap[u.user_id] = u.email || '';
+          totalDep += Number(u.total_deposited || 0);
+          totalBal += Number(u.current_balance || 0);
+          totalSpent += Number(u.total_spent || 0);
+        }
+
+        document.getElementById('adm-stat-users').textContent = adminUsersCashflowCache.length;
+        document.getElementById('adm-stat-deposited').textContent = fmtMoney(totalDep);
+        document.getElementById('adm-stat-balance').textContent = fmtMoney(totalBal);
+        document.getElementById('adm-stat-spent').textContent = fmtMoney(totalSpent);
+        renderAdminUsersCashflow();
+      }
+
+      const filterType = document.getElementById('adm-tx-filter')?.value || 'all';
+      let txQuery = sb
+        .from('transactions')
+        .select('created_at, user_id, type, amount, description')
+        .order('created_at', { ascending: false })
+        .limit(80);
+
+      if (filterType !== 'all') {
+        txQuery = txQuery.eq('type', filterType);
+      }
+
+      const { data: txs, error: txErr } = await txQuery;
+      if (txErr) {
+        txTbody.innerHTML = `<tr><td colspan="5" class="p-3 text-rose-400">Lỗi tải giao dịch: ${escapeHtml(txErr.message)}</td></tr>`;
+        return;
+      }
+
+      if (!txs || txs.length === 0) {
+        txTbody.innerHTML = '<tr><td colspan="5" class="p-3 text-slate-500">Chưa có giao dịch nào.</td></tr>';
+        return;
+      }
+
+      txTbody.innerHTML = txs.map(t => {
+        const amt = Number(t.amount || 0);
+        const mail = adminUserEmailMap[t.user_id];
+        const userDisplay = mail ? `${mail}` : (t.user_id || '-');
+        return `
+          <tr>
+            <td class="p-2.5 font-mono text-[11px] text-slate-400">${t.created_at ? new Date(t.created_at).toLocaleString('vi-VN') : '-'}</td>
+            <td class="p-2.5 font-mono text-[11px] text-white">${escapeHtml(userDisplay)}</td>
+            <td class="p-2.5 font-mono text-[11px] text-cyan-300">${escapeHtml(t.type || '-')}</td>
+            <td class="p-2.5 font-mono font-bold ${amt >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fmtMoney(amt)}</td>
+            <td class="p-2.5 text-slate-300">${escapeHtml(t.description || '-')}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderAdminUsersCashflow() {
+      const tbody = document.getElementById('adm-users-cashflow-tbody');
+      if (!tbody) return;
+      const q = (document.getElementById('adm-user-search')?.value || '').trim().toLowerCase();
+      const list = !q
+        ? adminUsersCashflowCache
+        : adminUsersCashflowCache.filter(u =>
+            (u.email || '').toLowerCase().includes(q) ||
+            (u.username || '').toLowerCase().includes(q)
+          );
+
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="p-3 text-slate-500">Không tìm thấy người dùng phù hợp.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = list.map(u => `
+        <tr>
+          <td class="p-2.5 font-mono text-[11px] text-white">${escapeHtml(u.email || '-')}</td>
+          <td class="p-2.5 font-bold text-cyan-300">${escapeHtml(u.username || 'User')}</td>
+          <td class="p-2.5 font-mono font-bold text-white">${fmtMoney(u.current_balance)}</td>
+          <td class="p-2.5 font-mono font-bold text-emerald-400">${fmtMoney(u.total_deposited)}</td>
+          <td class="p-2.5 font-mono font-bold text-rose-400">${fmtMoney(u.total_spent)}</td>
+          <td class="p-2.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <input type="number" id="adm-deduct-amt-${u.user_id}" min="1" placeholder="Số tiền" class="w-24 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs font-mono text-white">
+              <input type="text" id="adm-deduct-reason-${u.user_id}" placeholder="Lý do trừ" class="w-32 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white">
+              <button type="button" onclick="handleAdminDeductUser('${u.user_id}')" class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-2.5 py-1 rounded-lg text-xs transition">Trừ tiền</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function handleAdminDeductUser(targetUserId) {
+      if (!isAdminLoggedIn()) { showToast('Chỉ Admin mới có quyền trừ tiền!'); return; }
+      const amtInput = document.getElementById(`adm-deduct-amt-${targetUserId}`);
+      const reasonInput = document.getElementById(`adm-deduct-reason-${targetUserId}`);
+      const amount = Number(amtInput?.value || 0);
+      const reason = (reasonInput?.value || '').trim() || 'Admin trừ tiền';
+
+      if (!amount || amount <= 0) {
+        showToast('Nhập số tiền trừ lớn hơn 0!');
+        return;
+      }
+
+      const { error } = await sb.rpc('admin_deduct_balance', {
+        p_target_user_id: targetUserId,
+        p_amount: amount,
+        p_reason: reason
+      });
+
+      if (error) {
+        showToast('Trừ tiền thất bại: ' + error.message);
+        return;
+      }
+
+      amtInput.value = '';
+      reasonInput.value = '';
+      showToast(`Đã trừ ${fmtMoney(amount)} thành công!`);
+      if (currentUser && currentUser.id === targetUserId) {
+        await syncProfileFromSupabase(currentUser);
+      }
+      await loadAdminCashflowData();
+    }
+
     async function loadAdminAndCatalogFromSupabase() {
       const { data: accs } = await sb
         .from('game_accounts')
@@ -1154,6 +1379,7 @@
           .select('*')
           .order('created_at', { ascending: false });
         dbFreeCodes = Array.isArray(codes) ? codes : [];
+        await loadAdminCashflowData();
       } else {
         dbFreeCodes = [];
       }
@@ -1255,7 +1481,7 @@
         saveState();
         await syncProfileFromSupabase(data.user);
       }
-      showToast('Đăng ký thành công! Số dư khởi tạo: 0đ.');
+      showToast('Đăng ký thành công! Vui lòng xác thực email nếu được yêu cầu.');
     }
 
     async function logoutSupabase() {
@@ -1395,7 +1621,10 @@
       document.getElementById('sec-' + sec)?.classList.remove('hidden');
       document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.nav === sec));
       if (sec === 'wheel') drawWheel();
-      if (sec === 'admin') renderAdminPanel();
+      if (sec === 'admin') {
+        renderAdminPanel();
+        loadAdminCashflowData();
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
