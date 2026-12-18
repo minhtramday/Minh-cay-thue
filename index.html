@@ -412,7 +412,6 @@
             Không có 3 lượt quay miễn phí. Lượt quay hiện có: <span id="wheel-spins-left" class="font-mono font-black text-amber-400 text-base">0</span>. Hãy nhập code hợp lệ để hên xui nhận lượt quay!
           </p>
 
-          <!-- Nhập code ngay trong Vòng quay voucher để hên xui nhận lượt quay -->
           <div class="bg-slate-950/90 border border-amber-500/30 rounded-xl p-3.5 space-y-2.5">
             <label for="wheel-lucky-code" class="block text-xs font-bold text-amber-300">
               Nhập Code Hên Xui Nhận Lượt Quay (VD: MINHCAYTHUE, LUCKY2026)
@@ -566,7 +565,7 @@
         <div id="topup-panel-card" class="hidden bg-slate-950/80 border border-purple-500/30 rounded-2xl p-4 sm:p-5 space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-sm sm:text-base font-black text-purple-300">Cách 2: Nạp Card</h3>
-            <span class="text-[11px] bg-purple-500/15 text-purple-300 px-2.5 py-1 rounded-lg font-bold">Seri + Mã thẻ • Edge Function tsr-card</span>
+            <span class="text-[11px] bg-purple-500/15 text-purple-300 px-2.5 py-1 rounded-lg font-bold">Seri + Mã thẻ • Edge Function Tsr-card</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -746,7 +745,7 @@
     const ADMIN_EMAIL = 'hc3321515@gmail.com';
     const DISCORD_SUPPORT_HANDLE = 'discord.gg/YmrYuvKDj';
     const DISCORD_SUPPORT_URL = 'https://discord.gg/YmrYuvKDj';
-    const TSR_CARD_ENDPOINT = `${SUPABASE_URL}/functions/v1/tsr-card`;
+    const TSR_CARD_ENDPOINT = `${SUPABASE_URL}/functions/v1/Tsr-card`;
     const BANK_CODE_BY_AMOUNT = {
       20000: 'Nap20k',
       50000: 'Nap50k',
@@ -760,7 +759,6 @@
     let dbAccounts = [];
     let dbFreeCodes = [];
 
-    // Bảng tỉ lệ hên xui nhận lượt quay vòng quay khi nhập code
     const LUCKY_WHEEL_SPIN_RATES = {
       'MINHCAYTHUE': [
         { spins: 0, w: 35, label: '0 lượt (hên xui hụt mất)' },
@@ -859,7 +857,6 @@
         }));
     }
 
-    // Bỏ 3 lượt quay vòng quay mặc định -> freeSpins: 0
     function makeDefaultState(username = 'MinhGamer') {
       return {
         username,
@@ -1385,7 +1382,7 @@
           showToast(data.message || 'Thẻ không hợp lệ hoặc bị từ chối.');
         }
       } catch (err) {
-        showToast('Lỗi kết nối Edge Function tsr-card: ' + err.message);
+        showToast('Lỗi kết nối Edge Function Tsr-card: ' + err.message);
       }
     }
 
@@ -1816,7 +1813,6 @@
       });
     }
 
-    // Chỉ quay khi có lượt quay từ nhập code hên xui
     function spinWheel() {
       if (isSpinning) return;
       if (state.freeSpins <= 0) {
