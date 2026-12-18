@@ -567,7 +567,7 @@
           </button>
         </div>
 
-        <!-- CÁCH 1: NGÂN HÀNG / QR (ĐÃ XÓA NÚT KIỂM TRA CỘNG TIỀN & THÊM MIỄN TRỪ TRÁCH NHIỆM) -->
+        <!-- CÁCH 1: NGÂN HÀNG / QR -->
         <div id="topup-panel-bank" class="bg-slate-950/80 border border-cyan-500/30 rounded-2xl p-4 sm:p-5 space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-sm sm:text-base font-black text-cyan-300">Cách 1: Nạp Qua Ngân Hàng / MoMo QR</h3>
@@ -696,7 +696,7 @@
           <span class="text-xs font-mono text-emerald-400">Admin: hc3321515@gmail.com</span>
         </div>
 
-        <!-- NẠP TIỀN NHANH THEO GMAIL (CẢNH BÁO NẾU GMAIL CHƯA TỒN TẠI) -->
+        <!-- NẠP TIỀN NHANH THEO GMAIL -->
         <div class="bg-slate-950/80 border border-emerald-500/35 rounded-2xl p-4 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <div class="text-xs font-extrabold text-emerald-300 uppercase">Nạp Tiền Nhanh Theo Gmail</div>
@@ -1039,7 +1039,6 @@
         return;
       }
 
-      // 1. /thongbao: (nội dung) -> chạy băng rôn ngang trên đầu web
       const noticeMatch = raw.match(/^\/thongbao:\s*(.+)$/i);
       if (noticeMatch) {
         const content = noticeMatch[1].trim();
@@ -1050,7 +1049,6 @@
         return;
       }
 
-      // 2. /Ban@...(Số)day -> ban tạm thời theo số ngày
       const tempBanMatch = raw.match(/^\/Ban@(.+?)(\d+)\s*day$/i);
       if (tempBanMatch) {
         const target = tempBanMatch[1].trim().toLowerCase();
@@ -1085,7 +1083,6 @@
         return;
       }
 
-      // 3. /Ban@..... -> ban vĩnh viễn
       const permBanMatch = raw.match(/^\/Ban@(.+)$/i);
       if (permBanMatch) {
         const target = permBanMatch[1].trim().toLowerCase();
@@ -1506,10 +1503,12 @@
         return;
       }
 
-      if (adminUsersCashflowCache.length === 0) {
-        const { data: users } = await sb.rpc('admin_get_users_cashflow');
-        if (Array.isArray(users)) adminUsersCashflowCache = users;
+      const { data: users, error: listErr } = await sb.rpc('admin_get_users_cashflow');
+      if (listErr) {
+        showToast('Lỗi kiểm tra danh sách người dùng: ' + listErr.message);
+        return;
       }
+      adminUsersCashflowCache = Array.isArray(users) ? users : [];
 
       const matched = adminUsersCashflowCache.find(u => String(u.email || '').trim().toLowerCase() === targetEmail);
       if (!matched || !matched.user_id) {
@@ -1522,60 +1521,28 @@
         return;
       }
 
-      const { data: targetProfile, error: profErr } = await sb
-        .from('profiles')
-        .select('id, username, balance, free_spins, hidden_free_spins, user_data')
-        .eq('id', matched.user_id)
-        .maybeSingle();
+      const { data: nextBalance, error: topupErr } = await sb.rpc('admin_topup_balance', {
+        p_target_user_id: matched.user_id,
+        p_amount: amount
+      });
 
-      if (profErr || !targetProfile) {
-        showToast('Không đọc được hồ sơ người dùng: ' + (profErr?.message || 'Lỗi không xác định'));
+      if (topupErr) {
+        showToast('Cộng tiền thất bại: ' + topupErr.message);
         return;
       }
-
-      const nextBalance = Number(targetProfile.balance || 0) + amount;
-      const prevData = (targetProfile.user_data && typeof targetProfile.user_data === 'object') ? targetProfile.user_data : {};
-      const prevTopup = Number(prevData.totalTopup ?? matched.total_deposited ?? 0);
-      const prevHistory = Array.isArray(prevData.history) ? prevData.history : [];
-
-      const nextUserData = {
-        ...prevData,
-        username: targetProfile.username || prevData.username || targetEmail.split('@')[0],
-        balance: nextBalance,
-        totalTopup: prevTopup + amount,
-        history: [
-          { time: 'Vừa xong', text: `Admin nạp tiền (${targetEmail})`, amount: '+' + fmtMoney(amount), positive: true },
-          ...prevHistory
-        ]
-      };
-
-      const { error: updErr } = await sb
-        .from('profiles')
-        .update({
-          balance: nextBalance,
-          user_data: nextUserData
-        })
-        .eq('id', matched.user_id);
-
-      if (updErr) {
-        showToast('Cộng tiền thất bại: ' + updErr.message);
-        return;
-      }
-
-      await logTransactionSupabase('admin_topup', amount, `Admin nạp ${fmtMoney(amount)} cho ${targetEmail}`);
 
       emailInput.value = '';
       amtInput.value = '';
 
+      const finalBal = Number(nextBalance ?? (Number(matched.current_balance || 0) + amount));
       resBox.classList.remove('hidden');
       resBox.className = 'rounded-xl px-3 py-2 text-xs border border-emerald-500/40 bg-emerald-950/40 text-emerald-200';
-      resBox.textContent = `Đã cộng ${fmtMoney(amount)} cho ${targetEmail} (Số dư mới: ${fmtMoney(nextBalance)}).`;
+      resBox.textContent = `Đã cộng ${fmtMoney(amount)} cho ${targetEmail} (Số dư mới: ${fmtMoney(finalBal)}).`;
 
       if (currentUser && currentUser.id === matched.user_id) {
         await syncProfileFromSupabase(currentUser);
-      } else {
-        await loadAdminCashflowData();
       }
+      await loadAdminCashflowData();
       showToast(`Đã cộng ${fmtMoney(amount)} cho ${targetEmail}!`);
     }
 
@@ -1781,7 +1748,6 @@
 
       const cloudData = (data?.user_data && Object.keys(data.user_data).length > 0) ? data.user_data : null;
 
-      // Kiểm tra trạng thái bị ban nếu không phải Admin
       if (cloudData?.isBanned && !isAdminLoggedIn()) {
         const until = cloudData.bannedUntil ? new Date(cloudData.bannedUntil) : null;
         if (!until || until > new Date()) {
@@ -1944,6 +1910,9 @@
       if (sec === 'admin' && !isAdminLoggedIn()) {
         showToast('Chỉ tài khoản Admin hc3321515@gmail.com mới truy cập được!');
         return;
+      }
+      if (currentUser && (sec === 'profile' || sec === 'home')) {
+        syncProfileFromSupabase(currentUser);
       }
       document.querySelectorAll('.app-section').forEach(el => el.classList.add('hidden'));
       document.getElementById('sec-' + sec)?.classList.remove('hidden');
@@ -2611,6 +2580,19 @@
       sb.auth.onAuthStateChange((_event, sess) => {
         syncProfileFromSupabase(sess?.user || null);
       });
+
+      sb.channel('realtime-shop-sync')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'game_accounts' }, () => {
+          loadAdminAndCatalogFromSupabase();
+        })
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'profiles' }, (payload) => {
+          if (currentUser && payload.new?.id === currentUser.id && !isSyncingCloud) {
+            syncProfileFromSupabase(currentUser);
+          } else if (isAdminLoggedIn()) {
+            loadAdminCashflowData();
+          }
+        })
+        .subscribe();
     })();
   </script>
 </body>
