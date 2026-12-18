@@ -134,22 +134,11 @@
   <!-- NỘI DUNG CHÍNH -->
   <main class="max-w-7xl w-full mx-auto px-3 sm:px-5 pt-4 flex-1 space-y-4">
 
-    <!-- KHUNG THÔNG BÁO KHI BỊ BAN -->
-    <div id="banned-alert-box" class="hidden rounded-2xl border border-rose-500/50 bg-rose-950/50 p-4 text-xs sm:text-sm text-rose-100 space-y-1.5">
-      <div class="font-black text-rose-300 flex items-center gap-1.5">
-        <i data-lucide="shield-alert" class="w-4 h-4"></i> Tài khoản của bạn đang bị Ban
-      </div>
-      <div id="banned-reason-text"></div>
-      <div class="text-xs text-amber-200">
-        Vui lòng liên hệ Discord <a href="https://discord.gg/YmrYuvKDj" target="_blank" rel="noopener noreferrer" class="underline font-bold text-cyan-300">discord.gg/YmrYuvKDj</a> để được hỗ trợ.
-      </div>
-    </div>
-
     <!-- HỘP THÔNG BÁO RIÊNG CHO TÀI KHOẢN ĐANG ĐĂNG NHẬP -->
     <div id="user-inbox-box" class="hidden rounded-2xl border border-cyan-500/40 bg-cyan-950/30 p-3.5 space-y-2">
       <div class="flex items-center justify-between gap-2">
         <span class="text-xs font-black text-cyan-300 flex items-center gap-1.5">
-          <i data-lucide="bell-ring" class="w-4 h-4"></i> Thông Báo Gửi Đến Gmail Của Bạn
+          <i data-lucide="bell-ring" class="w-4 h-4"></i> Thông Báo Từ Admin Gửi Tới Tài Khoản
         </span>
         <button type="button" onclick="clearUserInboxNotices()" class="text-[11px] text-slate-300 hover:text-white bg-slate-900/80 border border-slate-700 px-2.5 py-0.5 rounded-lg font-bold">
           Đã đọc / Xóa
@@ -165,7 +154,7 @@
           <i data-lucide="terminal" class="w-4 h-4"></i> Chat Lệnh Admin (/)
         </span>
         <span class="text-[11px] font-mono text-slate-400">
-          Gõ / để hiện lệnh gợi ý • Băng rôn tự tắt sau 1 giờ
+          Gõ / để chọn lệnh gợi ý • Băng rôn tự tắt sau 1 giờ
         </span>
       </div>
       <div class="relative">
@@ -940,6 +929,25 @@
     </div>
   </div>
 
+  <!-- MODAL THÔNG BÁO ADMIN KHI F5 (BỊ BAN THÌ TẮT XONG ĐĂNG XUẤT) -->
+  <div id="admin-notice-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-slate-900 border border-amber-500/50 rounded-2xl max-w-md w-full p-4 sm:p-5 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span id="adm-notice-badge" class="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">THÔNG BÁO TỪ ADMIN</span>
+          <h3 id="adm-notice-title" class="text-base sm:text-lg font-black text-white mt-1">Thông báo tài khoản</h3>
+        </div>
+        <button type="button" onclick="dismissAdminNoticeModal()" class="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="adm-notice-body" class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs sm:text-sm text-slate-200 space-y-2 leading-relaxed"></div>
+      <button type="button" onclick="dismissAdminNoticeModal()" class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black py-2.5 rounded-xl text-xs sm:text-sm transition">
+        Đã hiểu & Đóng
+      </button>
+    </div>
+  </div>
+
   <!-- TOAST -->
   <div id="toast" class="fixed bottom-16 md:bottom-6 right-4 z-50 hidden max-w-xs bg-slate-900 border border-cyan-500/60 text-white px-4 py-3 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2.5">
     <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 shrink-0"></i>
@@ -986,6 +994,7 @@
     let adminUsersCashflowCache = [];
     let adminUserEmailMap = {};
     let activeAnnouncement = { text: '', expiresAt: 0 };
+    let pendingBanLogoutAfterClose = false;
 
     const LUCKY_WHEEL_SPIN_RATES = {
       'MINHCAYTHUE': [
@@ -1054,6 +1063,27 @@
       inputEl.value = formatDotNumber(inputEl.value);
     }
 
+    function openAdminNoticeModal({ badge = 'THÔNG BÁO TỪ ADMIN', title, htmlBody, logoutAfterClose = false }) {
+      pendingBanLogoutAfterClose = Boolean(logoutAfterClose);
+      document.getElementById('adm-notice-badge').textContent = badge;
+      document.getElementById('adm-notice-title').textContent = title;
+      document.getElementById('adm-notice-body').innerHTML = htmlBody;
+      document.getElementById('admin-notice-modal').classList.remove('hidden');
+    }
+
+    async function dismissAdminNoticeModal() {
+      document.getElementById('admin-notice-modal').classList.add('hidden');
+      if (pendingBanLogoutAfterClose) {
+        pendingBanLogoutAfterClose = false;
+        await sb.auth.signOut();
+        currentUser = null;
+        state = makeDefaultState();
+        switchSection('home');
+        updateUI();
+        showToast('Tài khoản bị ban đã được đăng xuất.');
+      }
+    }
+
     function renderAnnouncementBanner() {
       const banner = document.getElementById('top-announcement-banner');
       const textEl = document.getElementById('top-announcement-text');
@@ -1095,18 +1125,26 @@
     }
 
     async function loadGlobalAnnouncementFromSupabase() {
-      if (adminUsersCashflowCache.length > 0) {
-        const admRow = adminUsersCashflowCache.find(u => String(u.email || '').toLowerCase() === ADMIN_EMAIL);
-        if (admRow?.user_id) {
-          const { data: prof } = await sb.from('profiles').select('user_data').eq('id', admRow.user_id).maybeSingle();
-          const ann = prof?.user_data?.globalAnnouncement;
-          if (ann && ann.text && Number(ann.expiresAt || 0) > Date.now()) {
-            activeAnnouncement = { text: String(ann.text), expiresAt: Number(ann.expiresAt) };
-            renderAnnouncementBanner();
-            return;
-          }
+      try {
+        const { data, error } = await sb.rpc('get_active_announcement');
+        if (!error && data && data.text && Number(data.expiresAt || 0) > Date.now()) {
+          activeAnnouncement = { text: String(data.text), expiresAt: Number(data.expiresAt) };
+          renderAnnouncementBanner();
+          return;
+        }
+      } catch (_) {}
+
+      if (isAdminLoggedIn() && currentUser) {
+        const { data: prof } = await sb.from('profiles').select('user_data').eq('id', currentUser.id).maybeSingle();
+        const ann = prof?.user_data?.globalAnnouncement;
+        if (ann && ann.text && Number(ann.expiresAt || 0) > Date.now()) {
+          activeAnnouncement = { text: String(ann.text), expiresAt: Number(ann.expiresAt) };
+          renderAnnouncementBanner();
+          return;
         }
       }
+
+      activeAnnouncement = { text: '', expiresAt: 0 };
       renderAnnouncementBanner();
     }
 
@@ -1114,8 +1152,7 @@
       const input = document.getElementById('admin-slash-input');
       const dd = document.getElementById('slash-autocomplete-dropdown');
       if (!input || !dd) return;
-      const val = input.value;
-      if (val.startsWith('/')) {
+      if (input.value.startsWith('/')) {
         dd.classList.remove('hidden');
       } else {
         dd.classList.add('hidden');
@@ -1204,27 +1241,16 @@
           setSlashFeedback(`Không tìm thấy tài khoản "${targetRaw}" để mở ban.`);
           return;
         }
-        const { data: prof } = await sb.from('profiles').select('user_data').eq('id', matched.user_id).maybeSingle();
-        const prevData = (prof?.user_data && typeof prof.user_data === 'object') ? prof.user_data : {};
-        const prevNotices = Array.isArray(prevData.inboxNotices) ? prevData.inboxNotices : [];
-        await sb.from('profiles').update({
-          user_data: {
-            ...prevData,
-            isBanned: false,
-            bannedUntil: null,
-            banReason: '',
-            inboxNotices: [
-              {
-                id: 'NTC-' + Date.now(),
-                time: new Date().toLocaleString('vi-VN'),
-                title: 'Tài khoản đã được mở Ban',
-                detail: 'Admin đã mở khóa cho tài khoản của bạn.'
-              },
-              ...prevNotices
-            ].slice(0, 20)
-          }
-        }).eq('id', matched.user_id);
-
+        const { error: unbanErr } = await sb.rpc('admin_set_ban_status', {
+          p_target_user_id: matched.user_id,
+          p_is_banned: false,
+          p_banned_until: null,
+          p_reason: ''
+        });
+        if (unbanErr) {
+          setSlashFeedback('Lỗi mở ban: ' + unbanErr.message);
+          return;
+        }
         if (input) input.value = '';
         setSlashFeedback(`Đã mở ban cho "${matched.email || targetRaw}".`);
         showToast(`Đã mở ban ${matched.email || targetRaw}!`);
@@ -1240,22 +1266,25 @@
         const reason = `Bị Ban ${days} ngày bởi Admin`;
 
         const matched = await findUserByEmailOrName(target);
-        if (matched?.user_id) {
-          const { data: prof } = await sb.from('profiles').select('user_data').eq('id', matched.user_id).maybeSingle();
-          const prevData = (prof?.user_data && typeof prof.user_data === 'object') ? prof.user_data : {};
-          await sb.from('profiles').update({
-            user_data: {
-              ...prevData,
-              isBanned: true,
-              bannedUntil,
-              banReason: reason
-            }
-          }).eq('id', matched.user_id);
+        if (!matched?.user_id) {
+          setSlashFeedback(`Không tìm thấy tài khoản "${target}".`);
+          return;
+        }
+
+        const { error: banErr } = await sb.rpc('admin_set_ban_status', {
+          p_target_user_id: matched.user_id,
+          p_is_banned: true,
+          p_banned_until: bannedUntil,
+          p_reason: reason
+        });
+        if (banErr) {
+          setSlashFeedback('Lỗi ban: ' + banErr.message);
+          return;
         }
 
         if (input) input.value = '';
-        setSlashFeedback(`Đã ban "${target}" trong ${days} ngày.`);
-        showToast(`Đã ban ${target} ${days} ngày!`);
+        setSlashFeedback(`Đã ban "${matched.email || target}" trong ${days} ngày.`);
+        showToast(`Đã ban ${matched.email || target} ${days} ngày!`);
         return;
       }
 
@@ -1266,49 +1295,49 @@
         const reason = 'Bị Ban vĩnh viễn bởi Admin';
 
         const matched = await findUserByEmailOrName(target);
-        if (matched?.user_id) {
-          const { data: prof } = await sb.from('profiles').select('user_data').eq('id', matched.user_id).maybeSingle();
-          const prevData = (prof?.user_data && typeof prof.user_data === 'object') ? prof.user_data : {};
-          await sb.from('profiles').update({
-            user_data: {
-              ...prevData,
-              isBanned: true,
-              bannedUntil: null,
-              banReason: reason
-            }
-          }).eq('id', matched.user_id);
+        if (!matched?.user_id) {
+          setSlashFeedback(`Không tìm thấy tài khoản "${target}".`);
+          return;
+        }
+
+        const { error: banErr } = await sb.rpc('admin_set_ban_status', {
+          p_target_user_id: matched.user_id,
+          p_is_banned: true,
+          p_banned_until: null,
+          p_reason: reason
+        });
+        if (banErr) {
+          setSlashFeedback('Lỗi ban: ' + banErr.message);
+          return;
         }
 
         if (input) input.value = '';
-        setSlashFeedback(`Đã ban vĩnh viễn "${target}".`);
-        showToast(`Đã ban vĩnh viễn ${target}!`);
+        setSlashFeedback(`Đã ban vĩnh viễn "${matched.email || target}".`);
+        showToast(`Đã ban vĩnh viễn ${matched.email || target}!`);
         return;
       }
 
       setSlashFeedback('Cú pháp: /Ban@..., /Ban@...(Số)day, /unban @... hoặc /thongbao: nội dung');
     }
 
-    function renderBannedState(cloudData) {
-      const banBox = document.getElementById('banned-alert-box');
-      const reasonEl = document.getElementById('banned-reason-text');
-      if (!banBox || !reasonEl) return false;
-
-      if (!cloudData?.isBanned || isAdminLoggedIn()) {
-        banBox.classList.add('hidden');
-        return false;
-      }
-
+    function showBanModalIfNeeded(cloudData) {
+      if (!cloudData?.isBanned || isAdminLoggedIn()) return false;
       const until = cloudData.bannedUntil ? new Date(cloudData.bannedUntil) : null;
-      if (until && until <= new Date()) {
-        banBox.classList.add('hidden');
-        return false;
-      }
+      if (until && until <= new Date()) return false;
 
       const baseReason = cloudData.banReason || 'Vi phạm quy định hệ thống';
       const timeText = until ? ` (Hết hạn: ${until.toLocaleString('vi-VN')})` : ' (Vĩnh viễn)';
-      reasonEl.textContent = `Lý do: ${baseReason}${timeText}.`;
-      banBox.classList.remove('hidden');
-      alert(`TÀI KHOẢN BỊ BAN\n${reasonEl.textContent}\nVui lòng liên hệ Discord ${DISCORD_SUPPORT_HANDLE} để được hỗ trợ.`);
+
+      openAdminNoticeModal({
+        badge: 'TÀI KHOẢN BỊ BAN',
+        title: 'Tài khoản của bạn đã bị khóa bởi Admin',
+        htmlBody: `
+          <div class="text-rose-300 font-bold">Lý do: ${escapeHtml(baseReason + timeText)}</div>
+          <div class="text-amber-200">Vui lòng liên hệ Discord <a href="${DISCORD_SUPPORT_URL}" target="_blank" rel="noopener noreferrer" class="underline font-bold text-cyan-300">${DISCORD_SUPPORT_HANDLE}</a> để được hỗ trợ.</div>
+          <div class="text-[11px] text-slate-400">Sau khi bấm "Đã hiểu & Đóng", hệ thống sẽ tự động đăng xuất tài khoản.</div>
+        `,
+        logoutAfterClose: true
+      });
       return true;
     }
 
@@ -1969,7 +1998,6 @@
       if (!user) {
         currentUser = null;
         state = makeDefaultState();
-        renderBannedState(null);
         renderUserInboxNotices();
         updateUI();
         await loadAdminAndCatalogFromSupabase();
@@ -1998,15 +2026,6 @@
 
       const cloudData = (data?.user_data && Object.keys(data.user_data).length > 0) ? data.user_data : null;
 
-      if (renderBannedState(cloudData)) {
-        isSyncingCloud = false;
-        await sb.auth.signOut();
-        currentUser = null;
-        state = makeDefaultState();
-        updateUI();
-        return;
-      }
-
       state = normalizeState(cloudData, fallbackName);
       if (data && typeof data.balance !== 'undefined') {
         state.balance = Number(data.balance ?? state.balance);
@@ -2027,6 +2046,25 @@
       renderUserInboxNotices();
       updateUI();
       await loadAdminAndCatalogFromSupabase();
+
+      // Khi F5 / tải lại: nếu bị ban -> hiện thông báo của Admin, sau khi tắt sẽ đăng xuất
+      if (showBanModalIfNeeded(cloudData)) {
+        return;
+      }
+
+      // Nếu có thông báo mới từ Admin (cộng tiền / trừ tiền / mở ban) -> hiện modal thông báo
+      if (Array.isArray(state.inboxNotices) && state.inboxNotices.length > 0) {
+        const latest = state.inboxNotices[0];
+        openAdminNoticeModal({
+          badge: 'THÔNG BÁO TỪ ADMIN',
+          title: latest.title || 'Thông báo tài khoản',
+          htmlBody: `
+            <div class="text-white font-semibold">${escapeHtml(latest.detail || '')}</div>
+            <div class="text-[11px] text-slate-400">Thời gian: ${escapeHtml(latest.time || '')}</div>
+          `,
+          logoutAfterClose: false
+        });
+      }
     }
 
     async function logTransactionSupabase(type, amount, description) {
@@ -2071,7 +2109,6 @@
       await sb.auth.signOut();
       currentUser = null;
       state = makeDefaultState();
-      renderBannedState(null);
       renderUserInboxNotices();
       switchSection('home');
       updateUI();
