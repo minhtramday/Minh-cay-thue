@@ -507,10 +507,10 @@
         <div class="grid grid-cols-2 gap-3">
           <button id="btn-choose-method-1" type="button" onclick="selectTopupMethod('bank')" class="p-3.5 rounded-2xl border-2 border-cyan-500 bg-cyan-500/15 text-left transition">
             <div class="flex items-center justify-between">
-              <span class="text-xs sm:text-sm font-black text-cyan-300">Cách 1: Ngân Hàng</span>
+              <span class="text-xs sm:text-sm font-black text-cyan-300">Cách 1: Ngân Hàng / QR</span>
               <i data-lucide="landmark" class="w-4 h-4 text-cyan-400"></i>
             </div>
-            <p class="text-[11px] text-slate-300 mt-1">Chọn số tiền → hiện mã → ghi Gmail + mã trên ngân hàng</p>
+            <p class="text-[11px] text-slate-300 mt-1">Chọn số tiền → hiện mã → quét QR / ghi Gmail + mã</p>
           </button>
 
           <button id="btn-choose-method-2" type="button" onclick="selectTopupMethod('card')" class="p-3.5 rounded-2xl border border-slate-700 bg-slate-900/80 hover:border-purple-500/60 text-left transition">
@@ -524,8 +524,8 @@
 
         <div id="topup-panel-bank" class="bg-slate-950/80 border border-cyan-500/30 rounded-2xl p-4 sm:p-5 space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm sm:text-base font-black text-cyan-300">Cách 1: Nạp Qua Ngân Hàng</h3>
-            <span class="text-[11px] bg-cyan-500/15 text-cyan-300 px-2.5 py-1 rounded-lg font-bold">Ghi Gmail + Mã trên ngân hàng</span>
+            <h3 class="text-sm sm:text-base font-black text-cyan-300">Cách 1: Nạp Qua Ngân Hàng / MoMo QR</h3>
+            <span class="text-[11px] bg-cyan-500/15 text-cyan-300 px-2.5 py-1 rounded-lg font-bold">Ghi Gmail + Mã khi chuyển khoản</span>
           </div>
 
           <div>
@@ -554,14 +554,26 @@
             </div>
           </div>
 
-          <div class="bg-[#0b1220] border border-slate-700/90 rounded-2xl p-3.5 sm:p-4 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs text-slate-400 font-medium">Nội dung (ghi y hệt trên app ngân hàng)</span>
-              <button type="button" onclick="copyText(document.getElementById('bank-note-for-bank').textContent)" class="text-[11px] bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 px-2.5 py-0.5 rounded-lg font-bold">Copy nội dung</button>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-[#0b1220] border border-slate-700/90 rounded-2xl p-3.5 sm:p-4">
+            <div class="md:col-span-4 flex flex-col items-center justify-center bg-white rounded-xl p-2.5">
+              <img
+                src="https://raw.githubusercontent.com/minhtramday/kuzen-storage/14ff8ae1d453032775da63f0aa4fe1e1d6963c12/2524995646_download.jpg"
+                alt="QR nhận tiền TRAN TIEN MINH"
+                class="w-40 h-40 object-contain rounded-lg"
+              />
+              <span class="text-[11px] font-black text-slate-900 mt-1">TRAN TIEN MINH</span>
             </div>
-            <div id="bank-note-for-bank" class="font-mono text-sm sm:text-base font-bold text-white break-all">gmail@gmail.com Nap50k</div>
-            <div class="text-[11px] text-slate-400 pt-1 border-t border-slate-800/80">
-              TK nhận: <strong class="text-white">MB Bank • 999988886666</strong> • Số tiền: <strong id="bank-summary-amt" class="font-mono text-cyan-400">50.000đ</strong> • Hỗ trợ Discord: <a href="https://discord.gg/YmrYuvKDj" target="_blank" rel="noopener noreferrer" class="text-indigo-300 underline font-bold">discord.gg/YmrYuvKDj</a>
+
+            <div class="md:col-span-8 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-slate-400 font-medium">Nội dung (ghi y hệt khi quét QR / chuyển khoản)</span>
+                <button type="button" onclick="copyText(document.getElementById('bank-note-for-bank').textContent)" class="text-[11px] bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 px-2.5 py-0.5 rounded-lg font-bold">Copy nội dung</button>
+              </div>
+              <div id="bank-note-for-bank" class="font-mono text-sm sm:text-base font-bold text-white break-all">gmail@gmail.com Nap50k</div>
+              <div class="text-[11px] text-slate-400 pt-2 border-t border-slate-800/80 space-y-1">
+                <div>Người nhận: <strong class="text-white">TRAN TIEN MINH</strong> • Số tiền: <strong id="bank-summary-amt" class="font-mono text-cyan-400">50.000đ</strong></div>
+                <div>Hỗ trợ Discord: <a href="https://discord.gg/YmrYuvKDj" target="_blank" rel="noopener noreferrer" class="text-indigo-300 underline font-bold">discord.gg/YmrYuvKDj</a></div>
+              </div>
             </div>
           </div>
 
