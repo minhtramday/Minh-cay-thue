@@ -75,7 +75,6 @@
           <span class="w-5 h-5 rounded-md bg-cyan-500 text-slate-950 flex items-center justify-center font-black text-xs">+</span>
         </button>
 
-        <!-- Nút Admin đặt ngay cạnh nút Tài khoản, chỉ hiện khi đăng nhập hc3321515@gmail.com -->
         <button id="header-admin-btn" type="button" onclick="switchSection('admin')" data-nav="admin" class="hidden tab-btn items-center gap-1 bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/60 text-amber-300 px-2.5 py-2 rounded-xl text-xs font-black transition">
           <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
           <span>Admin</span>
@@ -114,7 +113,7 @@
   <!-- NỘI DUNG CHÍNH -->
   <main class="max-w-7xl w-full mx-auto px-3 sm:px-5 pt-4 flex-1 space-y-4">
 
-    <!-- Ô NHẬP CODE ĐA NĂNG ĐƯA RA NGOÀI (TẶNG VOUCHER / LƯỢT QUAY / MONEY) -->
+    <!-- Ô NHẬP CODE ĐA NĂNG ĐƯA RA NGOÀI -->
     <div class="bg-cardbg/95 border border-slate-800 rounded-2xl p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center gap-2.5">
       <div class="flex items-center gap-2 shrink-0">
         <span class="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 flex items-center justify-center">
@@ -126,14 +125,14 @@
         </div>
       </div>
       <div class="flex-1 flex items-center gap-2">
-        <input id="global-gift-code" type="text" placeholder="Nhập mã code (VD: VOUCHER20, SPIN3, MONEY20K, ADMINFREE)" class="flex-1 bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs font-mono text-white outline-none uppercase">
+        <input id="global-gift-code" type="text" placeholder="Nhập mã code (VD: VOUCHER20, MINHCAYTHUE, MONEY20K, ADMINFREE)" class="flex-1 bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs font-mono text-white outline-none uppercase">
         <button type="button" onclick="redeemUniversalCode()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black px-4 py-2 rounded-xl text-xs shrink-0 transition">
           Nhận Quà
         </button>
       </div>
     </div>
 
-    <!-- MÀN HÌNH CHÍNH (XẾP 2 CỘT NGANG TRÊN MỌI MÀN HÌNH) -->
+    <!-- MÀN HÌNH CHÍNH -->
     <section id="sec-home" class="app-section space-y-4">
       <div class="grid grid-cols-2 gap-2.5 sm:gap-4">
         <button onclick="switchSection('profile')" class="text-left bg-gradient-to-br from-indigo-950/85 to-slate-900 hover:from-indigo-900/75 border-2 border-indigo-500/40 hover:border-indigo-400 rounded-2xl p-3.5 sm:p-6 transition group shadow-lg">
@@ -156,7 +155,7 @@
             <span class="text-[11px] sm:text-xs font-mono font-bold bg-slate-950/80 border border-cyan-500/30 text-cyan-300 px-2 py-0.5 rounded-lg">Acc: <span id="home-buy-count">0</span></span>
           </div>
           <div class="text-base sm:text-2xl font-black text-white">Mua acc</div>
-          <p class="text-[11px] sm:text-sm text-cyan-200/80 mt-1 line-clamp-2">Acc trắng thông tin, giao tự động sau thanh toán.</p>
+          <p class="text-[11px] sm:text-sm text-cyan-200/80 mt-1 line-clamp-2">Acc trắng thông tin, ai nhanh tay người đó có.</p>
           <div class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-cyan-300">Mở →</div>
         </button>
 
@@ -168,7 +167,7 @@
             <span class="text-[11px] sm:text-xs font-mono font-bold bg-slate-950/80 border border-emerald-500/30 text-emerald-300 px-2 py-0.5 rounded-lg">Lượt: <span id="home-free-spins">0</span></span>
           </div>
           <div class="text-base sm:text-2xl font-black text-white">Free acc</div>
-          <p class="text-[11px] sm:text-sm text-emerald-200/80 mt-1 line-clamp-2">Dùng lượt quay random acc free ẩn.</p>
+          <p class="text-[11px] sm:text-sm text-emerald-200/80 mt-1 line-clamp-2">Quay random acc free ẩn, trúng là khóa kho ngay.</p>
           <div class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-emerald-300">Mở →</div>
         </button>
 
@@ -343,7 +342,7 @@
           <h2 class="text-lg font-black text-white flex items-center gap-2">
             <i data-lucide="shopping-bag" class="w-5 h-5 text-cyan-400"></i> Mua Acc Trắng Thông Tin
           </h2>
-          <p class="text-xs text-slate-400">Giao tự động 100% sau khi thanh toán • Hỗ trợ áp dụng Voucher</p>
+          <p class="text-xs text-slate-400">Giao tự động 100% sau khi thanh toán • Acc đã bán sẽ tự ẩn khỏi kho</p>
         </div>
         <div class="grid grid-cols-2 gap-2">
           <select id="buy-game-filter" onchange="renderBuyGrid()" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white outline-none focus:border-cyan-400">
@@ -374,7 +373,7 @@
           <div>
             <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">FREE ACC • QUAY RANDOM ẨN</span>
             <h2 class="text-lg sm:text-2xl font-black text-white mt-1.5">Quay Random Acc Free Ẩn</h2>
-            <p class="text-xs text-slate-300 mt-1">Nhập mã code ở thanh trên cùng để mở lượt quay random acc miễn phí.</p>
+            <p class="text-xs text-slate-300 mt-1">Mỗi acc free chỉ thuộc về 1 người — quay trúng xong acc sẽ rời kho ngay.</p>
           </div>
           <div class="bg-slate-950/80 border border-emerald-500/40 px-4 py-2.5 rounded-xl text-center shrink-0">
             <div class="text-[10px] text-slate-400">Lượt quay random ẩn</div>
@@ -416,16 +415,16 @@
 
         <div class="lg:col-span-6 space-y-4">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> VÒNG QUAY VOUCHER • NHẬP CODE HÊN XUI
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> VÒNG QUAY VOUCHER • MẶC ĐỊNH 0 LƯỢT
           </div>
-          <h2 class="text-xl sm:text-2xl font-black text-white">Quay Voucher Giảm Giá 50% & Tiền Mặt</h2>
+          <h2 class="text-xl sm:text-2xl font-black text-white">Vòng Quay Voucher (Voucher Càng Cao Tỉ Lệ Càng Thấp)</h2>
           <p class="text-xs sm:text-sm text-slate-300">
-            Không có 3 lượt quay miễn phí. Lượt quay hiện có: <span id="wheel-spins-left" class="font-mono font-black text-amber-400 text-base">0</span>. Hãy nhập code hợp lệ để hên xui nhận lượt quay!
+            Mặc định không có lượt quay. Lượt quay hiện có: <span id="wheel-spins-left" class="font-mono font-black text-amber-400 text-base">0</span>. Nhập code để hên xui có hoặc không có lượt!
           </p>
 
           <div class="bg-slate-950/90 border border-amber-500/30 rounded-xl p-3.5 space-y-2.5">
             <label for="wheel-lucky-code" class="block text-xs font-bold text-amber-300">
-              Nhập Code Hên Xui Nhận Lượt Quay (VD: MINHCAYTHUE, LUCKY2026)
+              Nhập Code Hên Xui (VD: MINHCAYTHUE, LUCKY2026)
             </label>
             <div class="flex gap-2">
               <input id="wheel-lucky-code" type="text" placeholder="Nhập code..." class="flex-1 bg-slate-900 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs font-mono text-white outline-none uppercase">
@@ -849,15 +848,16 @@
     let adminUsersCashflowCache = [];
     let adminUserEmailMap = {};
 
+    // Code hên xui: có thể ra 0 lượt (không có), 1 lượt hoặc 2 lượt
     const LUCKY_WHEEL_SPIN_RATES = {
       'MINHCAYTHUE': [
-        { spins: 0, w: 35, label: '0 lượt (hên xui hụt mất)' },
-        { spins: 1, w: 50, label: '+1 lượt Vòng quay' },
+        { spins: 0, w: 40, label: '0 lượt (hên xui không có lượt)' },
+        { spins: 1, w: 45, label: '+1 lượt Vòng quay' },
         { spins: 2, w: 15, label: '+2 lượt Vòng quay' }
       ],
       'LUCKY2026': [
-        { spins: 0, w: 25, label: '0 lượt (hên xui hụt mất)' },
-        { spins: 1, w: 55, label: '+1 lượt Vòng quay' },
+        { spins: 0, w: 35, label: '0 lượt (hên xui không có lượt)' },
+        { spins: 1, w: 45, label: '+1 lượt Vòng quay' },
         { spins: 2, w: 20, label: '+2 lượt Vòng quay' }
       ]
     };
@@ -885,15 +885,15 @@
       { id: 'BST04', game: 'Liên Quân', title: 'Kéo Rank Tinh Anh → Cao Thủ', price: 90000, time: 'Trong ngày', desc: 'Cày tay 100%, không hack/tool.' }
     ];
 
+    // Bỏ toàn bộ ô nhận tiền; voucher càng ngon tỉ lệ (weight) càng thấp; thêm "Chúc may mắn"
     const WHEEL_PRIZES = [
-      { label: 'Giảm 50%', type: 'percent', value: 50, color: '#ef4444' },
-      { label: 'Cộng 10K', type: 'cash', value: 10000, color: '#06b6d4' },
-      { label: 'Giảm 20%', type: 'percent', value: 20, color: '#8b5cf6' },
-      { label: 'Giảm 15K', type: 'fixed', value: 15000, color: '#10b981' },
-      { label: 'Giảm 30%', type: 'percent', value: 30, color: '#f59e0b' },
-      { label: 'Cộng 20K', type: 'cash', value: 20000, color: '#3b82f6' },
-      { label: 'Giảm 10%', type: 'percent', value: 10, color: '#ec4899' },
-      { label: 'Giảm 25K', type: 'fixed', value: 25000, color: '#14b8a6' }
+      { label: 'Chúc may mắn', type: 'none', value: 0, weight: 40, color: '#475569' },
+      { label: 'Giảm 10%', type: 'percent', value: 10, weight: 25, color: '#ec4899' },
+      { label: 'Giảm 15K', type: 'fixed', value: 15000, weight: 16, color: '#10b981' },
+      { label: 'Giảm 20%', type: 'percent', value: 20, weight: 10, color: '#8b5cf6' },
+      { label: 'Giảm 25K', type: 'fixed', value: 25000, weight: 5, color: '#14b8a6' },
+      { label: 'Giảm 30%', type: 'percent', value: 30, weight: 3, color: '#f59e0b' },
+      { label: 'Giảm 50%', type: 'percent', value: 50, weight: 1, color: '#ef4444' }
     ];
 
     function escapeHtml(str) {
@@ -904,7 +904,7 @@
 
     function getBuyAccounts() {
       return dbAccounts
-        .filter(a => a.kind === 'BUY')
+        .filter(a => a.kind === 'BUY' && a.is_available !== false)
         .map(a => ({
           id: 'DB_' + a.id,
           dbId: a.id,
@@ -923,7 +923,7 @@
 
     function getRentAccounts() {
       return dbAccounts
-        .filter(a => a.kind === 'RENT')
+        .filter(a => a.kind === 'RENT' && a.is_available !== false)
         .map(a => ({
           id: 'DB_' + a.id,
           dbId: a.id,
@@ -941,7 +941,7 @@
 
     function getFreePool() {
       return dbAccounts
-        .filter(a => a.kind === 'FREE_HIDDEN')
+        .filter(a => a.kind === 'FREE_HIDDEN' && a.is_available !== false)
         .map(a => ({
           id: 'DB_' + a.id,
           dbId: a.id,
@@ -953,6 +953,7 @@
         }));
     }
 
+    // Mặc định vòng quay voucher = 0 lượt
     function makeDefaultState(username = 'MinhGamer') {
       return {
         username,
@@ -964,7 +965,7 @@
         usedBankCodes: [],
         unlockedFreePool: [],
         inventory: [],
-        vouchers: [{ id: 'VC-MINH20', label: 'Giảm 20% Đơn Đầu', type: 'percent', value: 20 }],
+        vouchers: [],
         history: [{ time: 'Hôm nay', text: 'Khởi tạo tài khoản Minh Cày Thuê (Số dư: 0đ)', amount: '0đ', positive: true }]
       };
     }
@@ -1044,14 +1045,31 @@
       window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
     }
 
-    function pickWeightedSpin(rates) {
-      const total = rates.reduce((sum, item) => sum + Number(item.w || 0), 0);
+    function pickWeightedItem(items, weightKey = 'w') {
+      const total = items.reduce((sum, item) => sum + Number(item[weightKey] || 0), 0);
+      if (total <= 0) return items[0];
       let roll = Math.random() * total;
-      for (const item of rates) {
-        roll -= Number(item.w || 0);
+      for (const item of items) {
+        roll -= Number(item[weightKey] || 0);
         if (roll <= 0) return item;
       }
-      return rates[rates.length - 1];
+      return items[items.length - 1];
+    }
+
+    // Đánh dấu acc đã bán / đã quay trúng để người khác không thể mua hoặc trúng lại
+    async function markAccountClaimed(dbId) {
+      if (!dbId) return;
+      dbAccounts = dbAccounts.map(a => a.id === dbId ? { ...a, is_available: false } : a);
+      renderBuyGrid();
+      renderRentGrid();
+      renderAdminPanel();
+      updateUI();
+
+      try {
+        await sb.from('game_accounts').update({ is_available: false }).eq('id', dbId);
+      } catch (e) {
+        console.warn('Cập nhật is_available trên Supabase:', e?.message || e);
+      }
     }
 
     function applyRewardToUser(reward, code) {
@@ -1059,18 +1077,18 @@
       const val = Number(reward.value || 1);
 
       if (type === 'lucky_wheel_spin') {
-        const picked = pickWeightedSpin(reward.rates || LUCKY_WHEEL_SPIN_RATES['MINHCAYTHUE']);
+        const picked = pickWeightedItem(reward.rates || LUCKY_WHEEL_SPIN_RATES['MINHCAYTHUE'], 'w');
         const earned = Number(picked.spins || 0);
         state.freeSpins += earned;
         state.history.unshift({
           time: 'Vừa xong',
-          text: `Code [${code}] hên xui: +${earned} lượt Vòng quay`,
+          text: `Code [${code}]: ${earned > 0 ? `+${earned} lượt Vòng quay` : 'không có lượt quay'}`,
           amount: '0đ',
-          positive: true
+          positive: earned > 0
         });
         const msg = earned > 0
-          ? `Hên quá! Code [${code}] trúng +${earned} lượt Vòng quay!`
-          : `Code [${code}] hợp lệ nhưng hên xui trúng 0 lượt quay!`;
+          ? `Hên quá! Code [${code}] cho bạn +${earned} lượt Vòng quay!`
+          : `Code [${code}] hợp lệ nhưng hên xui không có lượt quay nào!`;
         const logEl = document.getElementById('wheel-log');
         if (logEl) logEl.textContent = msg;
         return msg;
@@ -1381,7 +1399,7 @@
         .eq('is_available', true)
         .order('created_at', { ascending: false });
 
-      dbAccounts = Array.isArray(accs) ? accs : [];
+      dbAccounts = Array.isArray(accs) ? accs.filter(a => a.is_available !== false) : [];
 
       if (currentUser && isAdminLoggedIn()) {
         const { data: codes } = await sb
@@ -1638,18 +1656,22 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function rollHiddenFreeAcc() {
+    async function rollHiddenFreeAcc() {
       if (state.hiddenFreeSpins <= 0) {
         showToast('Bạn chưa có lượt quay random ẩn! Hãy nhập mã code ở ô trên cùng.');
         return;
       }
       const pool = getFreePool();
       if (pool.length === 0) {
-        showToast('Kho Acc Free ẩn đang trống!');
+        showToast('Kho Acc Free ẩn đã hết hoặc đang trống!');
         return;
       }
       state.hiddenFreeSpins -= 1;
       const picked = pool[Math.floor(Math.random() * pool.length)];
+
+      // Khóa acc ngay để người khác không thể quay trúng nữa
+      await markAccountClaimed(picked.dbId);
+
       const item = {
         uid: 'FREE-RND-' + Date.now(),
         kind: 'FREE',
@@ -1669,7 +1691,7 @@
       resBox.innerHTML = `
         <div class="font-black text-emerald-300">🎉 Bạn quay trúng: ${picked.title} (${picked.game})</div>
         <div class="font-mono text-white">TK: <strong>${picked.user}</strong> | MK: <strong class="text-cyan-300">${picked.pass}</strong></div>
-        <div class="text-[11px] text-slate-400">Đã lưu vào kho của tài khoản.</div>
+        <div class="text-[11px] text-slate-400">Acc đã được khóa khỏi kho, người khác sẽ không trúng trùng.</div>
       `;
       showToast(`Quay trúng: ${picked.title}!`);
     }
@@ -1693,6 +1715,7 @@
       const payload = {
         code: 'ACC-' + Math.floor(1000 + Math.random() * 9000),
         kind,
+        mode: kind,
         game,
         title,
         price: kind === 'BUY' ? rawPrice : 0,
@@ -1703,6 +1726,7 @@
         account_user,
         account_pass,
         account_cookie,
+        is_available: true,
         created_by: currentUser.id
       };
 
@@ -1792,8 +1816,9 @@
         return true;
       });
       const grid = document.getElementById('buy-grid');
+      if (!grid) return;
       if (list.length === 0) {
-        grid.innerHTML = `<div class="col-span-full bg-cardbg border border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">Chưa có acc bán nào trong kho.</div>`;
+        grid.innerHTML = `<div class="col-span-full bg-cardbg border border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">Đã hết acc bán khả dụng trong kho.</div>`;
         return;
       }
       grid.innerHTML = list.map(acc => `
@@ -1826,6 +1851,7 @@
       const game = document.getElementById('rent-game-filter')?.value || 'ALL';
       const list = getRentAccounts().filter(a => game === 'ALL' || a.game === game);
       const grid = document.getElementById('rent-grid');
+      if (!grid) return;
       if (list.length === 0) {
         grid.innerHTML = `<div class="col-span-full bg-cardbg border border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">Chưa có acc thuê nào trong kho.</div>`;
         return;
@@ -1879,7 +1905,7 @@
 
     function openBuyModal(id) {
       const acc = getBuyAccounts().find(a => a.id === id);
-      if (!acc) return;
+      if (!acc) { showToast('Acc này vừa được người khác mua!'); renderBuyGrid(); return; }
       const voucherOptions = `<option value="">-- Không dùng Voucher (${state.vouchers.length} mã) --</option>` +
         state.vouchers.map((v, idx) => `<option value="${idx}">${v.label}</option>`).join('');
       document.getElementById('modal-badge').textContent = 'MUA ACC';
@@ -1903,6 +1929,12 @@
       btn.className = 'bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black py-2.5 rounded-xl text-xs shadow-lg';
       btn.textContent = 'Thanh Toán & Nhận Acc';
       btn.onclick = async () => {
+        const stillAvailable = getBuyAccounts().some(a => a.id === id);
+        if (!stillAvailable) {
+          closeModal();
+          showToast('Acc này đã có người mua trước rồi!');
+          return;
+        }
         const idx = document.getElementById('buy-voucher-select').value;
         let final = acc.price;
         if (idx !== '') {
@@ -1914,10 +1946,8 @@
         if (idx !== '') state.vouchers.splice(Number(idx), 1);
         state.inventory.unshift({ uid: 'INV-' + Date.now(), kind: 'BUY', game: acc.game, title: acc.title, user: acc.user, pass: acc.pass });
         state.history.unshift({ time: 'Vừa xong', text: `Mua ${acc.title}`, amount: '-' + fmtMoney(final), positive: false });
-        if (acc.dbId && currentUser) {
-          await sb.from('game_accounts').update({ is_available: false }).eq('id', acc.dbId);
-          await loadAdminAndCatalogFromSupabase();
-        }
+
+        await markAccountClaimed(acc.dbId);
         saveState();
         logTransactionSupabase('buy_acc', -final, `Mua ${acc.title}`);
         closeModal(); showToast('Mua Acc thành công!'); switchSection('profile');
@@ -2046,7 +2076,7 @@
         ctx.save();
         ctx.translate(cx + Math.cos(angle + arc / 2) * (radius * 0.64), cy + Math.sin(angle + arc / 2) * (radius * 0.64));
         ctx.rotate(angle + arc / 2);
-        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13px "Be Vietnam Pro", sans-serif';
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif';
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(prize.label, 0, 0);
         ctx.restore();
       });
@@ -2062,7 +2092,9 @@
       state.freeSpins -= 1;
       saveState();
       isSpinning = true;
-      const winIndex = Math.floor(Math.random() * WHEEL_PRIZES.length);
+
+      const pickedPrize = pickWeightedItem(WHEEL_PRIZES, 'weight');
+      const winIndex = Math.max(0, WHEEL_PRIZES.indexOf(pickedPrize));
       const arc = (2 * Math.PI) / WHEEL_PRIZES.length;
       const finalAngle = 6 * 2 * Math.PI + (-Math.PI / 2 - (winIndex * arc + arc / 2));
       const startAngle = currentAngle % (2 * Math.PI);
@@ -2076,17 +2108,15 @@
         else {
           isSpinning = false;
           const prize = WHEEL_PRIZES[winIndex];
-          if (prize.type === 'cash') {
-            state.balance += prize.value;
-            state.history.unshift({ time: 'Vừa xong', text: `Vòng quay: ${prize.label}`, amount: '+' + fmtMoney(prize.value), positive: true });
-            document.getElementById('wheel-log').textContent = `Trúng ${prize.label} (đã cộng ví)!`;
-            logTransactionSupabase('wheel_cash', prize.value, `Vòng quay trúng ${prize.label}`);
+          if (prize.type === 'none') {
+            document.getElementById('wheel-log').textContent = 'Chúc may mắn lần sau! Lần này chưa trúng voucher.';
+            showToast('Chúc may mắn lần sau!');
           } else {
             state.vouchers.unshift({ id: 'VC-' + Math.floor(1000 + Math.random() * 9000), label: `Voucher ${prize.label}`, type: prize.type, value: prize.value });
             document.getElementById('wheel-log').textContent = `Trúng Voucher ${prize.label}!`;
+            showToast(`Trúng Voucher ${prize.label}!`);
           }
           saveState();
-          showToast(`Trúng ${prize.label}!`);
         }
       }
       requestAnimationFrame(animate);
