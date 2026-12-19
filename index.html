@@ -275,10 +275,10 @@
             <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-rose-500/20 border border-rose-400/40 text-rose-300 flex items-center justify-center group-hover:scale-105 transition">
               <i data-lucide="swords" class="w-5 h-5 sm:w-6 sm:h-6"></i>
             </div>
-            <span class="text-[11px] sm:text-xs font-mono font-bold bg-slate-950/80 border border-rose-500/30 text-rose-300 px-2 py-0.5 rounded-lg">Gói: <span id="home-boost-count">4</span></span>
+            <span class="text-[11px] sm:text-xs font-mono font-bold bg-slate-950/80 border border-rose-500/30 text-rose-300 px-2 py-0.5 rounded-lg">Gói: <span id="home-boost-count">0</span></span>
           </div>
           <div class="text-base sm:text-2xl font-black text-white">Cày thuê</div>
-          <p class="text-[11px] sm:text-sm text-rose-200/80 mt-1 line-clamp-2">Bảng gói cày thuê đa game & đặt đơn nhanh.</p>
+          <p class="text-[11px] sm:text-sm text-rose-200/80 mt-1 line-clamp-2">Đặt đơn cày thuê, gửi Discord & theo dõi hoàn thành.</p>
           <div class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-rose-300">Mở →</div>
         </button>
 
@@ -382,6 +382,17 @@
             <div class="text-lg font-black text-rose-400 mt-0.5" id="stat-boosts">0</div>
           </div>
         </div>
+      </div>
+
+      <!-- ĐƠN CÀY THUÊ CỦA TÀI KHOẢN NGƯỜI CÀY -->
+      <div class="bg-cardbg border border-rose-500/30 rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-extrabold text-sm sm:text-base flex items-center gap-2 text-rose-300">
+            <i data-lucide="swords" class="w-4 h-4"></i> Đơn Cày Thuê Của Bạn
+          </h3>
+          <span class="text-[11px] font-mono text-slate-400">Tổng: <strong id="profile-boost-orders-count" class="text-white">0</strong> đơn</span>
+        </div>
+        <div id="boost-orders-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       </div>
 
       <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
@@ -570,17 +581,22 @@
       <button type="button" onclick="switchSection('home')" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold transition">
         ← Quay lại
       </button>
-      <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 sm:p-5">
-        <div class="mb-4 flex items-center justify-between flex-wrap gap-2">
+      <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
           <div>
             <h2 class="text-lg font-black text-white flex items-center gap-2">
               <i data-lucide="swords" class="w-5 h-5 text-rose-400"></i> Dịch Vụ Cày Thuê
             </h2>
-            <p class="text-xs text-slate-400">Cày tay 100%, giao nhận nhanh, theo dõi trạng thái đơn trực tiếp</p>
+            <p class="text-xs text-slate-400">Đặt đơn gửi Discord • Hiện thời gian admin duyệt • Theo dõi hoàn thành tại Tài khoản</p>
           </div>
-          <span class="text-xs font-mono font-black bg-rose-500/15 border border-rose-500/40 text-rose-300 px-2.5 py-1 rounded-full">
-            Đang có: <span id="boost-section-count">4</span> gói
-          </span>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="switchSection('profile')" class="bg-slate-900 hover:bg-slate-800 border border-rose-500/40 text-rose-300 px-3 py-1 rounded-full text-xs font-bold">
+              Đơn của tôi (<span id="boost-my-orders-badge">0</span>)
+            </button>
+            <span class="text-xs font-mono font-black bg-rose-500/15 border border-rose-500/40 text-rose-300 px-2.5 py-1 rounded-full">
+              Đang có: <span id="boost-section-count">0</span> gói
+            </span>
+          </div>
         </div>
         <div id="boost-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4"></div>
       </div>
@@ -748,7 +764,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
           <div>
             <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">ADMIN PANEL</span>
-            <h2 class="text-base sm:text-lg font-black text-white mt-1">Quản Trị Gọn (Acc hiện có: <span id="adm-total-acc-count" class="font-mono text-cyan-400">0</span>)</h2>
+            <h2 class="text-base sm:text-lg font-black text-white mt-1">Quản Trị Gọn (Acc hiện có: <span id="adm-total-acc-count" class="font-mono text-cyan-400">0</span> • Gói cày: <span id="adm-boost-pkg-count" class="font-mono text-rose-400">0</span>)</h2>
           </div>
           <span class="text-xs font-mono text-emerald-400">hc3321515@gmail.com</span>
         </div>
@@ -896,10 +912,33 @@
           </div>
         </details>
 
-        <!-- 4. THU GỌN: DANH SÁCH ACC ĐANG CÓ TRÊN HỆ THỐNG -->
+        <!-- 4. THU GỌN: THÊM GÓI CÀY THUÊ -->
+        <details class="bg-slate-950/80 border border-slate-800 rounded-xl overflow-hidden" open>
+          <summary class="cursor-pointer px-3.5 py-2.5 text-xs font-extrabold text-rose-300 flex items-center justify-between hover:bg-slate-900/70">
+            <span>4. Thêm Gói Cày Thuê</span>
+            <span class="text-[11px] font-mono text-rose-300"><span id="adm-boost-list-count">0</span> gói</span>
+          </summary>
+          <div class="p-3.5 pt-2 space-y-2.5 border-t border-slate-800/80">
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+              <input id="adm-boost-game" type="text" placeholder="Game (VD: Roblox)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+              <input id="adm-boost-title" type="text" placeholder="Tên gói cày thuê" class="sm:col-span-2 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+              <input id="adm-boost-price" type="number" min="0" placeholder="Giá (VNĐ)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="adm-boost-time" type="text" placeholder="Thời gian dự kiến (VD: 2 - 4 Giờ)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+              <input id="adm-boost-desc" type="text" placeholder="Mô tả gói cày thuê" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+            </div>
+            <button type="button" onclick="adminAddBoostService()" class="w-full bg-rose-600 hover:bg-rose-500 text-white font-black py-2 rounded-xl text-xs transition">
+              + Thêm Gói Cày Thuê
+            </button>
+            <div id="adm-boost-list" class="space-y-1.5 pt-1"></div>
+          </div>
+        </details>
+
+        <!-- 5. THU GỌN: DANH SÁCH ACC ĐANG CÓ TRÊN HỆ THỐNG -->
         <details class="bg-slate-950/80 border border-slate-800 rounded-xl overflow-hidden">
           <summary class="cursor-pointer px-3.5 py-2.5 text-xs font-extrabold text-amber-300 flex items-center justify-between hover:bg-slate-900/70">
-            <span>4. Danh Sách Acc Đang Có</span>
+            <span>5. Danh Sách Acc Đang Có</span>
             <span class="text-[11px] font-mono text-amber-300"><span id="adm-list-acc-count">0</span> acc</span>
           </summary>
           <div class="p-3.5 pt-2 border-t border-slate-800/80">
@@ -996,6 +1035,7 @@
     const ADMIN_EMAIL = 'hc3321515@gmail.com';
     const DISCORD_SUPPORT_HANDLE = 'discord.gg/YmrYuvKDj';
     const DISCORD_SUPPORT_URL = 'https://discord.gg/YmrYuvKDj';
+    const DISCORD_BOOST_WEBHOOK_URL = 'https://discord.com/api/webhooks/1583653534430400653/BVXFX2xwbEpGQaI2NrdG7sg4QuRHDBk3WeISW-yQgRk8qXlypz9u7FmIR0Pq-RjRp5_t';
     const TSR_CARD_ENDPOINT = `${SUPABASE_URL}/functions/v1/Tsr-card`;
     const ANNOUNCEMENT_TTL_MS = 3600 * 1000;
     const BANK_CODE_BY_AMOUNT = {
@@ -1044,12 +1084,8 @@
 
     const DEFAULT_ACC_IMG = 'https://images.unsplash.com/photo-1614680376593-902f74cf0d41?w=500&q=80';
 
-    const BOOST_SERVICES = [
-      { id: 'BST01', game: 'Roblox', title: 'Up Tộc V4 Full Gear (Bao A-Z)', price: 70000, time: '2 - 4 Giờ', desc: 'Tìm đảo bí ẩn, gạt cần, đi ải Up Full 5 Gear.' },
-      { id: 'BST02', game: 'Roblox', title: 'Cày Level 1 → Max 2550 + Godhuman', price: 60000, time: '6 - 12 Giờ', desc: 'Tặng kèm Beli + Điểm F + Mastery 600.' },
-      { id: 'BST03', game: 'Roblox', title: 'Lấy Song Kiếm Oden (CDK) + Soul Guitar', price: 50000, time: '2 - 3 Giờ', desc: 'Làm full nhiệm vụ Tushita, Yama & Soul Guitar.' },
-      { id: 'BST04', game: 'Liên Quân', title: 'Kéo Rank Tinh Anh → Cao Thủ', price: 90000, time: 'Trong ngày', desc: 'Cày tay 100%, không hack/tool.' }
-    ];
+    // Đã xóa sẵn các gói mẫu để bạn tự thêm trong mục Admin
+    let BOOST_SERVICES = [];
 
     const WHEEL_PRIZES = [
       { label: 'Chúc may mắn', type: 'none', value: 0, weight: 40, color: '#475569' },
@@ -1453,6 +1489,7 @@
         usedBankCodes: [],
         unlockedFreePool: [],
         inventory: [],
+        boostOrders: [],
         vouchers: [],
         inboxNotices: [],
         history: [{ time: 'Hôm nay', text: 'Khởi tạo tài khoản Minh Cày Thuê (Số dư: 0đ)', amount: '0đ', positive: true }]
@@ -1480,6 +1517,7 @@
         usedBankCodes: Array.isArray(raw.usedBankCodes) ? raw.usedBankCodes : [],
         unlockedFreePool: Array.isArray(raw.unlockedFreePool) ? raw.unlockedFreePool : [],
         inventory: Array.isArray(raw.inventory) ? raw.inventory : [],
+        boostOrders: Array.isArray(raw.boostOrders) ? raw.boostOrders : [],
         vouchers: Array.isArray(raw.vouchers) ? raw.vouchers : base.vouchers,
         inboxNotices: Array.isArray(raw.inboxNotices) ? raw.inboxNotices : [],
         history: Array.isArray(raw.history) ? raw.history : base.history
@@ -1491,7 +1529,7 @@
       const { data: existingProf } = await sb.from('profiles').select('user_data').eq('id', currentUser.id).maybeSingle();
       const preservedFlags = {};
       if (existingProf?.user_data && typeof existingProf.user_data === 'object') {
-        for (const k of ['isBanned', 'bannedUntil', 'banReason', 'globalAnnouncement']) {
+        for (const k of ['isBanned', 'bannedUntil', 'banReason', 'globalAnnouncement', 'customBoostServices']) {
           if (k in existingProf.user_data) preservedFlags[k] = existingProf.user_data[k];
         }
       }
@@ -1511,6 +1549,7 @@
           usedBankCodes: state.usedBankCodes,
           unlockedFreePool: state.unlockedFreePool,
           inventory: state.inventory,
+          boostOrders: state.boostOrders,
           vouchers: state.vouchers,
           inboxNotices: state.inboxNotices,
           history: state.history
@@ -2009,6 +2048,7 @@
       await loadGlobalAnnouncementFromSupabase();
       renderBuyGrid();
       renderRentGrid();
+      renderBoostGrid();
       renderAdminPanel();
       updateUI();
     }
@@ -2045,6 +2085,10 @@
 
       const cloudData = (data?.user_data && Object.keys(data.user_data).length > 0) ? data.user_data : null;
 
+      if (Array.isArray(cloudData?.customBoostServices)) {
+        BOOST_SERVICES = cloudData.customBoostServices;
+      }
+
       state = normalizeState(cloudData, fallbackName);
       if (data && typeof data.balance !== 'undefined') {
         state.balance = Number(data.balance ?? state.balance);
@@ -2063,6 +2107,7 @@
       }
 
       renderUserInboxNotices();
+      renderBoostGrid();
       updateUI();
       await loadAdminAndCatalogFromSupabase();
 
@@ -2263,6 +2308,69 @@
       showToast(`Quay trúng: ${picked.title}!`);
     }
 
+    async function adminAddBoostService() {
+      if (!isAdminLoggedIn()) { showToast('Chỉ Admin mới thêm được gói cày thuê!'); return; }
+      const game = (document.getElementById('adm-boost-game')?.value || '').trim() || 'Game';
+      const title = (document.getElementById('adm-boost-title')?.value || '').trim();
+      const price = Number(document.getElementById('adm-boost-price')?.value || 0);
+      const time = (document.getElementById('adm-boost-time')?.value || '').trim() || 'Trong ngày';
+      const desc = (document.getElementById('adm-boost-desc')?.value || '').trim() || 'Cày tay theo gói đã đặt.';
+
+      if (!title) {
+        showToast('Nhập tên gói cày thuê!');
+        return;
+      }
+
+      BOOST_SERVICES.unshift({
+        id: 'BST-' + Date.now(),
+        game,
+        title,
+        price,
+        time,
+        desc
+      });
+
+      document.getElementById('adm-boost-title').value = '';
+      document.getElementById('adm-boost-price').value = '';
+      document.getElementById('adm-boost-time').value = '';
+      document.getElementById('adm-boost-desc').value = '';
+
+      if (currentUser) {
+        const { data: prof } = await sb.from('profiles').select('user_data').eq('id', currentUser.id).maybeSingle();
+        const prevData = (prof?.user_data && typeof prof.user_data === 'object') ? prof.user_data : {};
+        await sb.from('profiles').update({
+          user_data: {
+            ...prevData,
+            customBoostServices: BOOST_SERVICES
+          }
+        }).eq('id', currentUser.id);
+      }
+
+      renderBoostGrid();
+      renderAdminPanel();
+      updateUI();
+      showToast(`Đã thêm gói cày thuê: ${title}`);
+    }
+
+    async function adminDeleteBoostService(id) {
+      if (!isAdminLoggedIn()) return;
+      BOOST_SERVICES = BOOST_SERVICES.filter(b => b.id !== id);
+      if (currentUser) {
+        const { data: prof } = await sb.from('profiles').select('user_data').eq('id', currentUser.id).maybeSingle();
+        const prevData = (prof?.user_data && typeof prof.user_data === 'object') ? prof.user_data : {};
+        await sb.from('profiles').update({
+          user_data: {
+            ...prevData,
+            customBoostServices: BOOST_SERVICES
+          }
+        }).eq('id', currentUser.id);
+      }
+      renderBoostGrid();
+      renderAdminPanel();
+      updateUI();
+      showToast('Đã xóa gói cày thuê.');
+    }
+
     async function adminCreateAccount() {
       if (!isAdminLoggedIn()) { showToast('Chỉ Admin hc3321515@gmail.com mới có quyền đăng acc!'); return; }
 
@@ -2346,12 +2454,31 @@
     function renderAdminPanel() {
       const accBox = document.getElementById('adm-accounts-list');
       const codeBox = document.getElementById('adm-codes-list');
+      const boostBox = document.getElementById('adm-boost-list');
       if (!accBox || !codeBox) return;
 
       const totalAcc = dbAccounts.filter(a => a.is_available !== false).length;
       if (document.getElementById('adm-total-acc-count')) document.getElementById('adm-total-acc-count').textContent = totalAcc;
       if (document.getElementById('adm-list-acc-count')) document.getElementById('adm-list-acc-count').textContent = totalAcc;
+      if (document.getElementById('adm-boost-pkg-count')) document.getElementById('adm-boost-pkg-count').textContent = BOOST_SERVICES.length;
+      if (document.getElementById('adm-boost-list-count')) document.getElementById('adm-boost-list-count').textContent = BOOST_SERVICES.length;
       if (document.getElementById('adm-codes-count')) document.getElementById('adm-codes-count').textContent = dbFreeCodes.length;
+
+      if (boostBox) {
+        boostBox.innerHTML = BOOST_SERVICES.length === 0
+          ? `<div class="text-xs text-slate-500">Chưa có gói cày thuê nào. Hãy thêm gói ở trên.</div>`
+          : BOOST_SERVICES.map(b => `
+            <div class="flex items-center justify-between gap-2 bg-slate-900 border border-slate-800 px-3 py-2 rounded-xl text-xs">
+              <div>
+                <span class="font-black text-rose-300">[${escapeHtml(b.game)}]</span>
+                <strong class="text-white ml-1">${escapeHtml(b.title)}</strong>
+                <span class="font-mono text-cyan-300 ml-2">${fmtMoney(b.price)}</span>
+                <span class="text-slate-400 ml-1">(${escapeHtml(b.time)})</span>
+              </div>
+              <button type="button" onclick="adminDeleteBoostService('${b.id}')" class="bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white px-2.5 py-1 rounded-lg font-bold">Xóa</button>
+            </div>
+          `).join('');
+      }
 
       accBox.innerHTML = dbAccounts.length === 0
         ? `<div class="text-xs text-slate-500">Chưa có acc nào trong kho.</div>`
@@ -2465,16 +2592,25 @@
     function renderBoostGrid() {
       if (document.getElementById('boost-section-count')) document.getElementById('boost-section-count').textContent = BOOST_SERVICES.length;
       if (document.getElementById('home-boost-count')) document.getElementById('home-boost-count').textContent = BOOST_SERVICES.length;
+      if (document.getElementById('boost-my-orders-badge')) document.getElementById('boost-my-orders-badge').textContent = (state.boostOrders || []).length;
 
-      document.getElementById('boost-grid').innerHTML = BOOST_SERVICES.map(b => `
+      const grid = document.getElementById('boost-grid');
+      if (!grid) return;
+
+      if (BOOST_SERVICES.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-slate-950/70 border border-dashed border-slate-700 rounded-2xl p-8 text-center text-xs text-slate-400">Hiện chưa có gói cày thuê nào. Admin có thể thêm gói mới trong mục <strong>Admin → 4. Thêm Gói Cày Thuê</strong>.</div>`;
+        return;
+      }
+
+      grid.innerHTML = BOOST_SERVICES.map(b => `
         <div class="bg-slate-900/90 border border-slate-800 hover:border-rose-500/50 rounded-2xl p-3 sm:p-4 flex flex-col justify-between space-y-3 transition">
           <div class="space-y-1.5">
             <div class="flex items-center justify-between">
-              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">${b.game}</span>
-              <span class="text-[10px] text-slate-400 font-semibold">${b.time}</span>
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">${escapeHtml(b.game)}</span>
+              <span class="text-[10px] text-slate-400 font-semibold">${escapeHtml(b.time)}</span>
             </div>
-            <h3 class="font-bold text-xs sm:text-sm text-white leading-snug">${b.title}</h3>
-            <p class="text-[11px] text-slate-400 line-clamp-2">${b.desc}</p>
+            <h3 class="font-bold text-xs sm:text-sm text-white leading-snug">${escapeHtml(b.title)}</h3>
+            <p class="text-[11px] text-slate-400 line-clamp-2">${escapeHtml(b.desc)}</p>
           </div>
           <div class="space-y-2 pt-1 border-t border-slate-800">
             <div class="font-mono font-black text-sm sm:text-base text-rose-400">${fmtMoney(b.price)}</div>
@@ -2611,34 +2747,144 @@
       showToast('Đã gia hạn thêm +1 giờ!');
     }
 
+    async function sendBoostOrderToDiscord(order) {
+      try {
+        await fetch(DISCORD_BOOST_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            content: `🔔 **ĐƠN CÀY THUÊ MỚI** — Mã: \`${order.id}\``,
+            embeds: [{
+              title: `${order.game} • ${order.serviceTitle}`,
+              color: 15158332,
+              fields: [
+                { name: 'Người đặt', value: `${order.playerEmail || order.playerUsername || 'Khách'}`, inline: true },
+                { name: 'Giá gói', value: fmtMoney(order.price), inline: true },
+                { name: 'Thời gian Admin duyệt', value: order.adminReviewWindow, inline: false },
+                { name: 'Tài khoản game', value: `\`${order.gameUser}\``, inline: true },
+                { name: 'Mật khẩu game', value: `\`${order.gamePass}\``, inline: true },
+                { name: 'Mã một lần (2FA)', value: `\`${order.otpCode || 'Không có'}\``, inline: true }
+              ],
+              footer: { text: `Trạng thái: ${order.status}` },
+              timestamp: new Date().toISOString()
+            }],
+            components: [{
+              type: 1,
+              components: [{
+                type: 2,
+                style: 3,
+                label: 'Đã hoàn thành đơn',
+                custom_id: `complete_boost_${order.id}`
+              }]
+            }]
+          })
+        });
+      } catch (err) {
+        console.warn('Gửi Discord Webhook cày thuê:', err?.message || err);
+      }
+    }
+
+    function markBoostOrderCompleted(orderId) {
+      const idx = (state.boostOrders || []).findIndex(o => o.id === orderId);
+      if (idx === -1) return;
+      if (state.boostOrders[idx].status === 'Đã hoàn thành đơn') {
+        showToast('Đơn này đã ở trạng thái Đã hoàn thành đơn.');
+        return;
+      }
+      const completedAt = new Date().toLocaleString('vi-VN');
+      state.boostOrders[idx].status = 'Đã hoàn thành đơn';
+      state.boostOrders[idx].completedAt = completedAt;
+      state.history.unshift({
+        time: 'Vừa xong',
+        text: `Đã hoàn thành đơn cày thuê: ${state.boostOrders[idx].serviceTitle} (${orderId})`,
+        amount: '0đ',
+        positive: true
+      });
+      saveState();
+      showToast(`Đơn ${orderId}: Đã hoàn thành đơn!`);
+    }
+
     function openBoostModal(id) {
       const b = BOOST_SERVICES.find(x => x.id === id);
       if (!b) return;
-      document.getElementById('modal-badge').textContent = 'CÀY THUÊ';
+      document.getElementById('modal-badge').textContent = 'ĐẶT CÀY THUÊ';
       document.getElementById('modal-title').textContent = b.title;
       document.getElementById('modal-body').innerHTML = `
         <div class="space-y-2.5">
-          <div><label class="text-[11px] text-slate-400 block mb-1">Tài khoản game:</label><input id="boost-user" type="text" placeholder="Username / Email" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white"></div>
-          <div><label class="text-[11px] text-slate-400 block mb-1">Mật khẩu game:</label><input id="boost-pass" type="text" placeholder="Mật khẩu" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white"></div>
-          <div class="flex justify-between items-center bg-rose-950/40 border border-rose-500/30 px-3 py-2 rounded-xl">
-            <span class="text-slate-300">Phí cày thuê (${b.time}):</span>
-            <strong class="font-mono text-sm text-rose-400">${fmtMoney(b.price)}</strong>
+          <div>
+            <label class="text-[11px] text-slate-400 block mb-1">1. Tài khoản game:</label>
+            <input id="boost-user" type="text" placeholder="Username / Email game" class="w-full bg-slate-950 border border-slate-700 focus:border-rose-400 rounded-xl px-3 py-2 text-xs text-white font-mono outline-none">
+          </div>
+          <div>
+            <label class="text-[11px] text-slate-400 block mb-1">2. Mật khẩu game:</label>
+            <input id="boost-pass" type="text" placeholder="Mật khẩu game" class="w-full bg-slate-950 border border-slate-700 focus:border-rose-400 rounded-xl px-3 py-2 text-xs text-white font-mono outline-none">
+          </div>
+          <div>
+            <label class="text-[11px] text-slate-400 block mb-1">3. Mã một lần (nếu có):</label>
+            <input id="boost-otp" type="text" placeholder="Mã 2FA / Mã một lần (bỏ trống nếu không có)" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-amber-200 font-mono outline-none">
+          </div>
+          <div class="bg-rose-950/40 border border-rose-500/30 px-3 py-2.5 rounded-xl space-y-1">
+            <div class="flex justify-between items-center">
+              <span class="text-slate-300">Phí cày thuê (${escapeHtml(b.time)}):</span>
+              <strong class="font-mono text-sm text-rose-400">${fmtMoney(b.price)}</strong>
+            </div>
+            <div class="text-[11px] text-amber-300 font-semibold">
+              Thời gian admin duyệt dự kiến: 5 - 15 phút sau khi đặt
+            </div>
           </div>
         </div>
       `;
       const btn = document.getElementById('modal-confirm-btn');
       btn.className = 'bg-rose-600 hover:bg-rose-500 text-white font-black py-2.5 rounded-xl text-xs shadow-lg';
       btn.textContent = 'Đặt Đơn Ngay';
-      btn.onclick = () => {
+      btn.onclick = async () => {
         const u = document.getElementById('boost-user').value.trim();
         const p = document.getElementById('boost-pass').value.trim();
-        if (!u || !p) { showToast('Nhập tài khoản và mật khẩu cần cày!'); return; }
+        const otp = document.getElementById('boost-otp').value.trim();
+        if (!u || !p) { showToast('Nhập đầy đủ Tài khoản và Mật khẩu game!'); return; }
         if (state.balance < b.price) { closeModal(); showToast('Số dư không đủ!'); switchSection('topup'); return; }
+
+        const now = Date.now();
+        const reviewStart = new Date(now + 5 * 60000).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+        const reviewEnd = new Date(now + 15 * 60000).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+        const adminReviewWindow = `5 - 15 phút (khoảng ${reviewStart} - ${reviewEnd})`;
+
+        const order = {
+          id: 'BOOST-' + Date.now(),
+          game: b.game,
+          serviceTitle: b.title,
+          price: b.price,
+          estimatedDuration: b.time,
+          adminReviewWindow,
+          gameUser: u,
+          gamePass: p,
+          otpCode: otp,
+          playerEmail: currentUser?.email || '',
+          playerUsername: state.username,
+          createdAt: new Date(now).toLocaleString('vi-VN'),
+          status: 'Chờ admin duyệt',
+          completedAt: ''
+        };
+
         state.balance -= b.price;
-        state.history.unshift({ time: 'Vừa xong', text: `Cày thuê [${b.game}]: ${b.title} (${u})`, amount: '-' + fmtMoney(b.price), positive: false, isBoost: true });
+        state.boostOrders = Array.isArray(state.boostOrders) ? state.boostOrders : [];
+        state.boostOrders.unshift(order);
+        state.history.unshift({
+          time: 'Vừa xong',
+          text: `Cày thuê [${b.game}]: ${b.title} (${u}) • Admin duyệt: ${adminReviewWindow}`,
+          amount: '-' + fmtMoney(b.price),
+          positive: false,
+          isBoost: true
+        });
+
         saveState();
         logTransactionSupabase('boost_order', -b.price, `Cày thuê [${b.game}]: ${b.title}`);
-        closeModal(); showToast('Đã gửi đơn cày thuê!'); switchSection('profile');
+        await sendBoostOrderToDiscord(order);
+
+        closeModal();
+        alert(`Đã đặt đơn ${order.id}!\nThời gian admin duyệt: ${adminReviewWindow}\nĐơn đã gửi qua Discord và lưu trong Tài khoản của bạn.`);
+        showToast(`Đã đặt đơn • Admin duyệt: ${adminReviewWindow}`);
+        switchSection('profile');
       };
       document.getElementById('action-modal').classList.remove('hidden');
     }
@@ -2732,6 +2978,9 @@
       document.getElementById('home-free-spins').textContent = state.hiddenFreeSpins;
       document.getElementById('home-wheel-spins').textContent = state.freeSpins;
       document.getElementById('home-rent-count').textContent = getRentAccounts().length;
+      document.getElementById('home-boost-count').textContent = BOOST_SERVICES.length;
+      if (document.getElementById('boost-section-count')) document.getElementById('boost-section-count').textContent = BOOST_SERVICES.length;
+      if (document.getElementById('boost-my-orders-badge')) document.getElementById('boost-my-orders-badge').textContent = (state.boostOrders || []).length;
       if (document.getElementById('free-pool-count')) document.getElementById('free-pool-count').textContent = freePoolCount;
       if (document.getElementById('free-locked-pool-count')) document.getElementById('free-locked-pool-count').textContent = freePoolCount;
 
@@ -2809,13 +3058,44 @@
         freeGrid.classList.add('hidden');
       }
 
+      const boostOrders = Array.isArray(state.boostOrders) ? state.boostOrders : [];
+      if (document.getElementById('profile-boost-orders-count')) {
+        document.getElementById('profile-boost-orders-count').textContent = boostOrders.length;
+      }
+      const boostOrdersEl = document.getElementById('boost-orders-list');
+      if (boostOrdersEl) {
+        boostOrdersEl.innerHTML = boostOrders.length === 0
+          ? `<div class="col-span-full text-center py-4 text-xs text-slate-500">Chưa có đơn cày thuê nào.</div>`
+          : boostOrders.map(o => {
+            const isDone = o.status === 'Đã hoàn thành đơn';
+            return `
+              <div class="bg-slate-900 border ${isDone ? 'border-emerald-500/40' : 'border-rose-500/30'} rounded-xl p-3.5 space-y-2 text-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-[11px] text-slate-400">${escapeHtml(o.id)} • ${escapeHtml(o.game)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${isDone ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${escapeHtml(o.status)}</span>
+                </div>
+                <div class="font-bold text-sm text-white">${escapeHtml(o.serviceTitle)}</div>
+                <div class="text-[11px] text-amber-300">Thời gian admin duyệt: <strong>${escapeHtml(o.adminReviewWindow || '5 - 15 phút')}</strong></div>
+                <div class="bg-slate-950 border border-slate-800 rounded-lg p-2 font-mono text-[11px] space-y-0.5 text-slate-300">
+                  <div>TK: <strong class="text-white">${escapeHtml(o.gameUser)}</strong> • MK: <strong class="text-cyan-300">${escapeHtml(o.gamePass)}</strong></div>
+                  <div>Mã một lần: <strong class="text-amber-300">${escapeHtml(o.otpCode || 'Không có')}</strong></div>
+                </div>
+                ${isDone
+                  ? `<div class="text-[11px] font-bold text-emerald-400">✓ Đã hoàn thành đơn (${escapeHtml(o.completedAt || 'Xong')})</div>`
+                  : `<button type="button" onclick="markBoostOrderCompleted('${o.id}')" class="w-full bg-emerald-600/25 hover:bg-emerald-600 border border-emerald-500/40 text-emerald-200 hover:text-white py-1.5 rounded-lg text-xs font-bold transition">Xác nhận: Đã hoàn thành đơn</button>`
+                }
+              </div>
+            `;
+          }).join('');
+      }
+
       const activeRentals = state.inventory.filter(i => i.kind === 'RENT' && i.expiresAt > Date.now());
       document.getElementById('owned-count').textContent = state.inventory.length;
       document.getElementById('rent-tab-count').textContent = activeRentals.length;
       document.getElementById('stat-bought').textContent = state.inventory.filter(i => i.kind !== 'RENT').length;
       document.getElementById('stat-rented').textContent = activeRentals.length;
       document.getElementById('stat-vouchers').textContent = state.vouchers.length;
-      document.getElementById('stat-boosts').textContent = state.history.filter(h => h.isBoost).length;
+      document.getElementById('stat-boosts').textContent = boostOrders.length;
 
       const invEl = document.getElementById('inventory-list');
       invEl.innerHTML = state.inventory.length === 0
