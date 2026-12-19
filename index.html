@@ -2984,7 +2984,13 @@
           isBoost: true
         });
 
-        saveState();
+        isSyncingCloud = true;
+        try {
+          await pushAccountDataToSupabase();
+        } finally {
+          isSyncingCloud = false;
+        }
+        updateUI();
         await sendBoostOrderToDiscord(order);
 
         closeModal();
