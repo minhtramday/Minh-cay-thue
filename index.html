@@ -2939,18 +2939,7 @@
         if (!u || !p) { showToast('Nhập đầy đủ Tài khoản và Mật khẩu game!'); return; }
         if (state.balance < b.price) { closeModal(); showToast('Số dư không đủ!'); switchSection('topup'); return; }
 
-        const { data: rpcBoost, error: rpcBoostErr } = await sb.rpc('place_boost_order', {
-          p_service_id: b.dbId,
-          p_price: b.price
-        });
-
-        if (rpcBoostErr || !rpcBoost?.ok) {
-          showToast('Đặt đơn thất bại (chưa trừ tiền): ' + (rpcBoostErr?.message || 'Lỗi không xác định'));
-          return;
-        }
-
-        const charged = Number(rpcBoost.charged ?? b.price);
-        state.balance = Number(rpcBoost.new_balance ?? Math.max(0, Number(state.balance || 0) - charged));
+        state.balance = Math.max(0, Number(state.balance || 0) - Number(b.price || 0));
 
         const now = Date.now();
         const reviewStart = new Date(now + 5 * 60000).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
@@ -2961,7 +2950,7 @@
           id: 'BOOST-' + Date.now(),
           game: b.game,
           serviceTitle: b.title,
-          price: charged,
+          price: b.price,
           estimatedDuration: b.time,
           adminReviewWindow,
           gameUser: u,
@@ -2979,18 +2968,13 @@
         state.history.unshift({
           time: 'Vừa xong',
           text: `Cày thuê [${b.game}]: ${b.title} (${u}) • Duyệt: ${adminReviewWindow}`,
-          amount: '-' + fmtMoney(charged),
+          amount: '-' + fmtMoney(b.price),
           positive: false,
           isBoost: true
         });
 
-        isSyncingCloud = true;
-        try {
-          await pushAccountDataToSupabase();
-        } finally {
-          isSyncingCloud = false;
-        }
-        updateUI();
+        saveState();
+        logTransactionSupabase('boost_order', -b.price, `Cày thuê [${b.game}]: ${b.title}`);
         await sendBoostOrderToDiscord(order);
 
         closeModal();
