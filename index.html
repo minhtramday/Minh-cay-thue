@@ -86,7 +86,7 @@
         <button id="nav-admin-pc" onclick="switchSection('admin')" data-nav="admin" class="hidden tab-btn px-2.5 py-1.5 rounded-lg text-xs font-black text-amber-300 bg-amber-500/15 border border-amber-500/40 hover:text-white transition">Admin</button>
       </nav>
 
-      <!-- Ví, Admin (chỉ hiện cho Admin) & Tài khoản -->
+      <!-- Ví, Admin & Tài khoản -->
       <div class="flex items-center gap-1.5 sm:gap-2">
         <button onclick="switchSection('topup')" class="flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 px-2.5 py-1.5 rounded-xl transition">
           <div class="text-left">
@@ -138,7 +138,7 @@
     <div id="user-inbox-box" class="hidden rounded-2xl border border-cyan-500/40 bg-cyan-950/30 p-3.5 space-y-2">
       <div class="flex items-center justify-between gap-2">
         <span class="text-xs font-black text-cyan-300 flex items-center gap-1.5">
-          <i data-lucide="bell-ring" class="w-4 h-4"></i> Thông Báo Từ Admin Gửi Tới Tài Khoản
+          <i data-lucide="bell-ring" class="w-4 h-4"></i> Thông Báo Tài Khoản
         </span>
         <button type="button" onclick="clearUserInboxNotices()" class="text-[11px] text-slate-300 hover:text-white bg-slate-900/80 border border-slate-700 px-2.5 py-0.5 rounded-lg font-bold">
           Đã đọc / Xóa
@@ -160,7 +160,7 @@
       <div class="relative">
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
           <input id="admin-slash-input" type="text" autocomplete="off" oninput="updateSlashSuggestions()" onfocus="updateSlashSuggestions()" placeholder="Nhập / để chọn lệnh (VD: /Ban@..., /Ban@...(Số)day, /unban @..., /thongbao: ...)" class="flex-1 bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2 text-xs font-mono text-white outline-none">
-          <input id="admin-ban-reason-input" type="text" placeholder="Lý do ban vĩnh viễn / tạm thời (hiện cho người bị ban)..." class="sm:w-72 bg-slate-950 border border-amber-500/40 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-white outline-none">
+          <input id="admin-ban-reason-input" type="text" placeholder="Lý do ban vĩnh viễn / tạm thời..." class="sm:w-72 bg-slate-950 border border-amber-500/40 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-white outline-none">
           <button type="button" onclick="handleAdminSlashCommand()" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black px-4 py-2 rounded-xl text-xs shrink-0 transition">
             Gửi Lệnh
           </button>
@@ -181,7 +181,7 @@
           </button>
           <button type="button" onclick="applySlashTemplate('/thongbao: ')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-800/90 flex items-center justify-between text-xs font-mono">
             <span class="text-cyan-300 font-bold">/thongbao: nội dung</span>
-            <span class="text-[11px] text-slate-400 font-sans">Băng rôn 1 giờ cho mọi người</span>
+            <span class="text-[11px] text-slate-400 font-sans">Băng rôn 1 giờ</span>
           </button>
         </div>
       </div>
@@ -196,11 +196,11 @@
         </span>
         <div>
           <div class="text-xs font-black text-white leading-none">Nhập Mã Code</div>
-          <div class="text-[10px] text-slate-400 mt-0.5">Nhận Voucher • Lượt quay hên xui • Money</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">Voucher • Lượt quay • Money</div>
         </div>
       </div>
       <div class="flex-1 flex items-center gap-2">
-        <input id="global-gift-code" type="text" placeholder="Nhập mã code (VD: VOUCHER20, MINHCAYTHUE, MONEY20K, ADMINFREE)" class="flex-1 bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs font-mono text-white outline-none uppercase">
+        <input id="global-gift-code" type="text" placeholder="Nhập mã code..." class="flex-1 bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs font-mono text-white outline-none uppercase">
         <button type="button" onclick="redeemUniversalCode()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black px-4 py-2 rounded-xl text-xs shrink-0 transition">
           Nhận Quà
         </button>
@@ -218,7 +218,7 @@
             <span class="text-[11px] sm:text-xs font-mono font-bold bg-slate-950/80 border border-indigo-500/30 text-indigo-300 px-2 py-0.5 rounded-lg">Kho: <span id="home-owned-count">0</span></span>
           </div>
           <div class="text-base sm:text-2xl font-black text-white">Tài khoản</div>
-          <p class="text-[11px] sm:text-sm text-indigo-200/80 mt-1 line-clamp-2">Đăng nhập, quản lý ví & kho acc đã nhận.</p>
+          <p class="text-[11px] sm:text-sm text-indigo-200/80 mt-1 line-clamp-2">Quản lý ví, đơn hàng & kho tài khoản.</p>
           <div class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-indigo-300">Mở →</div>
         </button>
 
@@ -230,7 +230,7 @@
             <span class="text-[11px] sm:text-xs font-mono font-bold bg-slate-950/80 border border-cyan-500/30 text-cyan-300 px-2 py-0.5 rounded-lg">Acc: <span id="home-buy-count">0</span></span>
           </div>
           <div class="text-base sm:text-2xl font-black text-white">Mua acc</div>
-          <p class="text-[11px] sm:text-sm text-cyan-200/80 mt-1 line-clamp-2">Acc trắng thông tin, ai nhanh tay người đó có.</p>
+          <p class="text-[11px] sm:text-sm text-cyan-200/80 mt-1 line-clamp-2">Acc trắng thông tin, giao nhanh.</p>
           <div class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-cyan-300">Mở →</div>
         </button>
 
@@ -239,10 +239,10 @@
             <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center group-hover:scale-105 transition">
               <i data-lucide="gift" class="w-5 h-5 sm:w-6 sm:h-6"></i>
             </div>
-            <span class="text-[11px] sm:text-xs font-mono font-bold bg-slate-950/80 border border-emerald-500/30 text-emerald-300 px-2 py-0.5 rounded-lg">Kho acc: <span id="home-free-pool-count">0</span> • Lượt: <span id="home-free-spins">0</span></span>
+            <span class="text-[11px] sm:text-xs font-mono font-bold bg-slate-950/80 border border-emerald-500/30 text-emerald-300 px-2 py-0.5 rounded-lg">Acc: <span id="home-free-pool-count">0</span> • Lượt: <span id="home-free-spins">0</span></span>
           </div>
           <div class="text-base sm:text-2xl font-black text-white">Free acc</div>
-          <p class="text-[11px] sm:text-sm text-emerald-200/80 mt-1 line-clamp-2">Quay random acc free ẩn, trúng là khóa kho ngay.</p>
+          <p class="text-[11px] sm:text-sm text-emerald-200/80 mt-1 line-clamp-2">Quay nhận acc miễn phí theo lượt.</p>
           <div class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-emerald-300">Mở →</div>
         </button>
 
@@ -254,7 +254,7 @@
             <span class="text-[11px] sm:text-xs font-mono font-bold bg-slate-950/80 border border-amber-500/30 text-amber-300 px-2 py-0.5 rounded-lg">Lượt: <span id="home-wheel-spins">0</span></span>
           </div>
           <div class="text-base sm:text-2xl font-black text-white">Vòng quay voucher</div>
-          <p class="text-[11px] sm:text-sm text-amber-200/80 mt-1 line-clamp-2">Nhập code hên xui nhận lượt quay voucher tới 50%.</p>
+          <p class="text-[11px] sm:text-sm text-amber-200/80 mt-1 line-clamp-2">Quay voucher giảm giá tới 50%.</p>
           <div class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-amber-300">Mở →</div>
         </button>
 
@@ -266,7 +266,7 @@
             <span class="text-[11px] sm:text-xs font-mono font-bold bg-slate-950/80 border border-purple-500/30 text-purple-300 px-2 py-0.5 rounded-lg">Acc: <span id="home-rent-count">0</span></span>
           </div>
           <div class="text-base sm:text-2xl font-black text-white">Thuê acc</div>
-          <p class="text-[11px] sm:text-sm text-purple-200/80 mt-1 line-clamp-2">Thuê acc theo giờ, cấp ngay thông tin & đếm giờ.</p>
+          <p class="text-[11px] sm:text-sm text-purple-200/80 mt-1 line-clamp-2">Thuê acc theo giờ, cấp thông tin ngay.</p>
           <div class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-purple-300">Mở →</div>
         </button>
 
@@ -278,7 +278,7 @@
             <span class="text-[11px] sm:text-xs font-mono font-bold bg-slate-950/80 border border-rose-500/30 text-rose-300 px-2 py-0.5 rounded-lg">Gói: <span id="home-boost-count">0</span></span>
           </div>
           <div class="text-base sm:text-2xl font-black text-white">Cày thuê</div>
-          <p class="text-[11px] sm:text-sm text-rose-200/80 mt-1 line-clamp-2">Đặt đơn cày thuê, gửi Discord & theo dõi hoàn thành.</p>
+          <p class="text-[11px] sm:text-sm text-rose-200/80 mt-1 line-clamp-2">Đặt gói cày thuê & theo dõi tiến độ.</p>
           <div class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-rose-300">Mở →</div>
         </button>
 
@@ -438,7 +438,7 @@
               Đang có: <span id="buy-section-count">0</span> acc
             </span>
           </div>
-          <p class="text-xs text-slate-400 mt-0.5">Giao tự động 100% sau khi thanh toán • Acc đã bán sẽ tự ẩn khỏi kho</p>
+          <p class="text-xs text-slate-400 mt-0.5">Giao tự động sau khi thanh toán</p>
         </div>
         <div class="grid grid-cols-2 gap-2">
           <select id="buy-game-filter" onchange="renderBuyGrid()" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white outline-none focus:border-cyan-400">
@@ -468,32 +468,32 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">FREE ACC • QUAY RANDOM ẨN</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">FREE ACC</span>
               <span class="px-2.5 py-0.5 rounded-full bg-slate-950/80 border border-emerald-500/30 text-emerald-300 text-[11px] font-mono font-bold">
-                Kho acc hiện có: <span id="free-pool-count">0</span> acc
+                Đang có: <span id="free-pool-count">0</span> acc
               </span>
             </div>
-            <h2 class="text-lg sm:text-2xl font-black text-white mt-1.5">Quay Random Acc Free Ẩn</h2>
-            <p class="text-xs text-slate-300 mt-1">Mỗi acc free chỉ thuộc về 1 người — quay trúng xong acc sẽ rời kho ngay.</p>
+            <h2 class="text-lg sm:text-2xl font-black text-white mt-1.5">Nhận Acc Miễn Phí</h2>
+            <p class="text-xs text-slate-300 mt-1">Sử dụng lượt quay để nhận tài khoản miễn phí.</p>
           </div>
           <div class="bg-slate-950/80 border border-emerald-500/40 px-4 py-2.5 rounded-xl text-center shrink-0">
-            <div class="text-[10px] text-slate-400">Lượt quay random ẩn</div>
+            <div class="text-[10px] text-slate-400">Lượt quay hiện có</div>
             <div class="font-mono font-black text-lg text-emerald-400" id="hidden-free-spins">0</div>
           </div>
         </div>
 
         <div id="hidden-random-box" class="bg-slate-950/90 border border-dashed border-emerald-500/40 rounded-2xl p-4 sm:p-5 text-center space-y-3">
-          <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Khu Vực Quay Random Acc Free Ẩn</div>
-          <p id="hidden-random-status" class="text-xs sm:text-sm text-amber-300 font-semibold">🔒 Chưa có lượt quay random ẩn. Hãy nhập mã code ở ô trên cùng!</p>
+          <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Khu Vực Quay Acc Free</div>
+          <p id="hidden-random-status" class="text-xs sm:text-sm text-amber-300 font-semibold">Chưa có lượt quay. Hãy nhập mã code ở ô trên cùng!</p>
           <button id="btn-roll-hidden-free" onclick="rollHiddenFreeAcc()" disabled class="bg-slate-800 text-slate-500 cursor-not-allowed font-black py-2.5 px-6 rounded-xl text-xs sm:text-sm inline-flex items-center gap-2 transition">
-            <i data-lucide="shuffle" class="w-4 h-4"></i> Quay Random Acc Free Ngay
+            <i data-lucide="shuffle" class="w-4 h-4"></i> Quay Ngay
           </button>
           <div id="rolled-free-result" class="hidden max-w-md mx-auto bg-emerald-950/50 border border-emerald-500/40 rounded-xl p-3.5 text-left text-xs space-y-1.5"></div>
         </div>
       </div>
 
       <div id="free-locked-notice" class="bg-cardbg border border-slate-800 rounded-2xl p-6 text-center text-xs text-slate-400">
-        Danh sách Acc Free được ẩn mặc định (<span id="free-locked-pool-count" class="font-mono text-emerald-400 font-bold">0</span> acc đang chờ). Nhập mã code để mở lượt quay random!
+        Đang có <span id="free-locked-pool-count" class="font-mono text-emerald-400 font-bold">0</span> tài khoản miễn phí. Nhập mã code để mở lượt quay!
       </div>
       <div id="free-grid" class="hidden grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4"></div>
     </section>
@@ -516,16 +516,16 @@
 
         <div class="lg:col-span-6 space-y-4">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> VÒNG QUAY VOUCHER • MẶC ĐỊNH 0 LƯỢT
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> VÒNG QUAY VOUCHER
           </div>
-          <h2 class="text-xl sm:text-2xl font-black text-white">Vòng Quay Voucher (Voucher Càng Cao Tỉ Lệ Càng Thấp)</h2>
+          <h2 class="text-xl sm:text-2xl font-black text-white">Vòng Quay Voucher</h2>
           <p class="text-xs sm:text-sm text-slate-300">
-            Mặc định không có lượt quay. Lượt quay hiện có: <span id="wheel-spins-left" class="font-mono font-black text-amber-400 text-base">0</span>. Nhập code để hên xui có hoặc không có lượt!
+            Lượt quay hiện có: <span id="wheel-spins-left" class="font-mono font-black text-amber-400 text-base">0</span>. Nhập mã code để nhận lượt quay.
           </p>
 
           <div class="bg-slate-950/90 border border-amber-500/30 rounded-xl p-3.5 space-y-2.5">
             <label for="wheel-lucky-code" class="block text-xs font-bold text-amber-300">
-              Nhập Code Hên Xui (VD: MINHCAYTHUE, LUCKY2026)
+              Nhập Mã Code
             </label>
             <div class="flex gap-2">
               <input id="wheel-lucky-code" type="text" placeholder="Nhập code..." class="flex-1 bg-slate-900 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs font-mono text-white outline-none uppercase">
@@ -537,7 +537,7 @@
 
           <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
             <div class="text-xs font-bold text-slate-300 mb-1">Kết quả / Thông báo:</div>
-            <div id="wheel-log" class="text-xs text-amber-300 font-semibold">Đang có 0 lượt quay. Nhập code để hên xui nhận lượt!</div>
+            <div id="wheel-log" class="text-xs text-amber-300 font-semibold">Đang có 0 lượt quay.</div>
           </div>
         </div>
       </div>
@@ -558,7 +558,7 @@
               Đang có: <span id="rent-section-count">0</span> acc
             </span>
           </div>
-          <p class="text-xs text-slate-300 mt-0.5">Cấp ngay Tài khoản + Mật khẩu + Cookie Roblox • Đếm ngược thời gian thực</p>
+          <p class="text-xs text-slate-300 mt-0.5">Cấp thông tin ngay khi thuê • Đếm ngược thời gian thực</p>
         </div>
         <div class="grid grid-cols-2 gap-2">
           <select id="rent-game-filter" onchange="renderRentGrid()" class="bg-slate-900 border border-purple-500/40 rounded-xl px-3 py-2 text-xs font-bold text-white outline-none">
@@ -587,7 +587,7 @@
             <h2 class="text-lg font-black text-white flex items-center gap-2">
               <i data-lucide="swords" class="w-5 h-5 text-rose-400"></i> Dịch Vụ Cày Thuê
             </h2>
-            <p class="text-xs text-slate-400">Đặt đơn gửi Discord • Hiện thời gian admin duyệt • Theo dõi hoàn thành tại Tài khoản</p>
+            <p class="text-xs text-slate-400">Đặt gói nhanh • Theo dõi trạng thái tại Tài khoản</p>
           </div>
           <div class="flex items-center gap-2">
             <button type="button" onclick="switchSection('profile')" class="bg-slate-900 hover:bg-slate-800 border border-rose-500/40 text-rose-300 px-3 py-1 rounded-full text-xs font-bold">
@@ -613,10 +613,10 @@
             <h2 class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
               <i data-lucide="wallet" class="w-5 h-5 text-cyan-400"></i> Nạp Tiền Vào Ví
             </h2>
-            <p class="text-xs text-slate-400">Chọn 1 trong 2 cách nạp bên dưới để hiển thị form tương ứng</p>
+            <p class="text-xs text-slate-400">Chọn 1 trong 2 cách nạp bên dưới</p>
           </div>
           <a href="https://discord.gg/YmrYuvKDj" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-indigo-600/20 hover:bg-indigo-600/35 border border-indigo-500/40 text-indigo-200 px-3 py-1.5 rounded-xl text-xs font-bold transition">
-            <i data-lucide="message-square" class="w-3.5 h-3.5"></i> Hỗ trợ Discord: discord.gg/YmrYuvKDj
+            <i data-lucide="message-square" class="w-3.5 h-3.5"></i> Hỗ trợ: discord.gg/YmrYuvKDj
           </a>
         </div>
 
@@ -626,7 +626,7 @@
               <span class="text-xs sm:text-sm font-black text-cyan-300">Cách 1: Ngân Hàng / QR</span>
               <i data-lucide="landmark" class="w-4 h-4 text-cyan-400"></i>
             </div>
-            <p class="text-[11px] text-slate-300 mt-1">Chọn số tiền → hiện mã → quét QR / ghi Gmail + mã</p>
+            <p class="text-[11px] text-slate-300 mt-1">Chọn số tiền → quét QR / ghi Gmail + mã</p>
           </button>
 
           <button id="btn-choose-method-2" type="button" onclick="selectTopupMethod('card')" class="p-3.5 rounded-2xl border border-slate-700 bg-slate-900/80 hover:border-purple-500/60 text-left transition">
@@ -642,7 +642,7 @@
         <div id="topup-panel-bank" class="bg-slate-950/80 border border-cyan-500/30 rounded-2xl p-4 sm:p-5 space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-sm sm:text-base font-black text-cyan-300">Cách 1: Nạp Qua Ngân Hàng (VCB)</h3>
-            <span class="text-[11px] bg-cyan-500/15 text-cyan-300 px-2.5 py-1 rounded-lg font-bold">Admin đọc nội dung & cộng thủ công</span>
+            <span class="text-[11px] bg-cyan-500/15 text-cyan-300 px-2.5 py-1 rounded-lg font-bold">Chuyển khoản đúng nội dung</span>
           </div>
 
           <div>
@@ -696,21 +696,21 @@
               <div id="bank-note-for-bank" class="font-mono text-sm sm:text-base font-bold text-white break-all">gmail@gmail.com Nap50k</div>
               <div class="text-[11px] text-slate-400 pt-2 border-t border-slate-800/80 space-y-1">
                 <div>Ngân hàng: <strong class="text-emerald-300">VCB</strong> • STK: <strong class="font-mono text-cyan-300">1063953042</strong> • Chủ TK: <strong class="text-white">TRAN TIEN MINH</strong></div>
-                <div>Số tiền: <strong id="bank-summary-amt" class="font-mono text-cyan-400">50.000đ</strong> • Admin đọc nội dung chuyển khoản và nạp thủ công vào Gmail của bạn.</div>
+                <div>Số tiền: <strong id="bank-summary-amt" class="font-mono text-cyan-400">50.000đ</strong></div>
               </div>
             </div>
           </div>
 
           <div class="rounded-xl border border-amber-500/40 bg-amber-950/35 p-3 text-xs leading-relaxed text-amber-200">
             <strong class="font-semibold text-amber-300">⚠️ Miễn trừ trách nhiệm:</strong>
-            Khi chuyển khoản, Admin sẽ đọc nội dung chuyển khoản và cộng tiền thủ công. Nếu bạn chuyển tiền nhầm tài khoản/nội dung hoặc nhập <strong>Gmail chưa tồn tại trên hệ thống</strong>, hệ thống sẽ cảnh báo không thể nạp tiền vào Gmail đó và <strong>không chịu trách nhiệm</strong> với các trường hợp chuyển nhầm hoặc sai thông tin.
+            Vui lòng ghi đúng nội dung chuyển khoản và Gmail đã đăng ký. Không chịu trách nhiệm nếu chuyển sai thông tin hoặc nhập Gmail chưa tồn tại trên hệ thống.
           </div>
         </div>
 
         <div id="topup-panel-card" class="hidden bg-slate-950/80 border border-purple-500/30 rounded-2xl p-4 sm:p-5 space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-sm sm:text-base font-black text-purple-300">Cách 2: Nạp Card</h3>
-            <span class="text-[11px] bg-purple-500/15 text-purple-300 px-2.5 py-1 rounded-lg font-bold">Seri + Mã thẻ • Edge Function Tsr-card</span>
+            <span class="text-[11px] bg-purple-500/15 text-purple-300 px-2.5 py-1 rounded-lg font-bold">Seri + Mã thẻ</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -987,12 +987,12 @@
     </div>
   </div>
 
-  <!-- MODAL THÔNG BÁO ADMIN KHI F5 (BỊ BAN THÌ TẮT XONG ĐĂNG XUẤT) -->
+  <!-- MODAL THÔNG BÁO (CHỈ HIỆN 1 LẦN CHO MỖI THÔNG BÁO MỚI) -->
   <div id="admin-notice-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-3">
     <div class="bg-slate-900 border border-amber-500/50 rounded-2xl max-w-md w-full p-4 sm:p-5 space-y-4 shadow-2xl">
       <div class="flex items-start justify-between gap-2">
         <div>
-          <span id="adm-notice-badge" class="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">THÔNG BÁO TỪ ADMIN</span>
+          <span id="adm-notice-badge" class="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">THÔNG BÁO</span>
           <h3 id="adm-notice-title" class="text-base sm:text-lg font-black text-white mt-1">Thông báo tài khoản</h3>
         </div>
         <button type="button" onclick="dismissAdminNoticeModal()" class="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white">
@@ -1054,15 +1054,20 @@
     let adminUserEmailMap = {};
     let activeAnnouncement = { text: '', expiresAt: 0 };
     let pendingBanLogoutAfterClose = false;
+    let activeModalNoticeId = null;
+
+    // Khóa chống bấm đúp khi trừ tiền và chống lặp modal thông báo trừ tiền
+    const deductInFlightIds = new Set();
+    const shownModalNoticeIds = new Set();
 
     const LUCKY_WHEEL_SPIN_RATES = {
       'MINHCAYTHUE': [
-        { spins: 0, w: 40, label: '0 lượt (hên xui không có lượt)' },
+        { spins: 0, w: 40, label: '0 lượt' },
         { spins: 1, w: 45, label: '+1 lượt Vòng quay' },
         { spins: 2, w: 15, label: '+2 lượt Vòng quay' }
       ],
       'LUCKY2026': [
-        { spins: 0, w: 35, label: '0 lượt (hên xui không có lượt)' },
+        { spins: 0, w: 35, label: '0 lượt' },
         { spins: 1, w: 45, label: '+1 lượt Vòng quay' },
         { spins: 2, w: 20, label: '+2 lượt Vòng quay' }
       ]
@@ -1084,7 +1089,6 @@
 
     const DEFAULT_ACC_IMG = 'https://images.unsplash.com/photo-1614680376593-902f74cf0d41?w=500&q=80';
 
-    // Đã xóa sẵn các gói mẫu để bạn tự thêm trong mục Admin
     let BOOST_SERVICES = [];
 
     const WHEEL_PRIZES = [
@@ -1118,8 +1122,13 @@
       inputEl.value = formatDotNumber(inputEl.value);
     }
 
-    function openAdminNoticeModal({ badge = 'THÔNG BÁO TỪ ADMIN', title, htmlBody, logoutAfterClose = false }) {
+    function openAdminNoticeModal({ badge = 'THÔNG BÁO', title, htmlBody, logoutAfterClose = false, noticeId = null }) {
+      if (!logoutAfterClose && noticeId) {
+        if (shownModalNoticeIds.has(noticeId)) return;
+        shownModalNoticeIds.add(noticeId);
+      }
       pendingBanLogoutAfterClose = Boolean(logoutAfterClose);
+      activeModalNoticeId = noticeId;
       document.getElementById('adm-notice-badge').textContent = badge;
       document.getElementById('adm-notice-title').textContent = title;
       document.getElementById('adm-notice-body').innerHTML = htmlBody;
@@ -1128,6 +1137,18 @@
 
     async function dismissAdminNoticeModal() {
       document.getElementById('admin-notice-modal').classList.add('hidden');
+      const closingId = activeModalNoticeId;
+      activeModalNoticeId = null;
+
+      if (closingId && Array.isArray(state.inboxNotices)) {
+        const idx = state.inboxNotices.findIndex(n => n.id === closingId);
+        if (idx !== -1) {
+          state.inboxNotices.splice(idx, 1);
+          saveState();
+          renderUserInboxNotices();
+        }
+      }
+
       if (pendingBanLogoutAfterClose) {
         pendingBanLogoutAfterClose = false;
         await sb.auth.signOut();
@@ -1135,7 +1156,7 @@
         state = makeDefaultState();
         switchSection('home');
         updateUI();
-        showToast('Tài khoản bị ban đã được đăng xuất.');
+        showToast('Tài khoản đã được đăng xuất.');
       }
     }
 
@@ -1203,6 +1224,29 @@
       renderAnnouncementBanner();
     }
 
+    async function loadPublicBoostServices() {
+      try {
+        const { data } = await sb
+          .from('profiles')
+          .select('user_data')
+          .not('user_data->customBoostServices', 'is', null)
+          .limit(5);
+
+        if (Array.isArray(data)) {
+          for (const row of data) {
+            const list = row?.user_data?.customBoostServices;
+            if (Array.isArray(list) && list.length > 0) {
+              BOOST_SERVICES = list;
+              renderBoostGrid();
+              renderAdminPanel();
+              updateUI();
+              return;
+            }
+          }
+        }
+      } catch (_) {}
+    }
+
     function updateSlashSuggestions() {
       const input = document.getElementById('admin-slash-input');
       const dd = document.getElementById('slash-autocomplete-dropdown');
@@ -1243,13 +1287,15 @@
       ) || null;
     }
 
-    async function appendNoticeToTargetUser(targetUserId, title, detail) {
-      if (!targetUserId) return;
+    async function appendNoticeToTargetUser(targetUserId, title, detail, kind = 'notice') {
+      if (!targetUserId) return null;
       const { data: prof } = await sb.from('profiles').select('user_data').eq('id', targetUserId).maybeSingle();
       const prevData = (prof?.user_data && typeof prof.user_data === 'object') ? prof.user_data : {};
       const prevNotices = Array.isArray(prevData.inboxNotices) ? prevData.inboxNotices : [];
+      const noticeId = 'NTC-' + Date.now() + '-' + Math.floor(1000 + Math.random() * 9000);
       const nextNotice = {
-        id: 'NTC-' + Date.now() + '-' + Math.floor(Math.random() * 999),
+        id: noticeId,
+        kind,
         time: new Date().toLocaleString('vi-VN'),
         title,
         detail
@@ -1260,6 +1306,7 @@
           inboxNotices: [nextNotice, ...prevNotices].slice(0, 20)
         }
       }).eq('id', targetUserId);
+      return nextNotice;
     }
 
     async function handleAdminSlashCommand() {
@@ -1386,10 +1433,10 @@
 
       openAdminNoticeModal({
         badge: 'TÀI KHOẢN BỊ BAN',
-        title: 'Tài khoản của bạn đã bị khóa bởi Admin',
+        title: 'Tài khoản của bạn đã bị khóa',
         htmlBody: `
           <div class="text-rose-300 font-bold">Lý do: ${escapeHtml(baseReason + timeText)}</div>
-          <div class="text-amber-200">Vui lòng liên hệ Discord <a href="${DISCORD_SUPPORT_URL}" target="_blank" rel="noopener noreferrer" class="underline font-bold text-cyan-300">${DISCORD_SUPPORT_HANDLE}</a> để được hỗ trợ.</div>
+          <div class="text-amber-200">Vui lòng liên hệ <a href="${DISCORD_SUPPORT_URL}" target="_blank" rel="noopener noreferrer" class="underline font-bold text-cyan-300">${DISCORD_SUPPORT_HANDLE}</a> để được hỗ trợ.</div>
           <div class="text-[11px] text-slate-400">Sau khi bấm "Đã hiểu & Đóng", hệ thống sẽ tự động đăng xuất tài khoản.</div>
         `,
         logoutAfterClose: true
@@ -1472,7 +1519,7 @@
           dbId: a.id,
           game: a.game,
           title: a.title,
-          desc: a.note || 'Tài khoản random từ kho ẩn',
+          desc: a.note || 'Tài khoản miễn phí',
           user: a.account_user,
           pass: a.account_pass
         }));
@@ -1641,8 +1688,8 @@
           positive: earned > 0
         });
         const msg = earned > 0
-          ? `Hên quá! Code [${code}] cho bạn +${earned} lượt Vòng quay!`
-          : `Code [${code}] hợp lệ nhưng hên xui không có lượt quay nào!`;
+          ? `Code [${code}] cho bạn +${earned} lượt Vòng quay!`
+          : `Code [${code}] không có lượt quay lần này.`;
         const logEl = document.getElementById('wheel-log');
         if (logEl) logEl.textContent = msg;
         return msg;
@@ -1854,11 +1901,13 @@
         return;
       }
 
-      await appendNoticeToTargetUser(
+      const createdNotice = await appendNoticeToTargetUser(
         matched.user_id,
-        `Admin đã cộng +${fmtMoney(amount)} vào ví`,
-        `Tài khoản ${targetEmail} được cộng ${fmtMoney(amount)} bởi Admin.`
+        `Đã cộng +${fmtMoney(amount)} vào ví`,
+        `Tài khoản ${targetEmail} được cộng ${fmtMoney(amount)}.`,
+        'topup'
       );
+      if (createdNotice?.id) shownModalNoticeIds.add(createdNotice.id);
 
       emailInput.value = '';
       amtInput.value = '';
@@ -1975,7 +2024,7 @@
             <div class="flex flex-wrap items-center gap-1.5">
               <input type="text" inputmode="numeric" oninput="handleAdminTopupAmountInput(this)" id="adm-deduct-amt-${u.user_id}" placeholder="Số tiền" class="w-24 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs font-mono text-white">
               <input type="text" id="adm-deduct-reason-${u.user_id}" placeholder="Lý do trừ *" class="w-32 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white">
-              <button type="button" onclick="handleAdminDeductUser('${u.user_id}', '${escapeHtml(u.email || u.username || '')}')" class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-2.5 py-1 rounded-lg text-xs transition">Trừ tiền</button>
+              <button type="button" id="adm-deduct-btn-${u.user_id}" onclick="handleAdminDeductUser('${u.user_id}', '${escapeHtml(u.email || u.username || '')}')" class="bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white font-bold px-2.5 py-1 rounded-lg text-xs transition">Trừ tiền</button>
             </div>
           </td>
         </tr>
@@ -1984,8 +2033,11 @@
 
     async function handleAdminDeductUser(targetUserId, targetLabel = '') {
       if (!isAdminLoggedIn()) { showToast('Chỉ Admin mới có quyền trừ tiền!'); return; }
+      if (deductInFlightIds.has(targetUserId)) return;
+
       const amtInput = document.getElementById(`adm-deduct-amt-${targetUserId}`);
       const reasonInput = document.getElementById(`adm-deduct-reason-${targetUserId}`);
+      const btnEl = document.getElementById(`adm-deduct-btn-${targetUserId}`);
       const amount = parseDotNumber(amtInput?.value || '');
       const reason = (reasonInput?.value || '').trim();
 
@@ -1999,30 +2051,40 @@
         return;
       }
 
-      const { error } = await sb.rpc('admin_deduct_balance', {
-        p_target_user_id: targetUserId,
-        p_amount: amount,
-        p_reason: reason
-      });
+      deductInFlightIds.add(targetUserId);
+      if (btnEl) btnEl.disabled = true;
 
-      if (error) {
-        showToast('Trừ tiền thất bại: ' + error.message);
-        return;
+      try {
+        const { error } = await sb.rpc('admin_deduct_balance', {
+          p_target_user_id: targetUserId,
+          p_amount: amount,
+          p_reason: reason
+        });
+
+        if (error) {
+          showToast('Trừ tiền thất bại: ' + error.message);
+          return;
+        }
+
+        const createdNotice = await appendNoticeToTargetUser(
+          targetUserId,
+          `Đã trừ -${fmtMoney(amount)}`,
+          `Tài khoản ${targetLabel || targetUserId} bị trừ ${fmtMoney(amount)} — Lý do: ${reason}`,
+          'deduct'
+        );
+        if (createdNotice?.id) shownModalNoticeIds.add(createdNotice.id);
+
+        amtInput.value = '';
+        reasonInput.value = '';
+        showToast(`Đã trừ ${fmtMoney(amount)} — Lý do: ${reason}`);
+        if (currentUser && currentUser.id === targetUserId) {
+          await syncProfileFromSupabase(currentUser);
+        }
+        await loadAdminCashflowData();
+      } finally {
+        deductInFlightIds.delete(targetUserId);
+        if (btnEl) btnEl.disabled = false;
       }
-
-      await appendNoticeToTargetUser(
-        targetUserId,
-        `Admin đã trừ -${fmtMoney(amount)}`,
-        `Tài khoản ${targetLabel || targetUserId} bị trừ ${fmtMoney(amount)} — Lý do: ${reason}`
-      );
-
-      amtInput.value = '';
-      reasonInput.value = '';
-      showToast(`Đã trừ ${fmtMoney(amount)} — Lý do: ${reason}`);
-      if (currentUser && currentUser.id === targetUserId) {
-        await syncProfileFromSupabase(currentUser);
-      }
-      await loadAdminCashflowData();
     }
 
     async function loadAdminAndCatalogFromSupabase() {
@@ -2045,6 +2107,7 @@
         dbFreeCodes = [];
       }
 
+      await loadPublicBoostServices();
       await loadGlobalAnnouncementFromSupabase();
       renderBuyGrid();
       renderRentGrid();
@@ -2117,15 +2180,18 @@
 
       if (Array.isArray(state.inboxNotices) && state.inboxNotices.length > 0) {
         const latest = state.inboxNotices[0];
-        openAdminNoticeModal({
-          badge: 'THÔNG BÁO TỪ ADMIN',
-          title: latest.title || 'Thông báo tài khoản',
-          htmlBody: `
-            <div class="text-white font-semibold">${escapeHtml(latest.detail || '')}</div>
-            <div class="text-[11px] text-slate-400">Thời gian: ${escapeHtml(latest.time || '')}</div>
-          `,
-          logoutAfterClose: false
-        });
+        if (latest?.id && !shownModalNoticeIds.has(latest.id)) {
+          openAdminNoticeModal({
+            badge: latest.kind === 'deduct' ? 'THÔNG BÁO TRỪ TIỀN' : 'THÔNG BÁO',
+            title: latest.title || 'Thông báo tài khoản',
+            htmlBody: `
+              <div class="text-white font-semibold">${escapeHtml(latest.detail || '')}</div>
+              <div class="text-[11px] text-slate-400">Thời gian: ${escapeHtml(latest.time || '')}</div>
+            `,
+            logoutAfterClose: false,
+            noticeId: latest.id
+          });
+        }
       }
     }
 
@@ -2252,7 +2318,7 @@
 
     function switchSection(sec) {
       if (sec === 'admin' && !isAdminLoggedIn()) {
-        showToast('Chỉ tài khoản Admin hc3321515@gmail.com mới truy cập được!');
+        showToast('Chỉ tài khoản Admin mới truy cập được!');
         return;
       }
       if (currentUser && (sec === 'profile' || sec === 'home')) {
@@ -2271,12 +2337,12 @@
 
     async function rollHiddenFreeAcc() {
       if (state.hiddenFreeSpins <= 0) {
-        showToast('Bạn chưa có lượt quay random ẩn! Hãy nhập mã code ở ô trên cùng.');
+        showToast('Bạn chưa có lượt quay! Hãy nhập mã code ở ô trên cùng.');
         return;
       }
       const pool = getFreePool();
       if (pool.length === 0) {
-        showToast('Kho Acc Free ẩn đã hết hoặc đang trống!');
+        showToast('Hiện đã hết tài khoản miễn phí!');
         return;
       }
       state.hiddenFreeSpins -= 1;
@@ -2294,18 +2360,17 @@
       };
       state.unlockedFreePool.unshift(item);
       state.inventory.unshift(item);
-      state.history.unshift({ time: 'Vừa xong', text: `Quay random Free Acc: ${picked.title}`, amount: '0đ', positive: true });
+      state.history.unshift({ time: 'Vừa xong', text: `Nhận Free Acc: ${picked.title}`, amount: '0đ', positive: true });
       saveState();
-      logTransactionSupabase('free_random', 0, `Quay random Free Acc: ${picked.title}`);
+      logTransactionSupabase('free_random', 0, `Nhận Free Acc: ${picked.title}`);
 
       const resBox = document.getElementById('rolled-free-result');
       resBox.classList.remove('hidden');
       resBox.innerHTML = `
-        <div class="font-black text-emerald-300">🎉 Bạn quay trúng: ${picked.title} (${picked.game})</div>
+        <div class="font-black text-emerald-300">Bạn nhận được: ${picked.title} (${picked.game})</div>
         <div class="font-mono text-white">TK: <strong>${picked.user}</strong> | MK: <strong class="text-cyan-300">${picked.pass}</strong></div>
-        <div class="text-[11px] text-slate-400">Acc đã được khóa khỏi kho, người khác sẽ không trúng trùng.</div>
       `;
-      showToast(`Quay trúng: ${picked.title}!`);
+      showToast(`Nhận được: ${picked.title}!`);
     }
 
     async function adminAddBoostService() {
@@ -2372,7 +2437,7 @@
     }
 
     async function adminCreateAccount() {
-      if (!isAdminLoggedIn()) { showToast('Chỉ Admin hc3321515@gmail.com mới có quyền đăng acc!'); return; }
+      if (!isAdminLoggedIn()) { showToast('Chỉ Admin mới có quyền đăng acc!'); return; }
 
       const kind = document.getElementById('adm-acc-kind').value;
       const game = document.getElementById('adm-acc-game').value;
@@ -2396,7 +2461,7 @@
         price: kind === 'BUY' ? rawPrice : 0,
         old_price: kind === 'BUY' ? Math.round(rawPrice * 1.3) : 0,
         rate_per_hour: kind === 'RENT' ? (rawPrice || 8000) : 0,
-        badge: kind === 'FREE_HIDDEN' ? 'FREE ẨN' : 'MỚI',
+        badge: kind === 'FREE_HIDDEN' ? 'FREE' : 'MỚI',
         specs: [game, 'Giao tự động'],
         account_user,
         account_pass,
@@ -2466,7 +2531,7 @@
 
       if (boostBox) {
         boostBox.innerHTML = BOOST_SERVICES.length === 0
-          ? `<div class="text-xs text-slate-500">Chưa có gói cày thuê nào. Hãy thêm gói ở trên.</div>`
+          ? `<div class="text-xs text-slate-500">Chưa có gói cày thuê nào.</div>`
           : BOOST_SERVICES.map(b => `
             <div class="flex items-center justify-between gap-2 bg-slate-900 border border-slate-800 px-3 py-2 rounded-xl text-xs">
               <div>
@@ -2481,7 +2546,7 @@
       }
 
       accBox.innerHTML = dbAccounts.length === 0
-        ? `<div class="text-xs text-slate-500">Chưa có acc nào trong kho.</div>`
+        ? `<div class="text-xs text-slate-500">Chưa có acc nào.</div>`
         : dbAccounts.map(a => `
           <div class="flex items-center justify-between gap-2 bg-slate-900 border border-slate-800 px-3 py-2 rounded-xl text-xs">
             <div>
@@ -2494,7 +2559,7 @@
         `).join('');
 
       codeBox.innerHTML = dbFreeCodes.length === 0
-        ? `<div class="text-xs text-slate-500">Chưa có code nào được tạo.</div>`
+        ? `<div class="text-xs text-slate-500">Chưa có code nào.</div>`
         : dbFreeCodes.map(c => `
           <div class="flex items-center justify-between bg-slate-900 border border-slate-800 px-3 py-2 rounded-xl text-xs font-mono">
             <span class="text-emerald-300 font-black">${c.code}</span>
@@ -2521,7 +2586,7 @@
       const grid = document.getElementById('buy-grid');
       if (!grid) return;
       if (list.length === 0) {
-        grid.innerHTML = `<div class="col-span-full bg-cardbg border border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">Đã hết acc bán khả dụng trong kho.</div>`;
+        grid.innerHTML = `<div class="col-span-full bg-cardbg border border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">Hiện chưa có acc phù hợp.</div>`;
         return;
       }
       grid.innerHTML = list.map(acc => `
@@ -2560,7 +2625,7 @@
       const grid = document.getElementById('rent-grid');
       if (!grid) return;
       if (list.length === 0) {
-        grid.innerHTML = `<div class="col-span-full bg-cardbg border border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">Chưa có acc thuê nào trong kho.</div>`;
+        grid.innerHTML = `<div class="col-span-full bg-cardbg border border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">Hiện chưa có acc thuê.</div>`;
         return;
       }
       grid.innerHTML = list.map(acc => `
@@ -2598,7 +2663,7 @@
       if (!grid) return;
 
       if (BOOST_SERVICES.length === 0) {
-        grid.innerHTML = `<div class="col-span-full bg-slate-950/70 border border-dashed border-slate-700 rounded-2xl p-8 text-center text-xs text-slate-400">Hiện chưa có gói cày thuê nào. Admin có thể thêm gói mới trong mục <strong>Admin → 4. Thêm Gói Cày Thuê</strong>.</div>`;
+        grid.innerHTML = `<div class="col-span-full bg-slate-950/70 border border-dashed border-slate-700 rounded-2xl p-8 text-center text-xs text-slate-400">Hiện chưa có gói cày thuê nào.</div>`;
         return;
       }
 
@@ -2760,10 +2825,10 @@
               fields: [
                 { name: 'Người đặt', value: `${order.playerEmail || order.playerUsername || 'Khách'}`, inline: true },
                 { name: 'Giá gói', value: fmtMoney(order.price), inline: true },
-                { name: 'Thời gian Admin duyệt', value: order.adminReviewWindow, inline: false },
+                { name: 'Thời gian duyệt dự kiến', value: order.adminReviewWindow, inline: false },
                 { name: 'Tài khoản game', value: `\`${order.gameUser}\``, inline: true },
                 { name: 'Mật khẩu game', value: `\`${order.gamePass}\``, inline: true },
-                { name: 'Mã một lần (2FA)', value: `\`${order.otpCode || 'Không có'}\``, inline: true }
+                { name: 'Mã một lần', value: `\`${order.otpCode || 'Không có'}\``, inline: true }
               ],
               footer: { text: `Trạng thái: ${order.status}` },
               timestamp: new Date().toISOString()
@@ -2780,7 +2845,7 @@
           })
         });
       } catch (err) {
-        console.warn('Gửi Discord Webhook cày thuê:', err?.message || err);
+        console.warn('Gửi webhook đơn cày thuê:', err?.message || err);
       }
     }
 
@@ -2821,7 +2886,7 @@
           </div>
           <div>
             <label class="text-[11px] text-slate-400 block mb-1">3. Mã một lần (nếu có):</label>
-            <input id="boost-otp" type="text" placeholder="Mã 2FA / Mã một lần (bỏ trống nếu không có)" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-amber-200 font-mono outline-none">
+            <input id="boost-otp" type="text" placeholder="Mã một lần (bỏ trống nếu không có)" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-amber-200 font-mono outline-none">
           </div>
           <div class="bg-rose-950/40 border border-rose-500/30 px-3 py-2.5 rounded-xl space-y-1">
             <div class="flex justify-between items-center">
@@ -2829,7 +2894,7 @@
               <strong class="font-mono text-sm text-rose-400">${fmtMoney(b.price)}</strong>
             </div>
             <div class="text-[11px] text-amber-300 font-semibold">
-              Thời gian admin duyệt dự kiến: 5 - 15 phút sau khi đặt
+              Thời gian duyệt dự kiến: 5 - 15 phút sau khi đặt
             </div>
           </div>
         </div>
@@ -2862,7 +2927,7 @@
           playerEmail: currentUser?.email || '',
           playerUsername: state.username,
           createdAt: new Date(now).toLocaleString('vi-VN'),
-          status: 'Chờ admin duyệt',
+          status: 'Chờ duyệt',
           completedAt: ''
         };
 
@@ -2871,7 +2936,7 @@
         state.boostOrders.unshift(order);
         state.history.unshift({
           time: 'Vừa xong',
-          text: `Cày thuê [${b.game}]: ${b.title} (${u}) • Admin duyệt: ${adminReviewWindow}`,
+          text: `Cày thuê [${b.game}]: ${b.title} (${u}) • Duyệt: ${adminReviewWindow}`,
           amount: '-' + fmtMoney(b.price),
           positive: false,
           isBoost: true
@@ -2882,8 +2947,8 @@
         await sendBoostOrderToDiscord(order);
 
         closeModal();
-        alert(`Đã đặt đơn ${order.id}!\nThời gian admin duyệt: ${adminReviewWindow}\nĐơn đã gửi qua Discord và lưu trong Tài khoản của bạn.`);
-        showToast(`Đã đặt đơn • Admin duyệt: ${adminReviewWindow}`);
+        alert(`Đã đặt đơn ${order.id}!\nThời gian duyệt dự kiến: ${adminReviewWindow}`);
+        showToast(`Đã đặt đơn • Duyệt dự kiến: ${adminReviewWindow}`);
         switchSection('profile');
       };
       document.getElementById('action-modal').classList.remove('hidden');
@@ -2914,8 +2979,8 @@
     function spinWheel() {
       if (isSpinning) return;
       if (state.freeSpins <= 0) {
-        showToast('Bạn đang có 0 lượt quay! Hãy nhập code để hên xui nhận lượt.');
-        document.getElementById('wheel-log').textContent = 'Chưa có lượt quay. Nhập code (VD: MINHCAYTHUE, LUCKY2026) để hên xui nhận lượt!';
+        showToast('Bạn đang có 0 lượt quay! Hãy nhập code để nhận lượt.');
+        document.getElementById('wheel-log').textContent = 'Chưa có lượt quay. Nhập mã code để nhận lượt.';
         return;
       }
       state.freeSpins -= 1;
@@ -3033,11 +3098,11 @@
       if (state.hiddenFreeSpins > 0) {
         rollBtn.disabled = false;
         rollBtn.className = 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-2.5 px-6 rounded-xl text-xs sm:text-sm inline-flex items-center gap-2 transition shadow-lg';
-        statusEl.textContent = `🔓 Đã mở khóa! Bạn có ${state.hiddenFreeSpins} lượt quay random acc free ẩn.`;
+        statusEl.textContent = `Bạn có ${state.hiddenFreeSpins} lượt quay acc miễn phí.`;
       } else {
         rollBtn.disabled = true;
         rollBtn.className = 'bg-slate-800 text-slate-500 cursor-not-allowed font-black py-2.5 px-6 rounded-xl text-xs sm:text-sm inline-flex items-center gap-2 transition';
-        statusEl.textContent = '🔒 Chưa có lượt quay random ẩn. Hãy nhập mã code ở ô trên cùng!';
+        statusEl.textContent = 'Chưa có lượt quay. Hãy nhập mã code ở ô trên cùng!';
       }
 
       if (state.unlockedFreePool.length > 0) {
@@ -3045,7 +3110,7 @@
         freeGrid.classList.remove('hidden');
         freeGrid.innerHTML = state.unlockedFreePool.map(acc => `
           <div class="bg-cardbg border border-emerald-500/30 rounded-2xl p-3 sm:p-4 space-y-2">
-            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">${acc.game} • ĐÃ QUAY</span>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">${acc.game} • ĐÃ NHẬN</span>
             <h3 class="font-bold text-xs sm:text-sm text-white">${acc.title}</h3>
             <div class="bg-slate-950 border border-slate-800 p-2 rounded-lg font-mono text-[11px] space-y-1">
               <div>TK: <strong class="text-white">${acc.user}</strong></div>
@@ -3075,7 +3140,7 @@
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${isDone ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${escapeHtml(o.status)}</span>
                 </div>
                 <div class="font-bold text-sm text-white">${escapeHtml(o.serviceTitle)}</div>
-                <div class="text-[11px] text-amber-300">Thời gian admin duyệt: <strong>${escapeHtml(o.adminReviewWindow || '5 - 15 phút')}</strong></div>
+                <div class="text-[11px] text-amber-300">Thời gian duyệt dự kiến: <strong>${escapeHtml(o.adminReviewWindow || '5 - 15 phút')}</strong></div>
                 <div class="bg-slate-950 border border-slate-800 rounded-lg p-2 font-mono text-[11px] space-y-0.5 text-slate-300">
                   <div>TK: <strong class="text-white">${escapeHtml(o.gameUser)}</strong> • MK: <strong class="text-cyan-300">${escapeHtml(o.gamePass)}</strong></div>
                   <div>Mã một lần: <strong class="text-amber-300">${escapeHtml(o.otpCode || 'Không có')}</strong></div>
@@ -3190,6 +3255,7 @@
           if (currentUser && payload.new?.id === currentUser.id && !isSyncingCloud) {
             syncProfileFromSupabase(currentUser);
           } else {
+            loadPublicBoostServices();
             loadGlobalAnnouncementFromSupabase();
             if (isAdminLoggedIn()) loadAdminCashflowData();
           }
