@@ -1085,9 +1085,6 @@
 
     let BOOST_SERVICES = [];
 
-    // 8 ô phần thưởng, tổng trọng số = 100:
-    // - 2 ô "Giảm 35%" (mỗi ô 1/100 -> tổng 2/100 lượt quay)
-    // - 6 ô "Chúc may mắn" (mỗi ô 98/6 / 100 -> tổng 98/100 lượt quay)
     const WHEEL_REWARDS_2X = [
       { label: 'Chúc may mắn', type: 'none', value: 0, weight: 98 / 6, color: '#334155' },
       { label: 'Giảm 35%', type: 'percent', value: 35, weight: 1, color: '#ef4444' },
@@ -1146,7 +1143,7 @@
         const idx = state.inboxNotices.findIndex(n => n.id === closingId);
         if (idx !== -1) {
           state.inboxNotices.splice(idx, 1);
-          saveState();
+          await saveState();
           renderUserInboxNotices();
         }
       }
@@ -1471,9 +1468,9 @@
       `).join('');
     }
 
-    function clearUserInboxNotices() {
+    async function clearUserInboxNotices() {
       state.inboxNotices = [];
-      saveState();
+      await saveState();
       renderUserInboxNotices();
     }
 
@@ -1583,52 +1580,61 @@
     }
 
     async function pushAccountDataToSupabase() {
-      if (!currentUser || isSyncingCloud) return;
-      const { data: existingProf } = await sb.from('profiles').select('user_data').eq('id', currentUser.id).maybeSingle();
-      const preservedFlags = {};
-      if (existingProf?.user_data && typeof existingProf.user_data === 'object') {
-        for (const k of ['isBanned', 'bannedUntil', 'banReason', 'globalAnnouncement']) {
-          if (k in existingProf.user_data) preservedFlags[k] = existingProf.user_data[k];
+      if (!currentUser || isSyncingCloud) return false;
+      isSyncingCloud = true;
+      try {
+        const { data: existingProf } = await sb.from('profiles').select('user_data').eq('id', currentUser.id).maybeSingle();
+        const preservedFlags = {};
+        if (existingProf?.user_data && typeof existingProf.user_data === 'object') {
+          for (const k of ['isBanned', 'bannedUntil', 'banReason', 'globalAnnouncement']) {
+            if (k in existingProf.user_data) preservedFlags[k] = existingProf.user_data[k];
+          }
         }
-      }
-      const payload = {
-        username: state.username,
-        balance: Number(state.balance || 0),
-        free_spins: Number(state.freeSpins || 0),
-        hidden_free_spins: Number(state.hiddenFreeSpins || 0),
-        user_data: {
-          ...preservedFlags,
+        const safeBal = Math.max(0, Number(state.balance || 0));
+        const payload = {
           username: state.username,
-          balance: Number(state.balance || 0),
-          totalTopup: Number(state.totalTopup || 0),
-          freeSpins: Number(state.freeSpins || 0),
-          hiddenFreeSpins: Number(state.hiddenFreeSpins || 0),
-          usedAdminCodes: state.usedAdminCodes,
-          usedBankCodes: state.usedBankCodes,
-          unlockedFreePool: state.unlockedFreePool,
-          inventory: state.inventory,
-          boostOrders: state.boostOrders,
-          vouchers: state.vouchers,
-          inboxNotices: state.inboxNotices,
-          history: state.history
+          balance: safeBal,
+          free_spins: Number(state.freeSpins || 0),
+          hidden_free_spins: Number(state.hiddenFreeSpins || 0),
+          user_data: {
+            ...preservedFlags,
+            username: state.username,
+            balance: safeBal,
+            totalTopup: Number(state.totalTopup || 0),
+            freeSpins: Number(state.freeSpins || 0),
+            hiddenFreeSpins: Number(state.hiddenFreeSpins || 0),
+            usedAdminCodes: state.usedAdminCodes,
+            usedBankCodes: state.usedBankCodes,
+            unlockedFreePool: state.unlockedFreePool,
+            inventory: state.inventory,
+            boostOrders: state.boostOrders,
+            vouchers: state.vouchers,
+            inboxNotices: state.inboxNotices,
+            history: state.history
+          }
+        };
+
+        const { error } = await sb
+          .from('profiles')
+          .update(payload)
+          .eq('id', currentUser.id);
+
+        if (error) {
+          showToast('Lỗi đồng bộ hồ sơ: ' + error.message);
+          return false;
         }
-      };
-
-      const { error } = await sb
-        .from('profiles')
-        .update(payload)
-        .eq('id', currentUser.id);
-
-      if (error) {
-        showToast('Lỗi đồng bộ hồ sơ: ' + error.message);
+        return true;
+      } finally {
+        isSyncingCloud = false;
       }
     }
 
-    function saveState() {
-      if (currentUser) {
-        pushAccountDataToSupabase();
-      }
+    async function saveState() {
       updateUI();
+      if (currentUser) {
+        return await pushAccountDataToSupabase();
+      }
+      return true;
     }
 
     const fmtMoney = (n) => Number(n).toLocaleString('vi-VN') + 'đ';
@@ -1649,7 +1655,7 @@
       if (!confirm('Bạn có chắc muốn xóa toàn bộ lịch sử của chính mình không?')) return;
 
       state.history = [];
-      saveState();
+      await saveState();
 
       try {
         await sb.from('transactions').delete().eq('user_id', currentUser.id);
@@ -1794,7 +1800,7 @@
 
       state.usedAdminCodes.push(code);
       const msg = applyRewardToUser(reward, code);
-      saveState();
+      await saveState();
       if (isAdminLoggedIn()) await loadAdminAndCatalogFromSupabase();
       showToast(msg);
     }
@@ -2142,7 +2148,6 @@
         return;
       }
 
-      isSyncingCloud = true;
       currentUser = user;
 
       const gmailInput = document.getElementById('bank-gmail');
@@ -2174,8 +2179,6 @@
       if (data && typeof data.hidden_free_spins !== 'undefined') {
         state.hiddenFreeSpins = Number(data.hidden_free_spins ?? state.hiddenFreeSpins);
       }
-
-      isSyncingCloud = false;
 
       if (!error && data && (!data.user_data || Object.keys(data.user_data).length === 0)) {
         await pushAccountDataToSupabase();
@@ -2309,7 +2312,7 @@
             amount: '+' + fmtMoney(received),
             positive: true
           });
-          saveState();
+          await saveState();
           showToast(`Nạp card ${telco} thành công +${fmtMoney(received)}!`);
         } else if (data.status === 'pending') {
           state.history.unshift({
@@ -2318,7 +2321,7 @@
             amount: '+' + fmtMoney(amount),
             positive: true
           });
-          saveState();
+          await saveState();
           showToast(`Đã gửi thẻ (Mã: ${requestId}), đang chờ duyệt cộng tiền!`);
         } else {
           showToast(data.message || 'Thẻ không hợp lệ hoặc bị từ chối.');
@@ -2328,13 +2331,13 @@
       }
     }
 
-    function switchSection(sec) {
+    async function switchSection(sec) {
       if (sec === 'admin' && !isAdminLoggedIn()) {
         showToast('Chỉ tài khoản Admin mới truy cập được!');
         return;
       }
-      if (currentUser && (sec === 'profile' || sec === 'home')) {
-        syncProfileFromSupabase(currentUser);
+      if (currentUser && (sec === 'profile' || sec === 'home') && !isSyncingCloud) {
+        await syncProfileFromSupabase(currentUser);
       }
       document.querySelectorAll('.app-section').forEach(el => el.classList.add('hidden'));
       document.getElementById('sec-' + sec)?.classList.remove('hidden');
@@ -2373,7 +2376,7 @@
       state.unlockedFreePool.unshift(item);
       state.inventory.unshift(item);
       state.history.unshift({ time: 'Vừa xong', text: `Nhận Free Acc: ${picked.title}`, amount: '0đ', positive: true });
-      saveState();
+      await saveState();
       logTransactionSupabase('free_random', 0, `Nhận Free Acc: ${picked.title}`);
 
       const resBox = document.getElementById('rolled-free-result');
@@ -2762,7 +2765,7 @@
         dbAccounts = dbAccounts.filter(a => a.id !== acc.dbId);
         renderBuyGrid();
         renderAdminPanel();
-        saveState();
+        await saveState();
         closeModal();
         showToast('Mua Acc thành công!');
         switchSection('profile');
@@ -2805,13 +2808,13 @@
       const btn = document.getElementById('modal-confirm-btn');
       btn.className = 'bg-purple-600 hover:bg-purple-500 text-white font-black py-2.5 rounded-xl text-xs shadow-lg';
       btn.textContent = `Thuê Ngay (${fmtMoney(acc.ratePerHour)})`;
-      btn.onclick = () => {
+      btn.onclick = async () => {
         const { hours, total } = window._selectedRent;
         if (state.balance < total) { closeModal(); showToast('Số dư không đủ!'); switchSection('topup'); return; }
         state.balance -= total;
         state.inventory.unshift({ uid: 'RNT-' + Date.now(), kind: 'RENT', game: acc.game, title: acc.title, user: acc.user, pass: acc.pass, cookie: acc.cookie, ratePerHour: acc.ratePerHour, expiresAt: Date.now() + hours * 3600 * 1000 });
         state.history.unshift({ time: 'Vừa xong', text: `Thuê ${hours}h: ${acc.title}`, amount: '-' + fmtMoney(total), positive: false });
-        saveState();
+        await saveState();
         logTransactionSupabase('rent_acc', -total, `Thuê ${hours}h: ${acc.title}`);
         closeModal(); showToast(`Thuê ${hours} giờ thành công!`); switchSection('profile');
       };
@@ -2826,7 +2829,7 @@
       document.getElementById('modal-confirm-btn').textContent = `Thuê ${hours} Giờ (${fmtMoney(total)})`;
     }
 
-    function extendRental(uid) {
+    async function extendRental(uid) {
       const item = state.inventory.find(i => i.uid === uid);
       if (!item) return;
       const cost = item.ratePerHour || 8000;
@@ -2834,14 +2837,14 @@
       state.balance -= cost;
       item.expiresAt = Math.max(Date.now(), item.expiresAt) + 3600 * 1000;
       state.history.unshift({ time: 'Vừa xong', text: `Gia hạn +1h: ${item.title}`, amount: '-' + fmtMoney(cost), positive: false });
-      saveState();
+      await saveState();
       logTransactionSupabase('extend_rent', -cost, `Gia hạn +1h: ${item.title}`);
       showToast('Đã gia hạn thêm +1 giờ!');
     }
 
     async function sendBoostOrderToDiscord(order) {
       try {
-        await fetch(DISCORD_BOOST_WEBHOOK_URL, {
+        const res = await fetch(DISCORD_BOOST_WEBHOOK_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -2851,25 +2854,27 @@
               description: `Game: **${order.game}** • Giá: **${fmtMoney(order.price)}**`,
               color: 15158332,
               fields: [
-                { name: 'Gói cày thuê', value: `**${order.game} — ${order.serviceTitle}**`, inline: false },
+                { name: 'Gói cày thuê', value: `**${order.game || 'Game'} — ${order.serviceTitle || 'Gói cày thuê'}**`, inline: false },
                 { name: 'Người đặt', value: `${order.playerEmail || order.playerUsername || 'Khách'}`, inline: true },
-                { name: 'Giá gói', value: fmtMoney(order.price), inline: true },
-                { name: 'Thời gian duyệt dự kiến', value: order.adminReviewWindow, inline: false },
-                { name: 'Tài khoản game', value: `\`${order.gameUser}\``, inline: true },
-                { name: 'Mật khẩu game', value: `\`${order.gamePass}\``, inline: true },
+                { name: 'Giá gói', value: fmtMoney(order.price || 0), inline: true },
+                { name: 'Thời gian duyệt dự kiến', value: order.adminReviewWindow || '5 - 15 phút', inline: false },
+                { name: 'Tài khoản game', value: `\`${order.gameUser || '-'}\``, inline: true },
+                { name: 'Mật khẩu game', value: `\`${order.gamePass || '-'}\``, inline: true },
                 { name: 'Mã một lần', value: `\`${order.otpCode || 'Không có'}\``, inline: true }
               ],
-              footer: { text: `Trạng thái: ${order.status}` },
+              footer: { text: `Trạng thái: ${order.status || 'Chờ duyệt'}` },
               timestamp: new Date().toISOString()
             }]
           })
         });
+        return res.ok;
       } catch (err) {
         console.warn('Gửi webhook đơn cày thuê:', err?.message || err);
+        return false;
       }
     }
 
-    function markBoostOrderCompleted(orderId) {
+    async function markBoostOrderCompleted(orderId) {
       if (!isAdminLoggedIn()) {
         showToast('Chỉ Admin mới có quyền xác nhận hoàn thành đơn!');
         return;
@@ -2889,7 +2894,7 @@
         amount: '0đ',
         positive: true
       });
-      saveState();
+      await saveState();
       showToast(`Đơn ${orderId}: Đã hoàn thành đơn!`);
     }
 
@@ -2927,6 +2932,7 @@
       btn.className = 'bg-rose-600 hover:bg-rose-500 text-white font-black py-2.5 rounded-xl text-xs shadow-lg';
       btn.textContent = 'Đặt Đơn Ngay';
       btn.onclick = async () => {
+        if (btn.disabled) return;
         if (!currentUser) {
           closeModal();
           showToast('Vui lòng đăng nhập tài khoản trước khi đặt cày thuê!');
@@ -2937,50 +2943,66 @@
         const p = document.getElementById('boost-pass').value.trim();
         const otp = document.getElementById('boost-otp').value.trim();
         if (!u || !p) { showToast('Nhập đầy đủ Tài khoản và Mật khẩu game!'); return; }
-        if (state.balance < b.price) { closeModal(); showToast('Số dư không đủ!'); switchSection('topup'); return; }
 
-        state.balance = Math.max(0, Number(state.balance || 0) - Number(b.price || 0));
+        const cost = Math.max(0, Number(b.price || 0));
+        const currentBal = Number(state.balance || 0);
+        if (currentBal < cost) { closeModal(); showToast('Số dư không đủ!'); switchSection('topup'); return; }
 
-        const now = Date.now();
-        const reviewStart = new Date(now + 5 * 60000).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-        const reviewEnd = new Date(now + 15 * 60000).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-        const adminReviewWindow = `5 - 15 phút (khoảng ${reviewStart} - ${reviewEnd})`;
+        btn.disabled = true;
+        const prevText = btn.textContent;
+        btn.textContent = 'Đang xử lý...';
 
-        const order = {
-          id: 'BOOST-' + Date.now(),
-          game: b.game,
-          serviceTitle: b.title,
-          price: b.price,
-          estimatedDuration: b.time,
-          adminReviewWindow,
-          gameUser: u,
-          gamePass: p,
-          otpCode: otp,
-          playerEmail: currentUser?.email || '',
-          playerUsername: state.username,
-          createdAt: new Date(now).toLocaleString('vi-VN'),
-          status: 'Chờ duyệt',
-          completedAt: ''
-        };
+        try {
+          state.balance = Math.max(0, currentBal - cost);
 
-        state.boostOrders = Array.isArray(state.boostOrders) ? state.boostOrders : [];
-        state.boostOrders.unshift(order);
-        state.history.unshift({
-          time: 'Vừa xong',
-          text: `Cày thuê [${b.game}]: ${b.title} (${u}) • Duyệt: ${adminReviewWindow}`,
-          amount: '-' + fmtMoney(b.price),
-          positive: false,
-          isBoost: true
-        });
+          const now = Date.now();
+          const reviewStart = new Date(now + 5 * 60000).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+          const reviewEnd = new Date(now + 15 * 60000).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+          const adminReviewWindow = `5 - 15 phút (khoảng ${reviewStart} - ${reviewEnd})`;
 
-        saveState();
-        logTransactionSupabase('boost_order', -b.price, `Cày thuê [${b.game}]: ${b.title}`);
-        await sendBoostOrderToDiscord(order);
+          const order = {
+            id: 'BOOST-' + now,
+            game: b.game,
+            serviceTitle: b.title,
+            price: cost,
+            estimatedDuration: b.time,
+            adminReviewWindow,
+            gameUser: u,
+            gamePass: p,
+            otpCode: otp,
+            playerEmail: currentUser?.email || '',
+            playerUsername: state.username,
+            createdAt: new Date(now).toLocaleString('vi-VN'),
+            status: 'Chờ duyệt',
+            completedAt: ''
+          };
 
-        closeModal();
-        alert(`Đã đặt đơn ${order.id}!\nThời gian duyệt dự kiến: ${adminReviewWindow}`);
-        showToast(`Đã đặt đơn • Duyệt dự kiến: ${adminReviewWindow}`);
-        switchSection('profile');
+          state.boostOrders = Array.isArray(state.boostOrders) ? state.boostOrders : [];
+          state.boostOrders.unshift(order);
+          state.history.unshift({
+            time: 'Vừa xong',
+            text: `Cày thuê [${b.game}]: ${b.title} (${u}) • Duyệt: ${adminReviewWindow}`,
+            amount: '-' + fmtMoney(cost),
+            positive: false,
+            isBoost: true
+          });
+
+          await saveState();
+          await logTransactionSupabase('boost_order', -cost, `Cày thuê [${b.game}]: ${b.title}`);
+          const webhookOk = await sendBoostOrderToDiscord(order);
+
+          closeModal();
+          alert(`Đã đặt đơn ${order.id}!\nThời gian duyệt dự kiến: ${adminReviewWindow}`);
+          showToast(
+            webhookOk
+              ? `Đã trừ ${fmtMoney(cost)} & gửi đơn thành công!`
+              : `Đã trừ ${fmtMoney(cost)} & tạo đơn (webhook đang thử lại).`
+          );
+          await switchSection('profile');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = prevText;
+        }
       };
       document.getElementById('action-modal').classList.remove('hidden');
     }
@@ -3029,7 +3051,7 @@
       });
     }
 
-    function spinWheel() {
+    async function spinWheel() {
       if (isSpinning) return;
       if (state.freeSpins <= 0) {
         showToast('Bạn đang có 0 lượt quay! Hãy nhập code để nhận lượt.');
@@ -3038,7 +3060,7 @@
       }
 
       state.freeSpins -= 1;
-      saveState();
+      await saveState();
       isSpinning = true;
 
       const pickedPrize = pickWeightedItem(WHEEL_REWARDS_2X, 'weight');
@@ -3088,9 +3110,9 @@
       requestAnimationFrame(animate);
     }
 
-    function editUsername() {
+    async function editUsername() {
       const name = prompt('Tên hiển thị mới:', state.username);
-      if (name && name.trim()) { state.username = name.trim().slice(0, 18); saveState(); showToast('Đã đổi tên!'); }
+      if (name && name.trim()) { state.username = name.trim().slice(0, 18); await saveState(); showToast('Đã đổi tên!'); }
     }
 
     function copyText(txt) { navigator.clipboard.writeText(txt); showToast('Đã copy: ' + txt); }
@@ -3316,7 +3338,7 @@
       if (session?.user) await syncProfileFromSupabase(session.user);
 
       sb.auth.onAuthStateChange((_event, sess) => {
-        syncProfileFromSupabase(sess?.user || null);
+        if (!isSyncingCloud) syncProfileFromSupabase(sess?.user || null);
       });
 
       sb.channel('realtime-shop-sync')
