@@ -1056,7 +1056,6 @@
     let pendingBanLogoutAfterClose = false;
     let activeModalNoticeId = null;
 
-    // Khóa chống bấm đúp khi trừ tiền và chống lặp modal thông báo trừ tiền
     const deductInFlightIds = new Set();
     const shownModalNoticeIds = new Set();
 
@@ -1224,27 +1223,29 @@
       renderAnnouncementBanner();
     }
 
+    // ĐỌC GÓI CÀY THUÊ TỪ BẢNG RIÊNG boost_accounts
     async function loadPublicBoostServices() {
-      try {
-        const { data } = await sb
-          .from('profiles')
-          .select('user_data')
-          .not('user_data->customBoostServices', 'is', null)
-          .limit(5);
+      const { data, error } = await sb
+        .from('boost_accounts')
+        .select('*')
+        .eq('is_available', true)
+        .order('created_at', { ascending: false });
 
-        if (Array.isArray(data)) {
-          for (const row of data) {
-            const list = row?.user_data?.customBoostServices;
-            if (Array.isArray(list) && list.length > 0) {
-              BOOST_SERVICES = list;
-              renderBoostGrid();
-              renderAdminPanel();
-              updateUI();
-              return;
-            }
-          }
-        }
-      } catch (_) {}
+      if (!error && Array.isArray(data)) {
+        BOOST_SERVICES = data.map(row => ({
+          id: 'BST_DB_' + row.id,
+          dbId: row.id,
+          game: row.game,
+          title: row.title,
+          price: Number(row.price || 0),
+          time: row.eta_time || 'Trong ngày',
+          desc: row.description || 'Cày tay theo gói đã đặt.'
+        }));
+      }
+
+      renderBoostGrid();
+      renderAdminPanel();
+      updateUI();
     }
 
     function updateSlashSuggestions() {
@@ -1576,7 +1577,7 @@
       const { data: existingProf } = await sb.from('profiles').select('user_data').eq('id', currentUser.id).maybeSingle();
       const preservedFlags = {};
       if (existingProf?.user_data && typeof existingProf.user_data === 'object') {
-        for (const k of ['isBanned', 'bannedUntil', 'banReason', 'globalAnnouncement', 'customBoostServices']) {
+        for (const k of ['isBanned', 'bannedUntil', 'banReason', 'globalAnnouncement']) {
           if (k in existingProf.user_data) preservedFlags[k] = existingProf.user_data[k];
         }
       }
@@ -2148,10 +2149,6 @@
 
       const cloudData = (data?.user_data && Object.keys(data.user_data).length > 0) ? data.user_data : null;
 
-      if (Array.isArray(cloudData?.customBoostServices)) {
-        BOOST_SERVICES = cloudData.customBoostServices;
-      }
-
       state = normalizeState(cloudData, fallbackName);
       if (data && typeof data.balance !== 'undefined') {
         state.balance = Number(data.balance ?? state.balance);
@@ -2373,6 +2370,7 @@
       showToast(`Nhận được: ${picked.title}!`);
     }
 
+    // THÊM & XÓA GÓI CÀY THUÊ VÀO BẢNG RIÊNG boost_accounts
     async function adminAddBoostService() {
       if (!isAdminLoggedIn()) { showToast('Chỉ Admin mới thêm được gói cày thuê!'); return; }
       const game = (document.getElementById('adm-boost-game')?.value || '').trim() || 'Game';
@@ -2386,54 +2384,35 @@
         return;
       }
 
-      BOOST_SERVICES.unshift({
-        id: 'BST-' + Date.now(),
+      const { error } = await sb.from('boost_accounts').insert({
+        code: 'BST-' + Math.floor(1000 + Math.random() * 9000),
         game,
         title,
         price,
-        time,
-        desc
+        eta_time: time,
+        description: desc,
+        is_available: true,
+        created_by: currentUser.id
       });
+
+      if (error) { showToast('Lỗi thêm gói cày thuê: ' + error.message); return; }
 
       document.getElementById('adm-boost-title').value = '';
       document.getElementById('adm-boost-price').value = '';
       document.getElementById('adm-boost-time').value = '';
       document.getElementById('adm-boost-desc').value = '';
 
-      if (currentUser) {
-        const { data: prof } = await sb.from('profiles').select('user_data').eq('id', currentUser.id).maybeSingle();
-        const prevData = (prof?.user_data && typeof prof.user_data === 'object') ? prof.user_data : {};
-        await sb.from('profiles').update({
-          user_data: {
-            ...prevData,
-            customBoostServices: BOOST_SERVICES
-          }
-        }).eq('id', currentUser.id);
-      }
-
-      renderBoostGrid();
-      renderAdminPanel();
-      updateUI();
       showToast(`Đã thêm gói cày thuê: ${title}`);
+      await loadPublicBoostServices();
     }
 
     async function adminDeleteBoostService(id) {
       if (!isAdminLoggedIn()) return;
-      BOOST_SERVICES = BOOST_SERVICES.filter(b => b.id !== id);
-      if (currentUser) {
-        const { data: prof } = await sb.from('profiles').select('user_data').eq('id', currentUser.id).maybeSingle();
-        const prevData = (prof?.user_data && typeof prof.user_data === 'object') ? prof.user_data : {};
-        await sb.from('profiles').update({
-          user_data: {
-            ...prevData,
-            customBoostServices: BOOST_SERVICES
-          }
-        }).eq('id', currentUser.id);
-      }
-      renderBoostGrid();
-      renderAdminPanel();
-      updateUI();
+      const cleanId = String(id).replace(/^BST_DB_/, '');
+      const { error } = await sb.from('boost_accounts').delete().eq('id', cleanId);
+      if (error) { showToast('Lỗi xóa gói cày thuê: ' + error.message); return; }
       showToast('Đã xóa gói cày thuê.');
+      await loadPublicBoostServices();
     }
 
     async function adminCreateAccount() {
@@ -3251,11 +3230,13 @@
         .on('postgres_changes', { event: '*', schema: 'public', table: 'game_accounts' }, () => {
           loadAdminAndCatalogFromSupabase();
         })
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'boost_accounts' }, () => {
+          loadPublicBoostServices();
+        })
         .on('postgres_changes', { event: '*', schema: 'public', table: 'profiles' }, (payload) => {
           if (currentUser && payload.new?.id === currentUser.id && !isSyncingCloud) {
             syncProfileFromSupabase(currentUser);
           } else {
-            loadPublicBoostServices();
             loadGlobalAnnouncementFromSupabase();
             if (isAdminLoggedIn()) loadAdminCashflowData();
           }
