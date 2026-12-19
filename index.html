@@ -1223,7 +1223,6 @@
       renderAnnouncementBanner();
     }
 
-    // ĐỌC GÓI CÀY THUÊ TỪ BẢNG RIÊNG boost_accounts
     async function loadPublicBoostServices() {
       const { data, error } = await sb
         .from('boost_accounts')
@@ -1475,6 +1474,7 @@
       renderUserInboxNotices();
     }
 
+    // ĐỌC DANH SÁCH TRƯNG BÀY TỪ VIEW CÔNG KHAI public_game_accounts (KHÔNG LỘ USER/PASS/COOKIE)
     function getBuyAccounts() {
       return dbAccounts
         .filter(a => a.kind === 'BUY' && a.is_available !== false)
@@ -1488,8 +1488,8 @@
           badge: a.badge || 'MỚI',
           specs: Array.isArray(a.specs) && a.specs.length ? a.specs : [a.game, 'Trắng TT'],
           img: a.img || DEFAULT_ACC_IMG,
-          user: a.account_user,
-          pass: a.account_pass,
+          user: a.account_user || 'Giao sau khi thanh toán',
+          pass: a.account_pass || 'Giao sau khi thanh toán',
           note: a.note || 'Giao tự động'
         }));
     }
@@ -1506,8 +1506,8 @@
           badge: a.badge || 'MỚI',
           specs: Array.isArray(a.specs) && a.specs.length ? a.specs : [a.game, 'Có Cookie'],
           img: a.img || DEFAULT_ACC_IMG,
-          user: a.account_user,
-          pass: a.account_pass,
+          user: a.account_user || 'Giao sau khi thuê',
+          pass: a.account_pass || 'Giao sau khi thuê',
           cookie: a.account_cookie || ''
         }));
     }
@@ -1521,8 +1521,8 @@
           game: a.game,
           title: a.title,
           desc: a.note || 'Tài khoản miễn phí',
-          user: a.account_user,
-          pass: a.account_pass
+          user: a.account_user || 'Nhận khi quay trúng',
+          pass: a.account_pass || 'Nhận khi quay trúng'
         }));
     }
 
@@ -1667,10 +1667,12 @@
       renderAdminPanel();
       updateUI();
 
-      try {
-        await sb.from('game_accounts').update({ is_available: false }).eq('id', dbId);
-      } catch (e) {
-        console.warn('Cập nhật is_available trên Supabase:', e?.message || e);
+      if (isAdminLoggedIn()) {
+        try {
+          await sb.from('game_accounts').update({ is_available: false }).eq('id', dbId);
+        } catch (e) {
+          console.warn('Cập nhật is_available trên Supabase:', e?.message || e);
+        }
       }
     }
 
@@ -2089,8 +2091,9 @@
     }
 
     async function loadAdminAndCatalogFromSupabase() {
+      const catalogSource = isAdminLoggedIn() ? 'game_accounts' : 'public_game_accounts';
       const { data: accs } = await sb
-        .from('game_accounts')
+        .from(catalogSource)
         .select('*')
         .eq('is_available', true)
         .order('created_at', { ascending: false });
@@ -2370,7 +2373,6 @@
       showToast(`Nhận được: ${picked.title}!`);
     }
 
-    // THÊM & XÓA GÓI CÀY THUÊ VÀO BẢNG RIÊNG boost_accounts
     async function adminAddBoostService() {
       if (!isAdminLoggedIn()) { showToast('Chỉ Admin mới thêm được gói cày thuê!'); return; }
       const game = (document.getElementById('adm-boost-game')?.value || '').trim() || 'Game';
@@ -2531,7 +2533,7 @@
             <div>
               <span class="font-black text-cyan-300">[${a.kind}]</span>
               <strong class="text-white ml-1">${a.title}</strong>
-              <div class="text-[11px] font-mono text-slate-400">TK: ${a.account_user} | MK: ${a.account_pass}</div>
+              ${a.account_user ? `<div class="text-[11px] font-mono text-slate-400">TK: ${a.account_user} | MK: ${a.account_pass || '***'}</div>` : `<div class="text-[11px] text-slate-400">Thông tin đăng nhập được ẩn công khai</div>`}
             </div>
             <button onclick="adminDeleteAccount('${a.id}')" class="bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white px-2.5 py-1 rounded-lg font-bold">Xóa</button>
           </div>
