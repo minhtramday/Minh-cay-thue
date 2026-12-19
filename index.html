@@ -254,7 +254,7 @@
             <span class="text-[11px] sm:text-xs font-mono font-bold bg-slate-950/80 border border-amber-500/30 text-amber-300 px-2 py-0.5 rounded-lg">Lượt: <span id="home-wheel-spins">0</span></span>
           </div>
           <div class="text-base sm:text-2xl font-black text-white">Vòng quay voucher</div>
-          <p class="text-[11px] sm:text-sm text-amber-200/80 mt-1 line-clamp-2">Quay voucher giảm giá tới 50%.</p>
+          <p class="text-[11px] sm:text-sm text-amber-200/80 mt-1 line-clamp-2">Quay voucher giảm giá tới 35%.</p>
           <div class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-amber-300">Mở →</div>
         </button>
 
@@ -384,7 +384,7 @@
         </div>
       </div>
 
-      <!-- ĐƠN CÀY THUÊ CỦA TÀI KHOẢN NGƯỜI CÀY -->
+      <!-- ĐƠN CÀY THUÊ CỦA TÀI KHOẢN -->
       <div class="bg-cardbg border border-rose-500/30 rounded-2xl p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <h3 class="font-extrabold text-sm sm:text-base flex items-center gap-2 text-rose-300">
@@ -516,7 +516,7 @@
 
         <div class="lg:col-span-6 space-y-4">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> VÒNG QUAY VOUCHER
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> VÒNG QUAY VOUCHER (TỐI ĐA 35%)
           </div>
           <h2 class="text-xl sm:text-2xl font-black text-white">Vòng Quay Voucher</h2>
           <p class="text-xs sm:text-sm text-slate-300">
@@ -638,7 +638,7 @@
           </button>
         </div>
 
-        <!-- CÁCH 1: NGÂN HÀNG / QR (VCB.PNG + STK 1063953042) -->
+        <!-- CÁCH 1: NGÂN HÀNG / QR -->
         <div id="topup-panel-bank" class="bg-slate-950/80 border border-cyan-500/30 rounded-2xl p-4 sm:p-5 space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-sm sm:text-base font-black text-cyan-300">Cách 1: Nạp Qua Ngân Hàng (VCB)</h3>
@@ -754,7 +754,7 @@
       </div>
     </section>
 
-    <!-- QUẢN TRỊ ADMIN THU GỌN (CHỈ HIỆN CHO hc3321515@gmail.com) -->
+    <!-- QUẢN TRỊ ADMIN THU GỌN -->
     <section id="sec-admin" class="app-section hidden space-y-3.5">
       <button type="button" onclick="switchSection('home')" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold transition">
         ← Quay lại
@@ -769,7 +769,6 @@
           <span class="text-xs font-mono text-emerald-400">hc3321515@gmail.com</span>
         </div>
 
-        <!-- NẠP TIỀN NHANH THEO GMAIL -->
         <div class="bg-slate-950/80 border border-emerald-500/35 rounded-xl p-3 space-y-2.5">
           <div class="text-xs font-extrabold text-emerald-300">Cộng Tiền Nhanh Theo Gmail</div>
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
@@ -785,7 +784,6 @@
           <div id="adm-topup-result" class="hidden rounded-xl px-3 py-2 text-xs border"></div>
         </div>
 
-        <!-- 1. THU GỌN: NGƯỜI DÙNG, TRỪ TIỀN & DÒNG TIỀN -->
         <details class="bg-slate-950/80 border border-slate-800 rounded-xl overflow-hidden">
           <summary class="cursor-pointer px-3.5 py-2.5 text-xs font-extrabold text-cyan-300 flex items-center justify-between hover:bg-slate-900/70">
             <span>1. Người Dùng, Trừ Tiền & Dòng Tiền</span>
@@ -853,7 +851,6 @@
           </div>
         </details>
 
-        <!-- 2. THU GỌN: ĐĂNG ACC LÊN KHO -->
         <details class="bg-slate-950/80 border border-slate-800 rounded-xl overflow-hidden">
           <summary class="cursor-pointer px-3.5 py-2.5 text-xs font-extrabold text-cyan-300 flex items-center justify-between hover:bg-slate-900/70">
             <span>2. Đăng Acc Lên Kho</span>
@@ -886,7 +883,6 @@
           </div>
         </details>
 
-        <!-- 3. THU GỌN: TẠO CODE QUÀ TẶNG -->
         <details class="bg-slate-950/80 border border-slate-800 rounded-xl overflow-hidden">
           <summary class="cursor-pointer px-3.5 py-2.5 text-xs font-extrabold text-emerald-300 flex items-center justify-between hover:bg-slate-900/70">
             <span>3. Tạo Code (Voucher / Lượt Quay / Money)</span>
@@ -899,7 +895,7 @@
                 <option value="free_spin">Lượt quay Free Acc</option>
                 <option value="wheel_spin">Lượt quay Vòng quay</option>
                 <option value="money">Money (tiền cộng ví)</option>
-                <option value="voucher_percent">Voucher giảm %</option>
+                <option value="voucher_percent">Voucher giảm % (tối đa 35%)</option>
                 <option value="voucher_fixed">Voucher giảm tiền</option>
               </select>
               <input id="adm-code-spins" type="number" min="1" value="2" placeholder="Giá trị" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
@@ -912,7 +908,6 @@
           </div>
         </details>
 
-        <!-- 4. THU GỌN: THÊM GÓI CÀY THUÊ -->
         <details class="bg-slate-950/80 border border-slate-800 rounded-xl overflow-hidden" open>
           <summary class="cursor-pointer px-3.5 py-2.5 text-xs font-extrabold text-rose-300 flex items-center justify-between hover:bg-slate-900/70">
             <span>4. Thêm Gói Cày Thuê</span>
@@ -935,7 +930,6 @@
           </div>
         </details>
 
-        <!-- 5. THU GỌN: DANH SÁCH ACC ĐANG CÓ TRÊN HỆ THỐNG -->
         <details class="bg-slate-950/80 border border-slate-800 rounded-xl overflow-hidden">
           <summary class="cursor-pointer px-3.5 py-2.5 text-xs font-extrabold text-amber-300 flex items-center justify-between hover:bg-slate-900/70">
             <span>5. Danh Sách Acc Đang Có</span>
@@ -987,7 +981,7 @@
     </div>
   </div>
 
-  <!-- MODAL THÔNG BÁO (CHỈ HIỆN 1 LẦN CHO MỖI THÔNG BÁO MỚI) -->
+  <!-- MODAL THÔNG BÁO -->
   <div id="admin-notice-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-3">
     <div class="bg-slate-900 border border-amber-500/50 rounded-2xl max-w-md w-full p-4 sm:p-5 space-y-4 shadow-2xl">
       <div class="flex items-start justify-between gap-2">
@@ -1038,6 +1032,7 @@
     const DISCORD_BOOST_WEBHOOK_URL = 'https://discord.com/api/webhooks/1583653534430400653/BVXFX2xwbEpGQaI2NrdG7sg4QuRHDBk3WeISW-yQgRk8qXlypz9u7FmIR0Pq-RjRp5_t';
     const TSR_CARD_ENDPOINT = `${SUPABASE_URL}/functions/v1/Tsr-card`;
     const ANNOUNCEMENT_TTL_MS = 3600 * 1000;
+    const MAX_DISCOUNT_PERCENT = 35;
     const BANK_CODE_BY_AMOUNT = {
       20000: 'Nap20k',
       50000: 'Nap50k',
@@ -1082,7 +1077,7 @@
       'MONEY10K': { type: 'money', value: 10000, label: '+10.000đ vào ví' },
       'MONEY20K': { type: 'money', value: 20000, label: '+20.000đ vào ví' },
       'VOUCHER20': { type: 'voucher_percent', value: 20, label: 'Voucher Giảm 20%' },
-      'VOUCHER50': { type: 'voucher_percent', value: 50, label: 'Voucher Giảm 50%' },
+      'VOUCHER35': { type: 'voucher_percent', value: 35, label: 'Voucher Giảm 35%' },
       'GIAM15K': { type: 'voucher_fixed', value: 15000, label: 'Voucher Giảm 15.000đ' }
     };
 
@@ -1090,15 +1085,23 @@
 
     let BOOST_SERVICES = [];
 
-    const WHEEL_PRIZES = [
-      { label: 'Chúc may mắn', type: 'none', value: 0, weight: 40, color: '#475569' },
-      { label: 'Giảm 10%', type: 'percent', value: 10, weight: 25, color: '#ec4899' },
-      { label: 'Giảm 15K', type: 'fixed', value: 15000, weight: 16, color: '#10b981' },
-      { label: 'Giảm 20%', type: 'percent', value: 20, weight: 10, color: '#8b5cf6' },
-      { label: 'Giảm 25K', type: 'fixed', value: 25000, weight: 5, color: '#14b8a6' },
-      { label: 'Giảm 30%', type: 'percent', value: 30, weight: 3, color: '#f59e0b' },
-      { label: 'Giảm 50%', type: 'percent', value: 50, weight: 1, color: '#ef4444' }
+    // 8 ô phần thưởng, tổng trọng số = 100:
+    // - 2 ô "Giảm 35%" (mỗi ô 1/100 -> tổng 2/100 lượt quay)
+    // - 6 ô "Chúc may mắn" (mỗi ô 98/6 / 100 -> tổng 98/100 lượt quay)
+    const WHEEL_REWARDS_2X = [
+      { label: 'Chúc may mắn', type: 'none', value: 0, weight: 98 / 6, color: '#334155' },
+      { label: 'Giảm 35%', type: 'percent', value: 35, weight: 1, color: '#ef4444' },
+      { label: 'Chúc may mắn', type: 'none', value: 0, weight: 98 / 6, color: '#1e293b' },
+      { label: 'Chúc may mắn', type: 'none', value: 0, weight: 98 / 6, color: '#475569' },
+      { label: 'Giảm 35%', type: 'percent', value: 35, weight: 1, color: '#f97316' },
+      { label: 'Chúc may mắn', type: 'none', value: 0, weight: 98 / 6, color: '#1e293b' },
+      { label: 'Chúc may mắn', type: 'none', value: 0, weight: 98 / 6, color: '#334155' },
+      { label: 'Chúc may mắn', type: 'none', value: 0, weight: 98 / 6, color: '#0f172a' }
     ];
+
+    function clampDiscountPercent(val) {
+      return Math.max(0, Math.min(Number(val) || 0, MAX_DISCOUNT_PERCENT));
+    }
 
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, s => ({
@@ -1555,6 +1558,13 @@
     function normalizeState(raw, fallbackName = 'MinhGamer') {
       const base = makeDefaultState(fallbackName);
       if (!raw || typeof raw !== 'object') return base;
+      const safeVouchers = (Array.isArray(raw.vouchers) ? raw.vouchers : base.vouchers).map(v => {
+        if (v && v.type === 'percent') {
+          const safePct = clampDiscountPercent(v.value);
+          return { ...v, value: safePct, label: `Voucher Giảm ${safePct}%` };
+        }
+        return v;
+      });
       return {
         username: typeof raw.username === 'string' && raw.username.trim() ? raw.username.trim() : base.username,
         balance: Number(raw.balance ?? 0),
@@ -1566,7 +1576,7 @@
         unlockedFreePool: Array.isArray(raw.unlockedFreePool) ? raw.unlockedFreePool : [],
         inventory: Array.isArray(raw.inventory) ? raw.inventory : [],
         boostOrders: Array.isArray(raw.boostOrders) ? raw.boostOrders : [],
-        vouchers: Array.isArray(raw.vouchers) ? raw.vouchers : base.vouchers,
+        vouchers: safeVouchers,
         inboxNotices: Array.isArray(raw.inboxNotices) ? raw.inboxNotices : [],
         history: Array.isArray(raw.history) ? raw.history : base.history
       };
@@ -1610,7 +1620,7 @@
         .eq('id', currentUser.id);
 
       if (error) {
-        console.warn('Lỗi đồng bộ hồ sơ:', error.message);
+        showToast('Lỗi đồng bộ hồ sơ: ' + error.message);
       }
     }
 
@@ -1648,13 +1658,14 @@
       showToast('Đã xóa lịch sử của bạn!');
     }
 
-    function pickWeightedItem(items, weightKey = 'w') {
-      const total = items.reduce((sum, item) => sum + Number(item[weightKey] || 0), 0);
+    function pickWeightedItem(items, weightKey = 'weight') {
+      const total = items.reduce((sum, item) => sum + Math.max(0, Number(item[weightKey] || 0)), 0);
       if (total <= 0) return items[0];
       let roll = Math.random() * total;
       for (const item of items) {
-        roll -= Number(item[weightKey] || 0);
-        if (roll <= 0) return item;
+        const w = Math.max(0, Number(item[weightKey] || 0));
+        if (roll < w) return item;
+        roll -= w;
       }
       return items[items.length - 1];
     }
@@ -1714,15 +1725,16 @@
       }
 
       if (type === 'voucher_percent') {
-        state.vouchers.unshift({ id: 'VC-' + Math.floor(1000 + Math.random() * 9000), label: `Giảm ${val}% (${code})`, type: 'percent', value: val });
-        state.history.unshift({ time: 'Vừa xong', text: `Code [${code}]: Voucher giảm ${val}%`, amount: '0đ', positive: true });
-        return `Nhận Voucher giảm ${val}%!`;
+        const safePct = clampDiscountPercent(val);
+        state.vouchers.unshift({ id: 'VC-' + Math.floor(1000 + Math.random() * 9000), label: `Giảm ${safePct}% (${code})`, type: 'percent', value: safePct });
+        state.history.unshift({ time: 'Vừa xong', text: `Code [${code}]: Voucher giảm ${safePct}%`, amount: '0đ', positive: true });
+        return `Nhận Voucher Giảm ${safePct}%!`;
       }
 
       if (type === 'voucher_fixed') {
         state.vouchers.unshift({ id: 'VC-' + Math.floor(1000 + Math.random() * 9000), label: `Giảm ${fmtMoney(val)} (${code})`, type: 'fixed', value: val });
         state.history.unshift({ time: 'Vừa xong', text: `Code [${code}]: Voucher giảm ${fmtMoney(val)}`, amount: '0đ', positive: true });
-        return `Nhận Voucher giảm ${fmtMoney(val)}!`;
+        return `Nhận Voucher Giảm ${fmtMoney(val)}!`;
       }
 
       state.hiddenFreeSpins += val;
@@ -1756,7 +1768,7 @@
           } else if (code.startsWith('SPIN') || code.startsWith('WHEEL')) {
             reward = { type: 'wheel_spin', value: rawSpins };
           } else if (code.startsWith('VOUCHER') || code.startsWith('SALE')) {
-            reward = { type: 'voucher_percent', value: rawSpins };
+            reward = { type: 'voucher_percent', value: clampDiscountPercent(rawSpins) };
           } else {
             reward = { type: 'free_spin', value: rawSpins };
           }
@@ -2475,7 +2487,8 @@
       if (!isAdminLoggedIn()) { showToast('Chỉ Admin mới tạo được code!'); return; }
       let code = document.getElementById('adm-code-name').value.trim().toUpperCase();
       const rewardType = document.getElementById('adm-code-reward-type').value;
-      const spins = Math.max(1, Number(document.getElementById('adm-code-spins').value || 1));
+      const rawVal = Math.max(1, Number(document.getElementById('adm-code-spins').value || 1));
+      const spins = (rewardType === 'voucher_percent') ? clampDiscountPercent(rawVal) : rawVal;
       const max_uses = Math.max(1, Number(document.getElementById('adm-code-max').value || 100));
 
       if (!code) { showToast('Nhập mã code!'); return; }
@@ -2668,6 +2681,15 @@
 
     function closeModal() { document.getElementById('action-modal').classList.add('hidden'); }
 
+    function calcDiscountedPrice(basePrice, voucher) {
+      if (!voucher) return basePrice;
+      if (voucher.type === 'percent') {
+        const pct = clampDiscountPercent(voucher.value);
+        return Math.max(0, Math.round(basePrice * (100 - pct) / 100));
+      }
+      return Math.max(0, basePrice - Number(voucher.value || 0));
+    }
+
     function openBuyModal(id) {
       const acc = getBuyAccounts().find(a => a.id === id);
       if (!acc) { showToast('Acc này vừa được người khác mua!'); renderBuyGrid(); return; }
@@ -2682,7 +2704,7 @@
           <div class="flex justify-between"><span class="text-slate-400">Giá gốc:</span><span class="font-mono text-slate-300">${fmtMoney(acc.price)}</span></div>
         </div>
         <div>
-          <label class="text-[11px] text-slate-400 block mb-1">Voucher:</label>
+          <label class="text-[11px] text-slate-400 block mb-1">Voucher (tối đa 35%):</label>
           <select id="buy-voucher-select" onchange="recalcBuyPrice(${acc.price})" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-amber-300 font-bold">${voucherOptions}</select>
         </div>
         <div class="flex items-center justify-between bg-cyan-950/40 border border-cyan-500/30 px-3 py-2.5 rounded-xl">
@@ -2707,13 +2729,9 @@
           return;
         }
         const idx = document.getElementById('buy-voucher-select').value;
-        let final = acc.price;
-        let discountAmt = 0;
-        if (idx !== '') {
-          const v = state.vouchers[Number(idx)];
-          final = v.type === 'percent' ? Math.max(0, Math.round(acc.price * (100 - v.value) / 100)) : Math.max(0, acc.price - v.value);
-          discountAmt = Math.max(0, acc.price - final);
-        }
+        const v = idx !== '' ? state.vouchers[Number(idx)] : null;
+        const final = calcDiscountedPrice(acc.price, v);
+        const discountAmt = Math.max(0, acc.price - final);
         if (state.balance < final) { closeModal(); showToast('Số dư không đủ!'); switchSection('topup'); return; }
 
         const { data: rpcRes, error: rpcErr } = await sb.rpc('buy_game_account', {
@@ -2754,12 +2772,8 @@
 
     function recalcBuyPrice(basePrice) {
       const idx = document.getElementById('buy-voucher-select').value;
-      let final = basePrice;
-      if (idx !== '') {
-        const v = state.vouchers[Number(idx)];
-        final = v.type === 'percent' ? Math.max(0, Math.round(basePrice * (100 - v.value) / 100)) : Math.max(0, basePrice - v.value);
-      }
-      document.getElementById('buy-final-price').textContent = fmtMoney(final);
+      const v = idx !== '' ? state.vouchers[Number(idx)] : null;
+      document.getElementById('buy-final-price').textContent = fmtMoney(calcDiscountedPrice(basePrice, v));
     }
 
     function openRentModal(id) {
@@ -2831,11 +2845,13 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            content: `🔔 **ĐƠN CÀY THUÊ MỚI** — Mã: \`${order.id}\``,
+            content: `🔔 **ĐƠN CÀY THUÊ MỚI** — Gói: **${order.game} • ${order.serviceTitle}** (\`${order.id}\`)`,
             embeds: [{
-              title: `${order.game} • ${order.serviceTitle}`,
+              title: `Gói: ${order.serviceTitle}`,
+              description: `Game: **${order.game}** • Giá: **${fmtMoney(order.price)}**`,
               color: 15158332,
               fields: [
+                { name: 'Gói cày thuê', value: `**${order.game} — ${order.serviceTitle}**`, inline: false },
                 { name: 'Người đặt', value: `${order.playerEmail || order.playerUsername || 'Khách'}`, inline: true },
                 { name: 'Giá gói', value: fmtMoney(order.price), inline: true },
                 { name: 'Thời gian duyệt dự kiến', value: order.adminReviewWindow, inline: false },
@@ -2845,15 +2861,6 @@
               ],
               footer: { text: `Trạng thái: ${order.status}` },
               timestamp: new Date().toISOString()
-            }],
-            components: [{
-              type: 1,
-              components: [{
-                type: 2,
-                style: 3,
-                label: 'Đã hoàn thành đơn',
-                custom_id: `complete_boost_${order.id}`
-              }]
             }]
           })
         });
@@ -2863,6 +2870,10 @@
     }
 
     function markBoostOrderCompleted(orderId) {
+      if (!isAdminLoggedIn()) {
+        showToast('Chỉ Admin mới có quyền xác nhận hoàn thành đơn!');
+        return;
+      }
       const idx = (state.boostOrders || []).findIndex(o => o.id === orderId);
       if (idx === -1) return;
       if (state.boostOrders[idx].status === 'Đã hoàn thành đơn') {
@@ -2916,11 +2927,30 @@
       btn.className = 'bg-rose-600 hover:bg-rose-500 text-white font-black py-2.5 rounded-xl text-xs shadow-lg';
       btn.textContent = 'Đặt Đơn Ngay';
       btn.onclick = async () => {
+        if (!currentUser) {
+          closeModal();
+          showToast('Vui lòng đăng nhập tài khoản trước khi đặt cày thuê!');
+          switchSection('profile');
+          return;
+        }
         const u = document.getElementById('boost-user').value.trim();
         const p = document.getElementById('boost-pass').value.trim();
         const otp = document.getElementById('boost-otp').value.trim();
         if (!u || !p) { showToast('Nhập đầy đủ Tài khoản và Mật khẩu game!'); return; }
         if (state.balance < b.price) { closeModal(); showToast('Số dư không đủ!'); switchSection('topup'); return; }
+
+        const { data: rpcBoost, error: rpcBoostErr } = await sb.rpc('place_boost_order', {
+          p_service_id: b.dbId,
+          p_price: b.price
+        });
+
+        if (rpcBoostErr || !rpcBoost?.ok) {
+          showToast('Đặt đơn thất bại (chưa trừ tiền): ' + (rpcBoostErr?.message || 'Lỗi không xác định'));
+          return;
+        }
+
+        const charged = Number(rpcBoost.charged ?? b.price);
+        state.balance = Number(rpcBoost.new_balance ?? Math.max(0, Number(state.balance || 0) - charged));
 
         const now = Date.now();
         const reviewStart = new Date(now + 5 * 60000).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
@@ -2931,7 +2961,7 @@
           id: 'BOOST-' + Date.now(),
           game: b.game,
           serviceTitle: b.title,
-          price: b.price,
+          price: charged,
           estimatedDuration: b.time,
           adminReviewWindow,
           gameUser: u,
@@ -2944,19 +2974,17 @@
           completedAt: ''
         };
 
-        state.balance -= b.price;
         state.boostOrders = Array.isArray(state.boostOrders) ? state.boostOrders : [];
         state.boostOrders.unshift(order);
         state.history.unshift({
           time: 'Vừa xong',
           text: `Cày thuê [${b.game}]: ${b.title} (${u}) • Duyệt: ${adminReviewWindow}`,
-          amount: '-' + fmtMoney(b.price),
+          amount: '-' + fmtMoney(charged),
           positive: false,
           isBoost: true
         });
 
         saveState();
-        logTransactionSupabase('boost_order', -b.price, `Cày thuê [${b.game}]: ${b.title}`);
         await sendBoostOrderToDiscord(order);
 
         closeModal();
@@ -2967,24 +2995,46 @@
       document.getElementById('action-modal').classList.remove('hidden');
     }
 
-    let currentAngle = 0, isSpinning = false;
-    function drawWheel() {
+    let isSpinning = false;
+    window._wheelAngle = window._wheelAngle || 0;
+
+    function suspenseEaseOut(t) {
+      const clamped = Math.max(0, Math.min(1, t));
+      return 1 - Math.pow(1 - clamped, 5);
+    }
+
+    function drawWheel(angle = window._wheelAngle) {
       const canvas = document.getElementById('wheel-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      const cx = canvas.width / 2, cy = canvas.height / 2, radius = cx - 6;
-      const arc = (2 * Math.PI) / WHEEL_PRIZES.length;
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const radius = cx - 6;
+      const arc = (2 * Math.PI) / WHEEL_REWARDS_2X.length;
+
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      WHEEL_PRIZES.forEach((prize, i) => {
-        const angle = currentAngle + i * arc;
-        ctx.beginPath(); ctx.fillStyle = prize.color; ctx.moveTo(cx, cy);
-        ctx.arc(cx, cy, radius, angle, angle + arc); ctx.lineTo(cx, cy); ctx.fill();
-        ctx.strokeStyle = '#090D16'; ctx.lineWidth = 2; ctx.stroke();
+      WHEEL_REWARDS_2X.forEach((prize, i) => {
+        const a0 = angle + i * arc;
+        const a1 = a0 + arc;
+        ctx.beginPath();
+        ctx.fillStyle = prize.color;
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, a0, a1);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = '#090D16';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
         ctx.save();
-        ctx.translate(cx + Math.cos(angle + arc / 2) * (radius * 0.64), cy + Math.sin(angle + arc / 2) * (radius * 0.64));
-        ctx.rotate(angle + arc / 2);
-        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif';
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(prize.label, 0, 0);
+        ctx.translate(cx + Math.cos(a0 + arc / 2) * (radius * 0.66), cy + Math.sin(a0 + arc / 2) * (radius * 0.66));
+        ctx.rotate(a0 + arc / 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 11px "Be Vietnam Pro", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(prize.label, 0, 0);
         ctx.restore();
       });
     }
@@ -2996,36 +3046,55 @@
         document.getElementById('wheel-log').textContent = 'Chưa có lượt quay. Nhập mã code để nhận lượt.';
         return;
       }
+
       state.freeSpins -= 1;
       saveState();
       isSpinning = true;
 
-      const pickedPrize = pickWeightedItem(WHEEL_PRIZES, 'weight');
-      const winIndex = Math.max(0, WHEEL_PRIZES.indexOf(pickedPrize));
-      const arc = (2 * Math.PI) / WHEEL_PRIZES.length;
-      const finalAngle = 6 * 2 * Math.PI + (-Math.PI / 2 - (winIndex * arc + arc / 2));
-      const startAngle = currentAngle % (2 * Math.PI);
-      const startTime = performance.now(), duration = 3500;
+      const pickedPrize = pickWeightedItem(WHEEL_REWARDS_2X, 'weight');
+      const winIndex = Math.max(0, WHEEL_REWARDS_2X.indexOf(pickedPrize));
+      const arc = (2 * Math.PI) / WHEEL_REWARDS_2X.length;
+
+      const targetModAngle = ((-Math.PI / 2 - (winIndex * arc + arc / 2)) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+      const startAngle = (window._wheelAngle || 0) % (2 * Math.PI);
+      let deltaMod = (targetModAngle - startAngle + 2 * Math.PI) % (2 * Math.PI);
+      if (deltaMod < 0.05) deltaMod += 2 * Math.PI;
+
+      const extraTurns = 10;
+      const totalDelta = extraTurns * 2 * Math.PI + deltaMod;
+      const startTime = performance.now();
+      const durationMs = 5200;
 
       function animate(now) {
-        const p = Math.min((now - startTime) / duration, 1);
-        currentAngle = startAngle + (finalAngle - startAngle) * (1 - Math.pow(1 - p, 4));
-        drawWheel();
-        if (p < 1) requestAnimationFrame(animate);
-        else {
+        const progress = Math.min(1, (now - startTime) / durationMs);
+        const eased = suspenseEaseOut(progress);
+        const current = startAngle + totalDelta * eased;
+        window._wheelAngle = current;
+        drawWheel(current);
+
+        if (progress < 1) {
+          requestAnimationFrame(animate);
+        } else {
           isSpinning = false;
-          const prize = WHEEL_PRIZES[winIndex];
-          if (prize.type === 'none') {
+          if (pickedPrize.type === 'none') {
             document.getElementById('wheel-log').textContent = 'Chúc may mắn lần sau! Lần này chưa trúng voucher.';
             showToast('Chúc may mắn lần sau!');
           } else {
-            state.vouchers.unshift({ id: 'VC-' + Math.floor(1000 + Math.random() * 9000), label: `Voucher ${prize.label}`, type: prize.type, value: prize.value });
-            document.getElementById('wheel-log').textContent = `Trúng Voucher ${prize.label}!`;
-            showToast(`Trúng Voucher ${prize.label}!`);
+            const safeVal = clampDiscountPercent(pickedPrize.value);
+            const label = `Giảm ${safeVal}%`;
+            state.vouchers.unshift({
+              id: 'VC-' + Math.floor(1000 + Math.random() * 9000),
+              label: `Voucher ${label}`,
+              type: 'percent',
+              value: safeVal
+            });
+            document.getElementById('wheel-log').textContent = `Trúng Voucher ${label}!`;
+            showToast(`Trúng Voucher ${label}!`);
           }
           saveState();
         }
       }
+
       requestAnimationFrame(animate);
     }
 
@@ -3160,7 +3229,7 @@
                 </div>
                 ${isDone
                   ? `<div class="text-[11px] font-bold text-emerald-400">✓ Đã hoàn thành đơn (${escapeHtml(o.completedAt || 'Xong')})</div>`
-                  : `<button type="button" onclick="markBoostOrderCompleted('${o.id}')" class="w-full bg-emerald-600/25 hover:bg-emerald-600 border border-emerald-500/40 text-emerald-200 hover:text-white py-1.5 rounded-lg text-xs font-bold transition">Xác nhận: Đã hoàn thành đơn</button>`
+                  : `<div class="text-[11px] font-semibold text-amber-300">⏳ Chờ Admin xác nhận hoàn thành</div>`
                 }
               </div>
             `;
