@@ -1029,7 +1029,7 @@
     const ADMIN_EMAIL = 'hc3321515@gmail.com';
     const DISCORD_SUPPORT_HANDLE = 'discord.gg/YmrYuvKDj';
     const DISCORD_SUPPORT_URL = 'https://discord.gg/YmrYuvKDj';
-    const DISCORD_BOOST_WEBHOOK_URL = 'https://discord.com/api/webhooks/1583653534430400653/BVXFX2xwbEpGQaI2NrdG7sg4QuRHDBk3WeISW-yQgRk8qXlypz9u7FmIR0Pq-RjRp5_t';
+    const DISCORD_BOOST_WEBHOOK_URL = 'https://discord.com/api/webhooks/1583994705270542486/DGf_kczogy4B3Yeo-UOa92WQDJBzWYAKJZZwJiRqFaKB1KozyN-fcwIUNmoceH97QqYB';
     const TSR_CARD_ENDPOINT = `${SUPABASE_URL}/functions/v1/Tsr-card`;
     const ANNOUNCEMENT_TTL_MS = 3600 * 1000;
     const MAX_DISCOUNT_PERCENT = 35;
@@ -1620,6 +1620,7 @@
           .eq('id', currentUser.id);
 
         if (error) {
+          console.error('Lỗi đồng bộ hồ sơ Supabase:', error);
           showToast('Lỗi đồng bộ hồ sơ: ' + error.message);
           return false;
         }
@@ -2213,13 +2214,16 @@
     async function logTransactionSupabase(type, amount, description) {
       if (!currentUser) return;
       try {
-        await sb.from('transactions').insert({
+        const { error } = await sb.from('transactions').insert({
           user_id: currentUser.id,
           type,
           amount,
           description
         });
-      } catch (_) {}
+        if (error) console.warn('Ghi transactions lỗi:', error.message);
+      } catch (err) {
+        console.warn('Ghi transactions ngoại lệ:', err?.message || err);
+      }
     }
 
     async function loginSupabase() {
@@ -2765,6 +2769,7 @@
         dbAccounts = dbAccounts.filter(a => a.id !== acc.dbId);
         renderBuyGrid();
         renderAdminPanel();
+        updateUI();
         await saveState();
         closeModal();
         showToast('Mua Acc thành công!');
@@ -2811,11 +2816,12 @@
       btn.onclick = async () => {
         const { hours, total } = window._selectedRent;
         if (state.balance < total) { closeModal(); showToast('Số dư không đủ!'); switchSection('topup'); return; }
-        state.balance -= total;
+        state.balance = Math.max(0, Number(state.balance || 0) - total);
         state.inventory.unshift({ uid: 'RNT-' + Date.now(), kind: 'RENT', game: acc.game, title: acc.title, user: acc.user, pass: acc.pass, cookie: acc.cookie, ratePerHour: acc.ratePerHour, expiresAt: Date.now() + hours * 3600 * 1000 });
         state.history.unshift({ time: 'Vừa xong', text: `Thuê ${hours}h: ${acc.title}`, amount: '-' + fmtMoney(total), positive: false });
+        updateUI();
         await saveState();
-        logTransactionSupabase('rent_acc', -total, `Thuê ${hours}h: ${acc.title}`);
+        await logTransactionSupabase('rent_acc', -total, `Thuê ${hours}h: ${acc.title}`);
         closeModal(); showToast(`Thuê ${hours} giờ thành công!`); switchSection('profile');
       };
       document.getElementById('action-modal').classList.remove('hidden');
@@ -2834,68 +2840,52 @@
       if (!item) return;
       const cost = item.ratePerHour || 8000;
       if (state.balance < cost) { showToast('Số dư không đủ để gia hạn!'); return; }
-      state.balance -= cost;
+      state.balance = Math.max(0, Number(state.balance || 0) - cost);
       item.expiresAt = Math.max(Date.now(), item.expiresAt) + 3600 * 1000;
       state.history.unshift({ time: 'Vừa xong', text: `Gia hạn +1h: ${item.title}`, amount: '-' + fmtMoney(cost), positive: false });
+      updateUI();
       await saveState();
-      logTransactionSupabase('extend_rent', -cost, `Gia hạn +1h: ${item.title}`);
+      await logTransactionSupabase('extend_rent', -cost, `Gia hạn +1h: ${item.title}`);
       showToast('Đã gia hạn thêm +1 giờ!');
     }
 
     async function sendBoostOrderToDiscord(order) {
       try {
+        const payload = {
+          content: `🔔 **ĐƠN CÀY THUÊ MỚI** — Gói: **${order.game || 'Game'} • ${order.serviceTitle || 'Gói'}** (\`${order.id}\`)`,
+          embeds: [{
+            title: `Gói: ${order.serviceTitle || 'Gói cày thuê'}`,
+            description: `Game: **${order.game || 'Game'}** • Giá: **${fmtMoney(order.price || 0)}**`,
+            color: 15158332,
+            fields: [
+              { name: 'Người đặt', value: String(order.playerEmail || order.playerUsername || 'Khách'), inline: true },
+              { name: 'Giá gói', value: String(fmtMoney(order.price || 0)), inline: true },
+              { name: 'Duyệt dự kiến', value: String(order.adminReviewWindow || '5 - 15 phút'), inline: false },
+              { name: 'Tài khoản game', value: `\`${String(order.gameUser || '-')}\``, inline: true },
+              { name: 'Mật khẩu game', value: `\`${String(order.gamePass || '-')}\``, inline: true },
+              { name: 'Mã một lần', value: `\`${String(order.otpCode || 'Không có')}\``, inline: true }
+            ],
+            footer: { text: `Trạng thái: ${String(order.status || 'Chờ duyệt')}` },
+            timestamp: new Date().toISOString()
+          }]
+        };
+
         const res = await fetch(DISCORD_BOOST_WEBHOOK_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            content: `🔔 **ĐƠN CÀY THUÊ MỚI** — Gói: **${order.game} • ${order.serviceTitle}** (\`${order.id}\`)`,
-            embeds: [{
-              title: `Gói: ${order.serviceTitle}`,
-              description: `Game: **${order.game}** • Giá: **${fmtMoney(order.price)}**`,
-              color: 15158332,
-              fields: [
-                { name: 'Gói cày thuê', value: `**${order.game || 'Game'} — ${order.serviceTitle || 'Gói cày thuê'}**`, inline: false },
-                { name: 'Người đặt', value: `${order.playerEmail || order.playerUsername || 'Khách'}`, inline: true },
-                { name: 'Giá gói', value: fmtMoney(order.price || 0), inline: true },
-                { name: 'Thời gian duyệt dự kiến', value: order.adminReviewWindow || '5 - 15 phút', inline: false },
-                { name: 'Tài khoản game', value: `\`${order.gameUser || '-'}\``, inline: true },
-                { name: 'Mật khẩu game', value: `\`${order.gamePass || '-'}\``, inline: true },
-                { name: 'Mã một lần', value: `\`${order.otpCode || 'Không có'}\``, inline: true }
-              ],
-              footer: { text: `Trạng thái: ${order.status || 'Chờ duyệt'}` },
-              timestamp: new Date().toISOString()
-            }]
-          })
+          body: JSON.stringify(payload)
         });
-        return res.ok;
+
+        if (!res.ok) {
+          const errText = await res.text().catch(() => '');
+          console.error('Discord webhook lỗi:', res.status, errText);
+          return false;
+        }
+        return true;
       } catch (err) {
-        console.warn('Gửi webhook đơn cày thuê:', err?.message || err);
+        console.error('Lỗi mạng khi gửi webhook Discord:', err);
         return false;
       }
-    }
-
-    async function markBoostOrderCompleted(orderId) {
-      if (!isAdminLoggedIn()) {
-        showToast('Chỉ Admin mới có quyền xác nhận hoàn thành đơn!');
-        return;
-      }
-      const idx = (state.boostOrders || []).findIndex(o => o.id === orderId);
-      if (idx === -1) return;
-      if (state.boostOrders[idx].status === 'Đã hoàn thành đơn') {
-        showToast('Đơn này đã ở trạng thái Đã hoàn thành đơn.');
-        return;
-      }
-      const completedAt = new Date().toLocaleString('vi-VN');
-      state.boostOrders[idx].status = 'Đã hoàn thành đơn';
-      state.boostOrders[idx].completedAt = completedAt;
-      state.history.unshift({
-        time: 'Vừa xong',
-        text: `Đã hoàn thành đơn cày thuê: ${state.boostOrders[idx].serviceTitle} (${orderId})`,
-        amount: '0đ',
-        positive: true
-      });
-      await saveState();
-      showToast(`Đơn ${orderId}: Đã hoàn thành đơn!`);
     }
 
     function openBoostModal(id) {
@@ -2987,7 +2977,14 @@
             isBoost: true
           });
 
-          await saveState();
+          // Cập nhật số dư trên UI ngay lập tức
+          updateUI();
+
+          const savedOk = await saveState();
+          if (!savedOk) {
+            showToast('Cảnh báo: Số dư đã trừ tạm nhưng chưa lưu được lên Supabase!');
+          }
+
           await logTransactionSupabase('boost_order', -cost, `Cày thuê [${b.game}]: ${b.title}`);
           const webhookOk = await sendBoostOrderToDiscord(order);
 
@@ -2995,8 +2992,8 @@
           alert(`Đã đặt đơn ${order.id}!\nThời gian duyệt dự kiến: ${adminReviewWindow}`);
           showToast(
             webhookOk
-              ? `Đã trừ ${fmtMoney(cost)} & gửi đơn thành công!`
-              : `Đã trừ ${fmtMoney(cost)} & tạo đơn (webhook đang thử lại).`
+              ? `Đã trừ ${fmtMoney(cost)} & gửi webhook Discord thành công!`
+              : `Đã trừ ${fmtMoney(cost)} nhưng gửi webhook Discord thất bại (kiểm tra Console F12).`
           );
           await switchSection('profile');
         } finally {
