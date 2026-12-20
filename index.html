@@ -1665,6 +1665,19 @@
       showToast('Đã xóa lịch sử của bạn!');
     }
 
+    async function deleteBoostOrder(orderId) {
+      if (!orderId) return;
+      if (!confirm('Bạn có chắc muốn xóa đơn cày thuê này không?')) return;
+
+      state.boostOrders = (Array.isArray(state.boostOrders) ? state.boostOrders : []).filter(o => o.id !== orderId);
+      const savedOk = await saveState();
+      if (savedOk) {
+        showToast('Đã xóa đơn cày thuê!');
+      } else {
+        showToast('Đã xóa trên giao diện nhưng lưu Supabase bị lỗi!');
+      }
+    }
+
     function pickWeightedItem(items, weightKey = 'weight') {
       const total = items.reduce((sum, item) => sum + Math.max(0, Number(item[weightKey] || 0)), 0);
       if (total <= 0) return items[0];
@@ -2943,12 +2956,32 @@
         btn.textContent = 'Đang xử lý...';
 
         try {
-          state.balance = Math.max(0, currentBal - cost);
-
           const now = Date.now();
           const reviewStart = new Date(now + 5 * 60000).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
           const reviewEnd = new Date(now + 15 * 60000).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
           const adminReviewWindow = `5 - 15 phút (khoảng ${reviewStart} - ${reviewEnd})`;
+          const txDesc = `Cày thuê [${b.game}]: ${b.title} (${u})`;
+
+          // Trừ tiền trực tiếp trên máy chủ qua RPC
+          const { data: rpcBal, error: rpcErr } = await sb.rpc('create_boost_order_and_deduct', {
+            p_cost: cost,
+            p_description: txDesc
+          });
+
+          if (rpcErr) {
+            console.warn('RPC create_boost_order_and_deduct lỗi:', rpcErr.message);
+            if (String(rpcErr.message || '').toLowerCase().includes('so du khong du')) {
+              closeModal();
+              showToast('Số dư không đủ trên máy chủ!');
+              switchSection('topup');
+              return;
+            }
+            state.balance = Math.max(0, currentBal - cost);
+          } else if (typeof rpcBal !== 'undefined' && rpcBal !== null) {
+            state.balance = Math.max(0, Number(rpcBal));
+          } else {
+            state.balance = Math.max(0, currentBal - cost);
+          }
 
           const order = {
             id: 'BOOST-' + now,
@@ -2971,29 +3004,30 @@
           state.boostOrders.unshift(order);
           state.history.unshift({
             time: 'Vừa xong',
-            text: `Cày thuê [${b.game}]: ${b.title} (${u}) • Duyệt: ${adminReviewWindow}`,
+            text: `${txDesc} • Duyệt: ${adminReviewWindow}`,
             amount: '-' + fmtMoney(cost),
             positive: false,
             isBoost: true
           });
 
-          // Cập nhật số dư trên UI ngay lập tức
           updateUI();
 
           const savedOk = await saveState();
-          if (!savedOk) {
-            showToast('Cảnh báo: Số dư đã trừ tạm nhưng chưa lưu được lên Supabase!');
+          if (!savedOk && rpcErr) {
+            showToast('Lỗi lưu số dư lên Supabase — hãy chạy SQL RPC hướng dẫn!');
           }
 
-          await logTransactionSupabase('boost_order', -cost, `Cày thuê [${b.game}]: ${b.title}`);
+          if (rpcErr) {
+            await logTransactionSupabase('boost_order', -cost, txDesc);
+          }
           const webhookOk = await sendBoostOrderToDiscord(order);
 
           closeModal();
           alert(`Đã đặt đơn ${order.id}!\nThời gian duyệt dự kiến: ${adminReviewWindow}`);
           showToast(
             webhookOk
-              ? `Đã trừ ${fmtMoney(cost)} & gửi webhook Discord thành công!`
-              : `Đã trừ ${fmtMoney(cost)} nhưng gửi webhook Discord thất bại (kiểm tra Console F12).`
+              ? `Đã trừ ${fmtMoney(cost)} & gửi webhook Discord!`
+              : `Đã trừ ${fmtMoney(cost)} (kiểm tra Console nếu webhook lỗi).`
           );
           await switchSection('profile');
         } finally {
@@ -3228,9 +3262,12 @@
               <div class="bg-slate-900 border ${isDone ? 'border-emerald-500/40' : 'border-rose-500/30'} rounded-xl p-3.5 space-y-2 text-xs">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-mono text-[11px] text-slate-400">${escapeHtml(o.id)} • ${escapeHtml(o.game)}</span>
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${isDone ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${escapeHtml(o.status)}</span>
+                  <div class="flex items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${isDone ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${escapeHtml(o.status)}</span>
+                    <button type="button" onclick="deleteBoostOrder('${escapeHtml(o.id)}')" class="bg-rose-600/25 hover:bg-rose-600 border border-rose-500/40 text-rose-300 hover:text-white px-2 py-0.5 rounded-lg text-[10px] font-bold transition">Xóa đơn</button>
+                  </div>
                 </div>
-                <div class="font-bold text-sm text-white">${escapeHtml(o.serviceTitle)}</div>
+                <div class="font-bold text-sm text-white">${escapeHtml(o.serviceTitle)} • <span class="font-mono text-rose-400">${fmtMoney(o.price || 0)}</span></div>
                 <div class="text-[11px] text-amber-300">Thời gian duyệt dự kiến: <strong>${escapeHtml(o.adminReviewWindow || '5 - 15 phút')}</strong></div>
                 <div class="bg-slate-950 border border-slate-800 rounded-lg p-2 font-mono text-[11px] space-y-0.5 text-slate-300">
                   <div>TK: <strong class="text-white">${escapeHtml(o.gameUser)}</strong> • MK: <strong class="text-cyan-300">${escapeHtml(o.gamePass)}</strong></div>
