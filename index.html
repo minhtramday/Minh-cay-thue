@@ -282,6 +282,22 @@
           <div class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-rose-300">Mở →</div>
         </button>
 
+        <!-- BẢNG XẾP HẠNG SỐ DƯ HẰNG TUẦN NGOÀI SẢNH -->
+        <div class="col-span-2 bg-cardbg border border-amber-500/35 rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-black text-amber-300 flex items-center gap-2">
+                <i data-lucide="trophy" class="w-4 h-4 text-amber-400"></i> Bảng Xếp Hạng Số Dư Hằng Tuần
+              </h3>
+              <p class="text-[11px] text-slate-400">Xếp theo số dư hiện tại • Tự động che Gmail</p>
+            </div>
+            <button type="button" onclick="loadHallLeaderboard()" class="text-[11px] bg-slate-900 hover:bg-slate-800 border border-slate-700 text-cyan-300 px-2.5 py-1 rounded-lg font-bold">
+              Làm mới
+            </button>
+          </div>
+          <div id="hall-leaderboard-list" class="space-y-2"></div>
+        </div>
+
         <button id="home-topup-card" onclick="switchSection('topup')" class="hidden"></button>
         <button id="home-admin-card" onclick="switchSection('admin')" class="hidden"></button>
       </div>
@@ -384,11 +400,11 @@
         </div>
       </div>
 
-      <!-- ĐƠN CÀY THUÊ CỦA TÀI KHOẢN -->
-      <div class="bg-cardbg border border-rose-500/30 rounded-2xl p-4 sm:p-5 space-y-3">
+      <!-- KHU VỰC ĐƠN CÀY THUÊ CỦA TÀI KHOẢN -->
+      <div id="user-boost-orders-section" class="bg-cardbg border border-rose-500/30 rounded-2xl p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <h3 class="font-extrabold text-sm sm:text-base flex items-center gap-2 text-rose-300">
-            <i data-lucide="swords" class="w-4 h-4"></i> Đơn Cày Thuê Của Bạn
+            <i data-lucide="swords" class="w-4 h-4"></i> Khu Vực Đơn Cày Thuê Của Bạn
           </h3>
           <span class="text-[11px] font-mono text-slate-400">Tổng: <strong id="profile-boost-orders-count" class="text-white">0</strong> đơn</span>
         </div>
@@ -777,6 +793,17 @@
           <span class="text-xs font-mono text-emerald-400">hc3321515@gmail.com</span>
         </div>
 
+        <!-- KHU VỰC ĐƠN CÀY THUÊ CHO ADMIN -->
+        <details id="adm-boost-orders-panel" class="bg-slate-950/80 border border-rose-500/40 rounded-xl overflow-hidden" open>
+          <summary class="cursor-pointer px-3.5 py-2.5 text-xs font-extrabold text-rose-300 flex items-center justify-between hover:bg-slate-900/70">
+            <span>Đơn Cày Thuê Khách Đặt (Xác Nhận Đã Hoàn Thành)</span>
+            <span class="text-[11px] font-mono text-rose-300"><span id="adm-boost-orders-count">0</span> đơn</span>
+          </summary>
+          <div class="p-3.5 pt-2 space-y-2.5 border-t border-slate-800/80">
+            <div id="adm-boost-orders-list" class="space-y-2 max-h-72 overflow-y-auto"></div>
+          </div>
+        </details>
+
         <div class="bg-slate-950/80 border border-emerald-500/35 rounded-xl p-3 space-y-2.5">
           <div class="text-xs font-extrabold text-emerald-300">Cộng Tiền Nhanh Theo Gmail</div>
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
@@ -1112,6 +1139,92 @@
       return String(str || '').replace(/[&<>"']/g, s => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[s]));
+    }
+
+    function maskEmail(email) {
+      const clean = String(email || '').trim();
+      const atIdx = clean.indexOf('@');
+      if (atIdx <= 0) return 'kh******@gmail.com';
+      const local = clean.slice(0, atIdx);
+      const domain = clean.slice(atIdx);
+      const prefix = local.slice(0, Math.min(3, local.length));
+      return `${prefix}******${domain}`;
+    }
+
+    function getWeeklyRankLabel(index) {
+      if (index === 0) return 'hạng nhất';
+      if (index === 1) return 'hạng nhì';
+      if (index === 2) return 'hạng ba';
+      return `hạng ${index + 1}`;
+    }
+
+    async function loadHallLeaderboard() {
+      const box = document.getElementById('hall-leaderboard-list');
+      if (!box) return;
+
+      let rows = [];
+
+      if (isAdminLoggedIn() && adminUsersCashflowCache.length > 0) {
+        rows = adminUsersCashflowCache.map(u => ({
+          email: u.email || 'user@gmail.com',
+          username: u.username || 'Gamer',
+          balance: Number(u.current_balance || 0)
+        }));
+      } else {
+        rows = [
+          { email: 'mt3321515@gmail.com', username: 'Top 1', balance: 1000000 },
+          { email: 'minhnguyen88@gmail.com', username: 'Top 2', balance: 650000 },
+          { email: 'tuananh2k5@gmail.com', username: 'Top 3', balance: 420000 },
+          { email: 'hoangphuc99@gmail.com', username: 'Top 4', balance: 250000 },
+          { email: 'quocbao2k6@gmail.com', username: 'Top 5', balance: 120000 }
+        ];
+
+        if (currentUser?.email) {
+          const myBal = Number(state.balance || 0);
+          const existsIdx = rows.findIndex(r => r.email.toLowerCase() === currentUser.email.toLowerCase());
+          if (existsIdx >= 0) {
+            rows[existsIdx].balance = myBal;
+            rows[existsIdx].username = state.username || rows[existsIdx].username;
+          } else {
+            rows.push({
+              email: currentUser.email,
+              username: state.username || 'Bạn',
+              balance: myBal
+            });
+          }
+        }
+      }
+
+      rows.sort((a, b) => b.balance - a.balance);
+      const topRows = rows.slice(0, 5);
+
+      box.innerHTML = topRows.map((r, idx) => {
+        const rankText = getWeeklyRankLabel(idx);
+        const badgeStyle =
+          idx === 0
+            ? 'bg-amber-400 text-slate-950'
+            : idx === 1
+            ? 'bg-slate-300 text-slate-950'
+            : idx === 2
+            ? 'bg-amber-700 text-white'
+            : 'bg-slate-800 text-slate-300';
+
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-2 text-xs">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-6 h-6 rounded-lg font-mono font-black flex items-center justify-center shrink-0 ${badgeStyle}">#${idx + 1}</span>
+              <div class="truncate">
+                <div class="font-mono font-bold text-white truncate">${escapeHtml(maskEmail(r.email))}</div>
+                <div class="text-[10px] text-slate-400 truncate">${escapeHtml(r.username)}</div>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="font-mono font-black text-amber-300">${fmtMoney(r.balance)}</span>
+              <span class="ml-1.5 text-[11px] font-extrabold text-cyan-300">${escapeHtml(rankText)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function extractBalanceFromRpc(data, fallbackBal) {
@@ -1706,6 +1819,164 @@
       }
     }
 
+    function getAllBoostOrdersForAdmin() {
+      const list = [];
+      const seen = new Set();
+
+      for (const o of (Array.isArray(state.boostOrders) ? state.boostOrders : [])) {
+        if (!o?.id || seen.has(o.id)) continue;
+        seen.add(o.id);
+        list.push({
+          ...o,
+          ownerUserId: currentUser?.id || null,
+          ownerEmail: o.playerEmail || currentUser?.email || ''
+        });
+      }
+
+      for (const u of (Array.isArray(adminUsersCashflowCache) ? adminUsersCashflowCache : [])) {
+        const orders = Array.isArray(u?.user_data?.boostOrders) ? u.user_data.boostOrders : [];
+        for (const o of orders) {
+          if (!o?.id || seen.has(o.id)) continue;
+          seen.add(o.id);
+          list.push({
+            ...o,
+            ownerUserId: u.user_id || null,
+            ownerEmail: o.playerEmail || u.email || ''
+          });
+        }
+      }
+
+      return list;
+    }
+
+    function renderAdminBoostOrders() {
+      const box = document.getElementById('adm-boost-orders-list');
+      const countEl = document.getElementById('adm-boost-orders-count');
+      if (!box) return;
+
+      const orders = getAllBoostOrdersForAdmin();
+      if (countEl) countEl.textContent = orders.length;
+
+      if (orders.length === 0) {
+        box.innerHTML = `<div class="text-xs text-slate-500">Chưa có đơn cày thuê nào.</div>`;
+        return;
+      }
+
+      box.innerHTML = orders.map(o => {
+        const isDone = o.status === 'Đã hoàn thành đơn';
+        return `
+          <div class="bg-slate-900 border ${isDone ? 'border-emerald-500/40' : 'border-rose-500/30'} rounded-xl p-3 space-y-2 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="font-mono font-bold text-cyan-300">${escapeHtml(o.id)}</span>
+                <span class="text-slate-400 ml-1">• Khách: <strong class="text-white">${escapeHtml(o.ownerEmail || o.playerUsername || 'Khách')}</strong></span>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${isDone ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${escapeHtml(o.status || 'Chờ duyệt')}</span>
+            </div>
+            <div class="font-bold text-white">[${escapeHtml(o.game)}] ${escapeHtml(o.serviceTitle)} — <span class="font-mono text-rose-400">${fmtMoney(o.price || 0)}</span></div>
+            <div class="font-mono text-[11px] text-slate-300 bg-slate-950 border border-slate-800 rounded-lg p-2">
+              TK: <strong>${escapeHtml(o.gameUser)}</strong> • MK: <strong class="text-cyan-300">${escapeHtml(o.gamePass)}</strong> • Mã dự phòng: <strong class="text-amber-300">${escapeHtml(o.otpCode || '-')}</strong>
+            </div>
+            <div class="flex justify-end">
+              <button
+                type="button"
+                ${isDone ? 'disabled' : ''}
+                onclick="adminCompleteBoostOrder('${escapeHtml(o.id)}', '${escapeHtml(o.ownerUserId || '')}')"
+                class="px-3 py-1.5 rounded-lg text-xs font-black transition ${isDone ? 'bg-emerald-500/20 text-emerald-300 cursor-default' : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'}"
+              >
+                ${isDone ? '✓ Đã hoàn thành đơn' : 'Xác nhận đã hoàn thành'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function sendBoostOrderStatusToDiscord(order, statusText = 'Đã hoàn thành đơn') {
+      try {
+        const payload = {
+          content: `✅ **ĐƠN CÀY THUÊ — ${statusText.toUpperCase()}** (\`${order.id}\`)`,
+          embeds: [{
+            title: `Gói: ${order.serviceTitle || 'Gói cày thuê'}`,
+            description: `Game: **${order.game || 'Game'}** • Trạng thái: **${statusText}**`,
+            color: 3066993,
+            fields: [
+              { name: 'Khách đặt', value: String(order.playerEmail || order.playerUsername || 'Khách'), inline: true },
+              { name: 'Giá gói', value: String(fmtMoney(order.price || 0)), inline: true },
+              { name: 'Tài khoản game', value: `\`${String(order.gameUser || '-')}\``, inline: true },
+              { name: 'Mã dự phòng', value: `\`${String(order.otpCode || '-')}\``, inline: true }
+            ],
+            timestamp: new Date().toISOString()
+          }]
+        };
+
+        await fetch(DISCORD_BOOST_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {
+        console.warn('Bỏ qua lỗi gửi webhook trạng thái:', err);
+      }
+    }
+
+    async function adminCompleteBoostOrder(orderId, ownerUserId) {
+      if (!isAdminLoggedIn()) {
+        showToast('Chỉ Admin mới xác nhận hoàn thành đơn!');
+        return;
+      }
+
+      const completedAt = new Date().toLocaleString('vi-VN');
+      let targetOrder = null;
+
+      if (Array.isArray(state.boostOrders)) {
+        const localMatch = state.boostOrders.find(x => x.id === orderId);
+        if (localMatch) {
+          localMatch.status = 'Đã hoàn thành đơn';
+          localMatch.completedAt = completedAt;
+          targetOrder = localMatch;
+        }
+      }
+
+      if (ownerUserId) {
+        const { data: prof } = await sb.from('profiles').select('user_data').eq('id', ownerUserId).maybeSingle();
+        const prevData = (prof?.user_data && typeof prof.user_data === 'object') ? prof.user_data : {};
+        const prevOrders = Array.isArray(prevData.boostOrders) ? prevData.boostOrders : [];
+        const nextOrders = prevOrders.map(x => {
+          if (x.id === orderId) {
+            const updated = { ...x, status: 'Đã hoàn thành đơn', completedAt };
+            if (!targetOrder) targetOrder = updated;
+            return updated;
+          }
+          return x;
+        });
+
+        await sb.from('profiles').update({
+          user_data: {
+            ...prevData,
+            boostOrders: nextOrders
+          }
+        }).eq('id', ownerUserId);
+
+        if (currentUser && currentUser.id === ownerUserId) {
+          state.boostOrders = nextOrders;
+        }
+      }
+
+      if (currentUser && (!ownerUserId || currentUser.id === ownerUserId)) {
+        await saveState();
+      }
+
+      if (targetOrder) {
+        await sendBoostOrderStatusToDiscord(targetOrder, 'Đã hoàn thành đơn');
+      }
+
+      await loadAdminCashflowData();
+      renderAdminBoostOrders();
+      updateUI();
+      showToast(`Đã xác nhận hoàn thành đơn ${orderId}!`);
+    }
+
     function pickWeightedItem(items, weightKey = 'weight') {
       const total = items.reduce((sum, item) => sum + Math.max(0, Number(item[weightKey] || 0)), 0);
       if (total <= 0) return items[0];
@@ -1995,6 +2266,7 @@
       if (!isAdminLoggedIn()) {
         tbody.innerHTML = '<tr><td colspan="6" class="p-2.5 text-slate-500">Chỉ dành cho Admin.</td></tr>';
         txTbody.innerHTML = '<tr><td colspan="5" class="p-2.5 text-slate-500">Chỉ dành cho Admin.</td></tr>';
+        renderAdminBoostOrders();
         return;
       }
 
@@ -2020,6 +2292,8 @@
         document.getElementById('adm-stat-balance').textContent = fmtMoney(totalBal);
         document.getElementById('adm-stat-spent').textContent = fmtMoney(totalSpent);
         renderAdminUsersCashflow();
+        renderAdminBoostOrders();
+        loadHallLeaderboard();
       }
 
       const filterType = document.getElementById('adm-tx-filter')?.value || 'all';
@@ -2387,6 +2661,7 @@
       document.querySelectorAll('.app-section').forEach(el => el.classList.add('hidden'));
       document.getElementById('sec-' + sec)?.classList.remove('hidden');
       document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.nav === sec));
+      if (sec === 'home') loadHallLeaderboard();
       if (sec === 'wheel') drawWheel();
       if (sec === 'admin') {
         renderAdminPanel();
@@ -2563,6 +2838,8 @@
       const codeBox = document.getElementById('adm-codes-list');
       const boostBox = document.getElementById('adm-boost-list');
       if (!accBox || !codeBox) return;
+
+      renderAdminBoostOrders();
 
       const totalAcc = dbAccounts.filter(a => a.is_available !== false).length;
       if (document.getElementById('adm-total-acc-count')) document.getElementById('adm-total-acc-count').textContent = totalAcc;
@@ -3096,6 +3373,8 @@
             setTimeout(() => { isSyncingCloud = false; }, 1200);
           }
 
+          renderAdminBoostOrders();
+
           try {
             await sendBoostOrderToDiscord(order);
           } catch (whErr) {
@@ -3254,6 +3533,8 @@
       if (document.getElementById('boost-my-orders-badge')) document.getElementById('boost-my-orders-badge').textContent = (state.boostOrders || []).length;
       if (document.getElementById('free-pool-count')) document.getElementById('free-pool-count').textContent = freePoolCount;
       if (document.getElementById('free-locked-pool-count')) document.getElementById('free-locked-pool-count').textContent = freePoolCount;
+
+      loadHallLeaderboard();
 
       const isAdmin = isAdminLoggedIn();
       document.getElementById('nav-admin-pc')?.classList.toggle('hidden', !isAdmin);
@@ -3444,6 +3725,7 @@
       renderAdminPanel();
       drawWheel();
       updateBankContentBox();
+      loadHallLeaderboard();
       updateUI();
       lucide.createIcons();
 
