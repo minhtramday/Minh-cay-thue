@@ -2962,7 +2962,17 @@
           const adminReviewWindow = `5 - 15 phút (khoảng ${reviewStart} - ${reviewEnd})`;
           const txDesc = `Cày thuê [${b.game}]: ${b.title} (${u})`;
 
-          const nextBal = Math.max(0, currentBal - cost);
+          const { data: deductedBal, error: rpcErr } = await sb.rpc('boost_deduct_balance', {
+            p_amount: cost,
+            p_reason: txDesc
+          });
+
+          if (rpcErr) {
+            showToast('Trừ tiền thất bại: ' + rpcErr.message);
+            return;
+          }
+
+          const nextBal = Number(deductedBal ?? Math.max(0, currentBal - cost));
           state.balance = nextBal;
 
           const order = {
@@ -3007,7 +3017,7 @@
               }
             }
 
-            const { error: profErr } = await sb
+            await sb
               .from('profiles')
               .update({
                 username: state.username,
@@ -3030,12 +3040,6 @@
                 }
               })
               .eq('id', currentUser.id);
-
-            if (profErr) {
-              console.warn('Update profiles lỗi:', profErr.message);
-            }
-
-            await logTransactionSupabase('boost_order', -cost, txDesc);
           } finally {
             setTimeout(() => { isSyncingCloud = false; }, 1200);
           }
