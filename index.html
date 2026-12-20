@@ -2891,12 +2891,12 @@
 
         if (!res.ok) {
           const errText = await res.text().catch(() => '');
-          console.error('Discord webhook lỗi:', res.status, errText);
+          console.warn('Discord webhook trả về trạng thái:', res.status, errText);
           return false;
         }
         return true;
       } catch (err) {
-        console.error('Lỗi mạng khi gửi webhook Discord:', err);
+        console.warn('Bỏ qua lỗi gửi webhook Discord:', err);
         return false;
       }
     }
@@ -2962,25 +2962,7 @@
           const adminReviewWindow = `5 - 15 phút (khoảng ${reviewStart} - ${reviewEnd})`;
           const txDesc = `Cày thuê [${b.game}]: ${b.title} (${u})`;
 
-          let nextBal = Math.max(0, currentBal - cost);
-
-          const { data: rpcBal, error: rpcErr } = await sb.rpc('create_boost_order_and_deduct', {
-            p_cost: cost,
-            p_description: txDesc
-          });
-
-          if (!rpcErr && typeof rpcBal !== 'undefined' && rpcBal !== null) {
-            nextBal = Math.max(0, Number(rpcBal));
-          } else {
-            const { error: updErr } = await sb
-              .from('profiles')
-              .update({ balance: nextBal })
-              .eq('id', currentUser.id);
-            if (updErr) {
-              console.warn('Update profiles.balance lỗi:', updErr.message);
-            }
-          }
-
+          const nextBal = Math.max(0, currentBal - cost);
           state.balance = nextBal;
 
           const order = {
@@ -3012,41 +2994,57 @@
 
           isSyncingCloud = true;
           try {
-            const { data: existingProf } = await sb.from('profiles').select('user_data').eq('id', currentUser.id).maybeSingle();
+            const { data: existingProf } = await sb
+              .from('profiles')
+              .select('user_data')
+              .eq('id', currentUser.id)
+              .maybeSingle();
+
             const preservedFlags = {};
             if (existingProf?.user_data && typeof existingProf.user_data === 'object') {
               for (const k of ['isBanned', 'bannedUntil', 'banReason', 'globalAnnouncement']) {
                 if (k in existingProf.user_data) preservedFlags[k] = existingProf.user_data[k];
               }
             }
-            await sb.from('profiles').update({
-              username: state.username,
-              balance: state.balance,
-              user_data: {
-                ...preservedFlags,
+
+            const { error: profErr } = await sb
+              .from('profiles')
+              .update({
                 username: state.username,
-                balance: state.balance,
-                totalTopup: Number(state.totalTopup || 0),
-                freeSpins: Number(state.freeSpins || 0),
-                hiddenFreeSpins: Number(state.hiddenFreeSpins || 0),
-                usedAdminCodes: state.usedAdminCodes,
-                usedBankCodes: state.usedBankCodes,
-                unlockedFreePool: state.unlockedFreePool,
-                inventory: state.inventory,
-                boostOrders: state.boostOrders,
-                vouchers: state.vouchers,
-                inboxNotices: state.inboxNotices,
-                history: state.history
-              }
-            }).eq('id', currentUser.id);
+                balance: nextBal,
+                user_data: {
+                  ...preservedFlags,
+                  username: state.username,
+                  balance: nextBal,
+                  totalTopup: Number(state.totalTopup || 0),
+                  freeSpins: Number(state.freeSpins || 0),
+                  hiddenFreeSpins: Number(state.hiddenFreeSpins || 0),
+                  usedAdminCodes: state.usedAdminCodes,
+                  usedBankCodes: state.usedBankCodes,
+                  unlockedFreePool: state.unlockedFreePool,
+                  inventory: state.inventory,
+                  boostOrders: state.boostOrders,
+                  vouchers: state.vouchers,
+                  inboxNotices: state.inboxNotices,
+                  history: state.history
+                }
+              })
+              .eq('id', currentUser.id);
+
+            if (profErr) {
+              console.warn('Update profiles lỗi:', profErr.message);
+            }
+
+            await logTransactionSupabase('boost_order', -cost, txDesc);
           } finally {
-            isSyncingCloud = false;
+            setTimeout(() => { isSyncingCloud = false; }, 1200);
           }
 
-          if (rpcErr) {
-            await logTransactionSupabase('boost_order', -cost, txDesc);
+          try {
+            await sendBoostOrderToDiscord(order);
+          } catch (whErr) {
+            console.warn('Webhook bỏ qua lỗi:', whErr);
           }
-          await sendBoostOrderToDiscord(order);
 
           updateUI();
           closeModal();
