@@ -2962,26 +2962,26 @@
           const adminReviewWindow = `5 - 15 phút (khoảng ${reviewStart} - ${reviewEnd})`;
           const txDesc = `Cày thuê [${b.game}]: ${b.title} (${u})`;
 
-          // Trừ tiền trực tiếp trên máy chủ qua RPC
+          let nextBal = Math.max(0, currentBal - cost);
+
           const { data: rpcBal, error: rpcErr } = await sb.rpc('create_boost_order_and_deduct', {
             p_cost: cost,
             p_description: txDesc
           });
 
-          if (rpcErr) {
-            console.warn('RPC create_boost_order_and_deduct lỗi:', rpcErr.message);
-            if (String(rpcErr.message || '').toLowerCase().includes('so du khong du')) {
-              closeModal();
-              showToast('Số dư không đủ trên máy chủ!');
-              switchSection('topup');
-              return;
-            }
-            state.balance = Math.max(0, currentBal - cost);
-          } else if (typeof rpcBal !== 'undefined' && rpcBal !== null) {
-            state.balance = Math.max(0, Number(rpcBal));
+          if (!rpcErr && typeof rpcBal !== 'undefined' && rpcBal !== null) {
+            nextBal = Math.max(0, Number(rpcBal));
           } else {
-            state.balance = Math.max(0, currentBal - cost);
+            const { error: updErr } = await sb
+              .from('profiles')
+              .update({ balance: nextBal })
+              .eq('id', currentUser.id);
+            if (updErr) {
+              console.warn('Update profiles.balance lỗi:', updErr.message);
+            }
           }
+
+          state.balance = nextBal;
 
           const order = {
             id: 'BOOST-' + now,
@@ -3010,26 +3010,53 @@
             isBoost: true
           });
 
-          updateUI();
-
-          const savedOk = await saveState();
-          if (!savedOk && rpcErr) {
-            showToast('Lỗi lưu số dư lên Supabase — hãy chạy SQL RPC hướng dẫn!');
+          isSyncingCloud = true;
+          try {
+            const { data: existingProf } = await sb.from('profiles').select('user_data').eq('id', currentUser.id).maybeSingle();
+            const preservedFlags = {};
+            if (existingProf?.user_data && typeof existingProf.user_data === 'object') {
+              for (const k of ['isBanned', 'bannedUntil', 'banReason', 'globalAnnouncement']) {
+                if (k in existingProf.user_data) preservedFlags[k] = existingProf.user_data[k];
+              }
+            }
+            await sb.from('profiles').update({
+              username: state.username,
+              balance: state.balance,
+              user_data: {
+                ...preservedFlags,
+                username: state.username,
+                balance: state.balance,
+                totalTopup: Number(state.totalTopup || 0),
+                freeSpins: Number(state.freeSpins || 0),
+                hiddenFreeSpins: Number(state.hiddenFreeSpins || 0),
+                usedAdminCodes: state.usedAdminCodes,
+                usedBankCodes: state.usedBankCodes,
+                unlockedFreePool: state.unlockedFreePool,
+                inventory: state.inventory,
+                boostOrders: state.boostOrders,
+                vouchers: state.vouchers,
+                inboxNotices: state.inboxNotices,
+                history: state.history
+              }
+            }).eq('id', currentUser.id);
+          } finally {
+            isSyncingCloud = false;
           }
 
           if (rpcErr) {
             await logTransactionSupabase('boost_order', -cost, txDesc);
           }
-          const webhookOk = await sendBoostOrderToDiscord(order);
+          await sendBoostOrderToDiscord(order);
 
+          updateUI();
           closeModal();
-          alert(`Đã đặt đơn ${order.id}!\nThời gian duyệt dự kiến: ${adminReviewWindow}`);
-          showToast(
-            webhookOk
-              ? `Đã trừ ${fmtMoney(cost)} & gửi webhook Discord!`
-              : `Đã trừ ${fmtMoney(cost)} (kiểm tra Console nếu webhook lỗi).`
-          );
-          await switchSection('profile');
+
+          document.querySelectorAll('.app-section').forEach(el => el.classList.add('hidden'));
+          document.getElementById('sec-profile')?.classList.remove('hidden');
+          document.querySelectorAll('.tab-btn').forEach(bBtn => bBtn.classList.toggle('active', bBtn.dataset.nav === 'profile'));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+
+          showToast(`Đã đặt đơn & trừ ${fmtMoney(cost)}! Số dư còn: ${fmtMoney(state.balance)}`);
         } finally {
           btn.disabled = false;
           btn.textContent = prevText;
