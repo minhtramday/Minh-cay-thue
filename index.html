@@ -33,8 +33,6 @@
   <style>
     body { background-color: #090D16; color: #F8FAFC; overflow-x: hidden; }
     .glass { background: rgba(17, 24, 39, 0.88); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
-    @keyframes pulse-fast { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
-    .animate-pulse-fast { animation: pulse-fast 1.5s infinite; }
     @keyframes banner-marquee {
       0% { transform: translateX(100%); }
       100% { transform: translateX(-100%); }
@@ -58,19 +56,7 @@
     </div>
   </div>
 
-  <!-- BĂNG RÔN THÔNG BÁO CHẠY NGANG TRÊN CÙNG (HIỆU LỰC 1 GIỜ) -->
-  <div id="top-announcement-banner" class="hidden bg-gradient-to-r from-amber-500/20 via-fuchsia-600/25 to-cyan-500/20 border-b border-amber-400/40 overflow-hidden py-2 px-3">
-    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
-      <div class="overflow-hidden flex-1">
-        <div class="animate-banner-marquee text-xs sm:text-sm font-extrabold text-amber-200">
-          <span id="top-announcement-text"></span>
-        </div>
-      </div>
-      <button type="button" onclick="clearAnnouncementBanner()" title="Ẩn băng rôn" class="text-xs text-slate-300 hover:text-white px-2 py-0.5 rounded bg-slate-900/70 shrink-0">✕</button>
-    </div>
-  </div>
-
-  <!-- HEADER KHUNG GIAO DIỆN WEB -->
+  <!-- HEADER -->
   <header class="sticky top-0 z-40 glass border-b border-slate-800/90">
     <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 cursor-pointer" onclick="switchSection('home')">
@@ -83,7 +69,6 @@
         </div>
       </div>
 
-      <!-- Menu PC -->
       <nav class="hidden lg:flex items-center gap-1 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
         <button onclick="switchSection('profile')" data-nav="profile" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-indigo-300 hover:text-white transition">Tài khoản</button>
         <button onclick="switchSection('buy')" data-nav="buy" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-cyan-300 hover:text-white transition">Mua acc</button>
@@ -95,7 +80,6 @@
         <button id="nav-admin-pc" onclick="switchSection('admin')" data-nav="admin" class="hidden tab-btn px-2.5 py-1.5 rounded-lg text-xs font-black text-amber-300 bg-amber-500/15 border border-amber-500/40 hover:text-white transition">Admin</button>
       </nav>
 
-      <!-- Ví, Admin & Tài khoản -->
       <div class="flex items-center gap-1.5 sm:gap-2">
         <button onclick="switchSection('topup')" class="flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 px-2.5 py-1.5 rounded-xl transition">
           <div class="text-left">
@@ -119,18 +103,12 @@
         </button>
       </div>
     </div>
-
-    <div id="mobile-quick-pills" class="hidden">
-      <span id="owned-count">0</span>
-      <span id="rent-tab-count">0</span>
-      <button id="pill-admin" class="hidden"></button>
-    </div>
   </header>
 
   <!-- NỘI DUNG CHÍNH -->
   <main class="max-w-7xl w-full mx-auto px-3 sm:px-5 pt-4 flex-1 space-y-4">
 
-    <!-- Ô NHẬP CODE ĐA NĂNG ĐƯA RA NGOÀI -->
+    <!-- Ô NHẬP CODE -->
     <div class="bg-cardbg/95 border border-slate-800 rounded-2xl p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center gap-2.5">
       <div class="flex items-center gap-2 shrink-0">
         <span class="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 flex items-center justify-center">
@@ -149,12 +127,12 @@
       </div>
     </div>
 
-    <!-- MÀN HÌNH CHÍNH -->
+    <!-- TRANG CHỦ -->
     <section id="sec-home" class="app-section space-y-4">
       <div class="grid grid-cols-2 gap-2.5 sm:gap-4">
         <button onclick="switchSection('profile')" class="text-left bg-gradient-to-br from-indigo-950/85 to-slate-900 hover:from-indigo-900/75 border-2 border-indigo-500/40 hover:border-indigo-400 rounded-2xl p-3.5 sm:p-6 transition group shadow-lg">
           <div class="flex items-center justify-between mb-2.5">
-            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 flex items-center justify-center group-hover:scale-105 transition">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 flex items-center justify-center">
               <i data-lucide="user-circle" class="w-5 h-5 sm:w-6 sm:h-6"></i>
             </div>
             <span class="text-[11px] sm:text-xs font-mono font-bold bg-slate-950/80 border border-indigo-500/30 text-indigo-300 px-2 py-0.5 rounded-lg">Kho: <span id="home-owned-count">0</span></span>
@@ -166,7 +144,7 @@
 
         <button onclick="switchSection('buy')" class="text-left bg-gradient-to-br from-cyan-950/85 to-slate-900 hover:from-cyan-900/75 border-2 border-cyan-500/40 hover:border-cyan-400 rounded-2xl p-3.5 sm:p-6 transition group shadow-lg">
           <div class="flex items-center justify-between mb-2.5">
-            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 flex items-center justify-center group-hover:scale-105 transition">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 flex items-center justify-center">
               <i data-lucide="shopping-bag" class="w-5 h-5 sm:w-6 sm:h-6"></i>
             </div>
             <span class="text-[11px] sm:text-xs font-mono font-bold bg-slate-950/80 border border-cyan-500/30 text-cyan-300 px-2 py-0.5 rounded-lg">Acc: <span id="home-buy-count">0</span></span>
@@ -178,7 +156,7 @@
 
         <button onclick="switchSection('free')" class="text-left bg-gradient-to-br from-emerald-950/90 to-slate-900 hover:from-emerald-900/80 border-2 border-emerald-500/40 hover:border-emerald-400 rounded-2xl p-3.5 sm:p-6 transition group shadow-lg">
           <div class="flex items-center justify-between mb-2.5">
-            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center group-hover:scale-105 transition">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center">
               <i data-lucide="gift" class="w-5 h-5 sm:w-6 sm:h-6"></i>
             </div>
             <span class="text-[11px] sm:text-xs font-mono font-bold bg-slate-950/80 border border-emerald-500/30 text-emerald-300 px-2 py-0.5 rounded-lg">Acc: <span id="home-free-pool-count">0</span> • Lượt: <span id="home-free-spins">0</span></span>
@@ -190,7 +168,7 @@
 
         <button onclick="switchSection('wheel')" class="text-left bg-gradient-to-br from-amber-950/80 to-slate-900 hover:from-amber-900/70 border-2 border-amber-500/40 hover:border-amber-400 rounded-2xl p-3.5 sm:p-6 transition group shadow-lg">
           <div class="flex items-center justify-between mb-2.5">
-            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center group-hover:scale-105 transition">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center">
               <i data-lucide="disc" class="w-5 h-5 sm:w-6 sm:h-6"></i>
             </div>
             <span class="text-[11px] sm:text-xs font-mono font-bold bg-slate-950/80 border border-amber-500/30 text-amber-300 px-2 py-0.5 rounded-lg">Lượt: <span id="home-wheel-spins">0</span></span>
@@ -202,7 +180,7 @@
 
         <button onclick="switchSection('rent')" class="text-left bg-gradient-to-br from-purple-950/85 to-slate-900 hover:from-purple-900/75 border-2 border-purple-500/40 hover:border-purple-400 rounded-2xl p-3.5 sm:p-6 transition group shadow-lg">
           <div class="flex items-center justify-between mb-2.5">
-            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-purple-500/20 border border-purple-400/40 text-purple-300 flex items-center justify-center group-hover:scale-105 transition">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-purple-500/20 border border-purple-400/40 text-purple-300 flex items-center justify-center">
               <i data-lucide="clock" class="w-5 h-5 sm:w-6 sm:h-6"></i>
             </div>
             <span class="text-[11px] sm:text-xs font-mono font-bold bg-slate-950/80 border border-purple-500/30 text-purple-300 px-2 py-0.5 rounded-lg">Acc: <span id="home-rent-count">0</span></span>
@@ -214,7 +192,7 @@
 
         <button onclick="switchSection('boost')" class="text-left bg-gradient-to-br from-rose-950/80 to-slate-900 hover:from-rose-900/70 border-2 border-rose-500/40 hover:border-rose-400 rounded-2xl p-3.5 sm:p-6 transition group shadow-lg">
           <div class="flex items-center justify-between mb-2.5">
-            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-rose-500/20 border border-rose-400/40 text-rose-300 flex items-center justify-center group-hover:scale-105 transition">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-rose-500/20 border border-rose-400/40 text-rose-300 flex items-center justify-center">
               <i data-lucide="swords" class="w-5 h-5 sm:w-6 sm:h-6"></i>
             </div>
             <span class="text-[11px] sm:text-xs font-mono font-bold bg-slate-950/80 border border-rose-500/30 text-rose-300 px-2 py-0.5 rounded-lg">Gói: <span id="home-boost-count">0</span></span>
@@ -224,7 +202,7 @@
           <div class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-rose-300">Mở →</div>
         </button>
 
-        <!-- BẢNG XẾP HẠNG SỐ DƯ HẰNG TUẦN NGOÀI SẢNH (DỮ LIỆU THẬT TỪ SUPABASE) -->
+        <!-- BẢNG XẾP HẠNG SỐ DƯ THẬT -->
         <div class="col-span-2 bg-cardbg border border-amber-500/35 rounded-2xl p-4 sm:p-5 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
@@ -281,35 +259,23 @@
 
         <div id="auth-guest-box" class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 sm:p-4 space-y-3">
           <div class="grid grid-cols-2 gap-2 bg-slate-900 p-1 rounded-xl border border-slate-800">
-            <button id="tab-auth-login" onclick="setAuthMode('login')" class="py-2 rounded-lg text-xs font-black bg-cyan-500 text-slate-950 transition">
-              Đăng Nhập
-            </button>
-            <button id="tab-auth-register" onclick="setAuthMode('register')" class="py-2 rounded-lg text-xs font-black text-slate-300 hover:text-white transition">
-              Đăng Ký
-            </button>
+            <button id="tab-auth-login" onclick="setAuthMode('login')" class="py-2 rounded-lg text-xs font-black bg-cyan-500 text-slate-950 transition">Đăng Nhập</button>
+            <button id="tab-auth-register" onclick="setAuthMode('register')" class="py-2 rounded-lg text-xs font-black text-slate-300 hover:text-white transition">Đăng Ký</button>
           </div>
-
           <div id="form-login-box" class="space-y-2.5">
-            <div class="text-xs font-bold text-cyan-300">Đăng nhập tài khoản Minh Cày Thuê</div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <input id="login-email" type="email" placeholder="Email của bạn" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-cyan-400">
               <input id="login-password" type="password" placeholder="Mật khẩu" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-cyan-400">
             </div>
-            <button onclick="loginSupabase()" class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black py-2.5 rounded-xl text-xs sm:text-sm transition">
-              Đăng Nhập Ngay
-            </button>
+            <button onclick="loginSupabase()" class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black py-2.5 rounded-xl text-xs sm:text-sm transition">Đăng Nhập Ngay</button>
           </div>
-
           <div id="form-register-box" class="hidden space-y-2.5">
-            <div class="text-xs font-bold text-purple-300">Tạo tài khoản mới tại Minh Cày Thuê</div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <input id="reg-username" type="text" placeholder="Tên hiển thị (VD: MinhVIP)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-purple-400">
+              <input id="reg-username" type="text" placeholder="Tên hiển thị" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-purple-400">
               <input id="reg-email" type="email" placeholder="Email đăng ký" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-purple-400">
               <input id="reg-password" type="password" placeholder="Mật khẩu (>= 6 ký tự)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-purple-400">
             </div>
-            <button onclick="signupSupabase()" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-black py-2.5 rounded-xl text-xs sm:text-sm transition">
-              Đăng Ký Tài Khoản
-            </button>
+            <button onclick="signupSupabase()" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-black py-2.5 rounded-xl text-xs sm:text-sm transition">Đăng Ký Tài Khoản</button>
           </div>
         </div>
 
@@ -323,12 +289,15 @@
     <!-- CÁC SECTION PHỤ -->
     <section id="sec-buy" class="app-section hidden space-y-4">
       <button type="button" onclick="switchSection('home')" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold transition">← Quay lại</button>
-      <div class="bg-cardbg border border-slate-800 rounded-2xl p-6 text-center text-xs text-slate-400">Khu vực Mua acc.</div>
+      <div id="buy-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"></div>
     </section>
 
     <section id="sec-free" class="app-section hidden space-y-4">
       <button type="button" onclick="switchSection('home')" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold transition">← Quay lại</button>
-      <div class="bg-cardbg border border-slate-800 rounded-2xl p-6 text-center text-xs text-slate-400">Khu vực Free acc.</div>
+      <div class="bg-cardbg border border-emerald-500/40 rounded-2xl p-5 text-center space-y-2">
+        <div class="text-sm font-black text-emerald-300">Free Acc • Lượt quay: <span id="hidden-free-spins">0</span></div>
+        <p class="text-xs text-slate-400">Kho hiện có <span id="free-pool-count">0</span> acc miễn phí.</p>
+      </div>
     </section>
 
     <section id="sec-wheel" class="app-section hidden space-y-4">
@@ -341,12 +310,12 @@
 
     <section id="sec-rent" class="app-section hidden space-y-4">
       <button type="button" onclick="switchSection('home')" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold transition">← Quay lại</button>
-      <div class="bg-cardbg border border-slate-800 rounded-2xl p-6 text-center text-xs text-slate-400">Khu vực Thuê acc.</div>
+      <div id="rent-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"></div>
     </section>
 
     <section id="sec-boost" class="app-section hidden space-y-4">
       <button type="button" onclick="switchSection('home')" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold transition">← Quay lại</button>
-      <div class="bg-cardbg border border-slate-800 rounded-2xl p-6 text-center text-xs text-slate-400">Khu vực Cày thuê.</div>
+      <div id="boost-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"></div>
     </section>
 
     <section id="sec-topup" class="app-section hidden space-y-4">
@@ -366,7 +335,7 @@
       </div>
     </section>
 
-    <!-- QUẢN TRỊ ADMIN -->
+    <!-- QUẢN TRỊ ADMIN ĐẦY ĐỦ CÁC MỤC -->
     <section id="sec-admin" class="app-section hidden space-y-3.5">
       <button type="button" onclick="switchSection('home')" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold transition">
         ← Quay lại
@@ -376,7 +345,9 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
           <div>
             <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">ADMIN PANEL</span>
-            <h2 class="text-base sm:text-lg font-black text-white mt-1">Quản Trị Hệ Thống</h2>
+            <h2 class="text-base sm:text-lg font-black text-white mt-1">
+              Quản Trị Hệ Thống (Acc: <span id="adm-total-acc-count" class="font-mono text-cyan-400">0</span> • Gói cày: <span id="adm-boost-pkg-count" class="font-mono text-rose-400">0</span>)
+            </h2>
           </div>
           <span class="text-xs font-mono text-emerald-400">hc3321515@gmail.com</span>
         </div>
@@ -390,17 +361,148 @@
             </div>
             <p class="text-[11px] text-slate-400">Khi OFF, khách chỉ thấy 1 thông báo khóa; Admin đăng nhập vẫn vào bình thường.</p>
           </div>
-          <button
-            id="adm-site-toggle-btn"
-            type="button"
-            onclick="toggleSiteMaintenanceMode()"
-            class="px-4 py-2 rounded-xl text-xs font-black bg-rose-600 hover:bg-rose-500 text-white transition shrink-0"
-          >
+          <button id="adm-site-toggle-btn" type="button" onclick="toggleSiteMaintenanceMode()" class="px-4 py-2 rounded-xl text-xs font-black bg-rose-600 hover:bg-rose-500 text-white transition shrink-0">
             Tắt Web (OFF)
           </button>
         </div>
 
-        <!-- CHAT 1-1 HỖ TRỢ KHÁCH (TỰ XÓA SAU 30 PHÚT) -->
+        <!-- CỘNG TIỀN NHANH THEO GMAIL -->
+        <div class="bg-slate-950/80 border border-emerald-500/35 rounded-xl p-3 space-y-2.5">
+          <div class="text-xs font-extrabold text-emerald-300">Cộng Tiền Nhanh Theo Gmail</div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+            <input id="adm-topup-email" type="email" placeholder="Gmail người nhận" class="sm:col-span-5 bg-slate-900 border border-slate-700 focus:border-emerald-400 rounded-xl px-3 py-2 text-xs text-white font-mono outline-none">
+            <div class="sm:col-span-4 relative">
+              <input id="adm-topup-amount" type="number" min="1000" step="1000" placeholder="20000" class="w-full bg-slate-900 border border-slate-700 focus:border-emerald-400 rounded-xl px-3 py-2 pr-7 text-xs text-white font-mono font-bold outline-none">
+              <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-mono text-emerald-400 font-bold">đ</span>
+            </div>
+            <button type="button" onclick="adminTopupByEmail()" class="sm:col-span-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-2 px-3 rounded-xl text-xs transition">
+              Cộng Tiền
+            </button>
+          </div>
+          <div id="adm-topup-result" class="hidden rounded-xl px-3 py-2 text-xs border"></div>
+        </div>
+
+        <!-- 1. NGƯỜI DÙNG & DÒNG TIỀN -->
+        <details class="bg-slate-950/80 border border-slate-800 rounded-xl overflow-hidden" open>
+          <summary class="cursor-pointer px-3.5 py-2.5 text-xs font-extrabold text-cyan-300 flex items-center justify-between hover:bg-slate-900/70">
+            <span>1. Người Dùng & Dòng Tiền</span>
+            <span class="text-[11px] font-mono text-slate-400">User: <span id="adm-stat-users">0</span></span>
+          </summary>
+          <div class="p-3.5 pt-2 space-y-3 border-t border-slate-800/80">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-2 text-[11px] font-mono">
+                <span class="bg-slate-900 px-2.5 py-1 rounded-lg text-cyan-400">Tổng ví: <strong id="adm-stat-balance">0đ</strong></span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <input id="adm-user-search" type="text" oninput="renderAdminUsersCashflow()" placeholder="Tìm email / user..." class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white outline-none">
+                <button type="button" onclick="loadAdminCashflowData()" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black px-2.5 py-1 rounded-lg text-xs">Tải lại</button>
+              </div>
+            </div>
+            <div class="overflow-x-auto border border-slate-800 rounded-xl">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-900 text-slate-300 border-b border-slate-800">
+                    <th class="p-2">Email</th>
+                    <th class="p-2">Username</th>
+                    <th class="p-2">Số dư</th>
+                  </tr>
+                </thead>
+                <tbody id="adm-users-cashflow-tbody" class="divide-y divide-slate-800/80">
+                  <tr><td colspan="3" class="p-2.5 text-slate-500">Chưa tải dữ liệu người dùng.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <!-- 2. ĐĂNG ACC LÊN KHO -->
+        <details class="bg-slate-950/80 border border-slate-800 rounded-xl overflow-hidden">
+          <summary class="cursor-pointer px-3.5 py-2.5 text-xs font-extrabold text-cyan-300 flex items-center justify-between hover:bg-slate-900/70">
+            <span>2. Đăng Acc Lên Kho</span>
+            <span class="text-[11px] font-mono text-slate-400">Bán / Thuê / Free</span>
+          </summary>
+          <div class="p-3.5 pt-2 space-y-2.5 border-t border-slate-800/80">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <select id="adm-acc-kind" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white">
+                <option value="BUY">Bán acc (BUY)</option>
+                <option value="RENT">Thuê acc theo giờ (RENT)</option>
+                <option value="FREE_HIDDEN">Free acc ẩn random (FREE_HIDDEN)</option>
+              </select>
+              <select id="adm-acc-game" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white">
+                <option value="Roblox">Roblox</option>
+                <option value="Liên Quân">Liên Quân</option>
+                <option value="Valorant">Valorant</option>
+                <option value="Steam">Steam</option>
+              </select>
+              <input id="adm-acc-price" type="number" placeholder="Giá bán hoặc Giá/giờ" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
+            </div>
+            <input id="adm-acc-title" type="text" placeholder="Tiêu đề acc" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input id="adm-acc-user" type="text" placeholder="Tài khoản game" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
+              <input id="adm-acc-pass" type="text" placeholder="Mật khẩu game" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
+              <input id="adm-acc-cookie" type="text" placeholder="Cookie (nếu có)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
+            </div>
+            <button type="button" onclick="adminCreateAccount()" class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black py-2 rounded-xl text-xs transition">
+              Đăng Acc Lên Kho
+            </button>
+          </div>
+        </details>
+
+        <!-- 3. TẠO CODE -->
+        <details class="bg-slate-950/80 border border-slate-800 rounded-xl overflow-hidden">
+          <summary class="cursor-pointer px-3.5 py-2.5 text-xs font-extrabold text-emerald-300 flex items-center justify-between hover:bg-slate-900/70">
+            <span>3. Tạo Code (Voucher / Lượt Quay / Money)</span>
+            <span class="text-[11px] font-mono text-slate-400">Code: <span id="adm-codes-count">0</span></span>
+          </summary>
+          <div class="p-3.5 pt-2 space-y-2.5 border-t border-slate-800/80">
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+              <input id="adm-code-name" type="text" placeholder="Mã code (VD: VIPMONEY50)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono uppercase">
+              <select id="adm-code-reward-type" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white">
+                <option value="free_spin">Lượt quay Free Acc</option>
+                <option value="wheel_spin">Lượt quay Vòng quay</option>
+                <option value="money">Money (tiền cộng ví)</option>
+              </select>
+              <input id="adm-code-spins" type="number" min="1" value="2" placeholder="Giá trị" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
+              <input id="adm-code-max" type="number" min="1" value="100" placeholder="Giới hạn" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
+            </div>
+            <button type="button" onclick="adminCreateFreeCode()" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-2 rounded-xl text-xs transition">
+              Tạo Code Quà Tặng
+            </button>
+            <div id="adm-codes-list" class="space-y-1.5 pt-1"></div>
+          </div>
+        </details>
+
+        <!-- 4. THÊM GÓI CÀY THUÊ -->
+        <details class="bg-slate-950/80 border border-slate-800 rounded-xl overflow-hidden">
+          <summary class="cursor-pointer px-3.5 py-2.5 text-xs font-extrabold text-rose-300 flex items-center justify-between hover:bg-slate-900/70">
+            <span>4. Thêm Gói Cày Thuê</span>
+            <span class="text-[11px] font-mono text-rose-300"><span id="adm-boost-list-count">0</span> gói</span>
+          </summary>
+          <div class="p-3.5 pt-2 space-y-2.5 border-t border-slate-800/80">
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+              <input id="adm-boost-game" type="text" placeholder="Game (VD: Roblox)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+              <input id="adm-boost-title" type="text" placeholder="Tên gói cày thuê" class="sm:col-span-2 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+              <input id="adm-boost-price" type="number" min="0" placeholder="Giá (VNĐ)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
+            </div>
+            <button type="button" onclick="adminAddBoostService()" class="w-full bg-rose-600 hover:bg-rose-500 text-white font-black py-2 rounded-xl text-xs transition">
+              + Thêm Gói Cày Thuê
+            </button>
+            <div id="adm-boost-list" class="space-y-1.5 pt-1"></div>
+          </div>
+        </details>
+
+        <!-- 5. DANH SÁCH ACC ĐANG CÓ -->
+        <details class="bg-slate-950/80 border border-slate-800 rounded-xl overflow-hidden">
+          <summary class="cursor-pointer px-3.5 py-2.5 text-xs font-extrabold text-amber-300 flex items-center justify-between hover:bg-slate-900/70">
+            <span>5. Danh Sách Acc Đang Có</span>
+            <span class="text-[11px] font-mono text-amber-300"><span id="adm-list-acc-count">0</span> acc</span>
+          </summary>
+          <div class="p-3.5 pt-2 border-t border-slate-800/80">
+            <div id="adm-accounts-list" class="space-y-2 max-h-64 overflow-y-auto"></div>
+          </div>
+        </details>
+
+        <!-- CHAT 1-1 HỖ TRỢ KHÁCH -->
         <details id="adm-support-chat-panel" class="bg-slate-950/80 border border-cyan-500/40 rounded-xl overflow-hidden" open>
           <summary class="cursor-pointer px-3.5 py-2.5 text-xs font-extrabold text-cyan-300 flex items-center justify-between hover:bg-slate-900/70">
             <span>Chat 1-1 Với Khách (Tự xóa sau 30 phút)</span>
@@ -437,18 +539,13 @@
 
   </main>
 
-  <!-- NÚT NỔI CHAT 1-1 VỚI ADMIN (KHÁCH) -->
-  <button
-    id="floating-support-chat-btn"
-    type="button"
-    onclick="toggleSupportChatDrawer()"
-    class="fixed bottom-20 md:bottom-6 right-4 z-40 flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black px-3.5 py-2.5 rounded-2xl shadow-2xl border border-cyan-300/50 text-xs transition"
-  >
+  <!-- NÚT NỔI CHAT 1-1 -->
+  <button id="floating-support-chat-btn" type="button" onclick="toggleSupportChatDrawer()" class="fixed bottom-20 md:bottom-6 right-4 z-40 flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black px-3.5 py-2.5 rounded-2xl shadow-2xl border border-cyan-300/50 text-xs transition">
     <i data-lucide="message-circle" class="w-4 h-4"></i>
     <span>Nhắn Admin</span>
   </button>
 
-  <!-- KHUNG CHAT 1-1 RIÊNG TƯ (TỰ XÓA SAU 30 PHÚT + AI PHẢN HỒI LẦN ĐẦU) -->
+  <!-- KHUNG CHAT 1-1 -->
   <div id="support-chat-drawer" class="hidden fixed bottom-36 md:bottom-20 right-4 z-50 w-[92vw] max-w-sm bg-slate-900 border border-cyan-500/50 rounded-2xl shadow-2xl overflow-hidden">
     <div class="bg-slate-950 border-b border-slate-800 px-3.5 py-2.5 flex items-center justify-between gap-2">
       <div>
@@ -459,22 +556,12 @@
       </div>
       <button type="button" onclick="toggleSupportChatDrawer()" class="text-slate-400 hover:text-white px-2 py-0.5 rounded bg-slate-800 text-xs font-bold">✕</button>
     </div>
-
     <div id="user-support-messages" class="p-3 space-y-2 max-h-64 overflow-y-auto text-xs bg-slate-900/95">
       <div class="text-slate-400 text-center py-4">Đăng nhập để nhắn tin riêng với Admin.</div>
     </div>
-
     <div class="p-2.5 bg-slate-950 border-t border-slate-800 flex items-center gap-2">
-      <input
-        id="user-support-input"
-        type="text"
-        maxlength="500"
-        placeholder="Nhập tin nhắn hỏi Admin..."
-        class="flex-1 bg-slate-900 border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2 text-xs text-white outline-none"
-      />
-      <button type="button" onclick="sendUserSupportMessage()" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black px-3 py-2 rounded-xl text-xs shrink-0 transition">
-        Gửi
-      </button>
+      <input id="user-support-input" type="text" maxlength="500" placeholder="Nhập tin nhắn hỏi Admin..." class="flex-1 bg-slate-900 border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+      <button type="button" onclick="sendUserSupportMessage()" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black px-3 py-2 rounded-xl text-xs shrink-0 transition">Gửi</button>
     </div>
   </div>
 
@@ -484,23 +571,13 @@
     <span id="toast-msg">Thành công!</span>
   </div>
 
-  <!-- MOBILE BOTTOM NAV -->
+  <!-- MOBILE NAV -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 glass border-t border-slate-800 grid grid-cols-5 py-1.5 px-1">
-    <button onclick="switchSection('home')" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-white">
-      <i data-lucide="home" class="w-4 h-4"></i> Trang chủ
-    </button>
-    <button onclick="switchSection('buy')" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-cyan-400">
-      <i data-lucide="shopping-bag" class="w-4 h-4"></i> Mua acc
-    </button>
-    <button onclick="switchSection('rent')" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-purple-400">
-      <i data-lucide="clock" class="w-4 h-4"></i> Thuê acc
-    </button>
-    <button onclick="switchSection('free')" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-emerald-400">
-      <i data-lucide="gift" class="w-4 h-4"></i> Free acc
-    </button>
-    <button onclick="switchSection('profile')" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-indigo-400">
-      <i data-lucide="user" class="w-4 h-4"></i> Tài khoản
-    </button>
+    <button onclick="switchSection('home')" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-white"><i data-lucide="home" class="w-4 h-4"></i> Trang chủ</button>
+    <button onclick="switchSection('buy')" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-cyan-400"><i data-lucide="shopping-bag" class="w-4 h-4"></i> Mua acc</button>
+    <button onclick="switchSection('rent')" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-purple-400"><i data-lucide="clock" class="w-4 h-4"></i> Thuê acc</button>
+    <button onclick="switchSection('free')" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-emerald-400"><i data-lucide="gift" class="w-4 h-4"></i> Free acc</button>
+    <button onclick="switchSection('profile')" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-indigo-400"><i data-lucide="user" class="w-4 h-4"></i> Tài khoản</button>
   </nav>
 
   <script>
@@ -509,41 +586,33 @@
 
     let isSiteClosed = false;
     let currentUser = null;
+    let dbAccounts = [];
+    let dbFreeCodes = [];
+    let dbBoostServices = [];
+    let adminUsersCache = [];
     let supportMessagesCache = [];
     let activeAdminSupportRoomId = null;
 
     function makeDefaultState(username = 'MinhGamer') {
-      return {
-        username,
-        balance: 0,
-        totalTopup: 0,
-        freeSpins: 0,
-        hiddenFreeSpins: 0,
-        inventory: [],
-        boostOrders: []
-      };
+      return { username, balance: 0, totalTopup: 0, freeSpins: 0, hiddenFreeSpins: 0 };
     }
     let state = makeDefaultState();
 
     function isAdminLoggedIn() {
       return Boolean(currentUser && currentUser.email && currentUser.email.toLowerCase() === ADMIN_EMAIL);
     }
-
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, s => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[s]));
     }
-
     const fmtMoney = (n) => Number(n || 0).toLocaleString('vi-VN') + 'đ';
-
     function maskEmail(email) {
       const clean = String(email || '').trim();
       const atIdx = clean.indexOf('@');
       if (atIdx <= 0) return 'kh******@gmail.com';
       return `${clean.slice(0, Math.min(3, atIdx))}******${clean.slice(atIdx)}`;
     }
-
     function showToast(msg) {
       const toast = document.getElementById('toast');
       document.getElementById('toast-msg').textContent = msg;
@@ -567,7 +636,6 @@
           badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300';
         }
       }
-
       if (btn) {
         if (isSiteClosed) {
           btn.textContent = 'Mở Web (ON)';
@@ -577,74 +645,44 @@
           btn.className = 'px-4 py-2 rounded-xl text-xs font-black bg-rose-600 hover:bg-rose-500 text-white transition shrink-0';
         }
       }
-
       if (overlay) {
-        // Admin đã đăng nhập thì luôn vào bình thường, không bị chặn
         const shouldBlock = Boolean(isSiteClosed && !isAdminLoggedIn());
         overlay.classList.toggle('hidden', !shouldBlock);
       }
     }
 
-    async function checkMaintenanceStatus(showNotify = false) {
-      const { data, error } = await sb
-        .from('site_settings')
-        .select('is_site_closed')
-        .eq('id', 'main')
-        .maybeSingle();
-
-      if (!error && data) {
-        isSiteClosed = Boolean(data.is_site_closed);
-      }
+    async function checkMaintenanceStatus() {
+      const { data, error } = await sb.from('site_settings').select('is_site_closed').eq('id', 'main').maybeSingle();
+      if (!error && data) isSiteClosed = Boolean(data.is_site_closed);
       renderSiteMaintenanceUI();
-      if (showNotify) {
-        showToast(isSiteClosed ? 'Web đang OFF' : 'Web đang ON');
-      }
     }
 
     async function toggleSiteMaintenanceMode() {
-      if (!isAdminLoggedIn() || !currentUser) {
-        showToast('Chỉ Admin mới bật/tắt trạng thái web!');
-        return;
-      }
-
+      if (!isAdminLoggedIn() || !currentUser) { showToast('Chỉ Admin mới bật/tắt trạng thái web!'); return; }
       const nextClosed = !isSiteClosed;
       const { error } = await sb.rpc('admin_set_site_closed', { p_closed: nextClosed });
-
       if (error) {
-        await sb.from('site_settings').upsert({
-          id: 'main',
-          is_site_closed: nextClosed,
-          updated_at: new Date().toISOString()
-        });
+        await sb.from('site_settings').upsert({ id: 'main', is_site_closed: nextClosed, updated_at: new Date().toISOString() });
       }
-
       isSiteClosed = nextClosed;
       renderSiteMaintenanceUI();
       showToast(nextClosed ? 'Đã tắt web (OFF).' : 'Đã mở web (ON).');
     }
 
-    /* ==================== BẢNG XẾP HẠNG SỐ DƯ THẬT ==================== */
+    /* ==================== XẾP HẠNG SỐ DƯ THẬT ==================== */
     async function loadHallLeaderboard() {
       const box = document.getElementById('hall-leaderboard-list');
       if (!box) return;
-
-      const { data, error } = await sb
-        .from('profiles')
-        .select('id, username, email, balance')
-        .order('balance', { ascending: false })
-        .limit(10);
-
+      const { data, error } = await sb.from('profiles').select('id, username, email, balance').order('balance', { ascending: false }).limit(10);
       if (error) {
         box.innerHTML = `<div class="text-xs text-rose-400">Không tải được bảng xếp hạng: ${escapeHtml(error.message)}</div>`;
         return;
       }
-
       const rows = (Array.isArray(data) ? data : []).filter(r => Number(r.balance || 0) > 0);
       if (rows.length === 0) {
         box.innerHTML = '<div class="text-xs text-slate-400">Chưa có tài khoản nào có số dư.</div>';
         return;
       }
-
       box.innerHTML = rows.map((r, i) => `
         <div class="flex items-center justify-between bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-2 text-xs">
           <div class="flex items-center gap-2.5">
@@ -659,15 +697,138 @@
       `).join('');
     }
 
+    /* ==================== CÁC CHỨC NĂNG ADMIN ==================== */
+    async function adminTopupByEmail() {
+      if (!isAdminLoggedIn()) return;
+      const email = document.getElementById('adm-topup-email').value.trim();
+      const amount = Number(document.getElementById('adm-topup-amount').value || 0);
+      const resBox = document.getElementById('adm-topup-result');
+      if (!email || amount <= 0) { showToast('Nhập Gmail và số tiền hợp lệ!'); return; }
+
+      const { data: target, error } = await sb.from('profiles').select('id, email, balance').ilike('email', email).maybeSingle();
+      if (error || !target) {
+        resBox.className = 'rounded-xl px-3 py-2 text-xs border border-rose-500/40 bg-rose-950/30 text-rose-300';
+        resBox.textContent = 'Không tìm thấy tài khoản với Gmail này.';
+        resBox.classList.remove('hidden');
+        return;
+      }
+      const nextBal = Number(target.balance || 0) + amount;
+      const { error: upErr } = await sb.from('profiles').update({ balance: nextBal }).eq('id', target.id);
+      if (upErr) { showToast('Lỗi cộng tiền: ' + upErr.message); return; }
+
+      resBox.className = 'rounded-xl px-3 py-2 text-xs border border-emerald-500/40 bg-emerald-950/30 text-emerald-300';
+      resBox.textContent = `Đã cộng ${fmtMoney(amount)} cho ${target.email}. Số dư mới: ${fmtMoney(nextBal)}.`;
+      resBox.classList.remove('hidden');
+      loadAdminCashflowData();
+      loadHallLeaderboard();
+    }
+
+    async function loadAdminCashflowData() {
+      if (!isAdminLoggedIn()) return;
+      const { data } = await sb.from('profiles').select('id, email, username, balance').order('balance', { ascending: false }).limit(50);
+      adminUsersCache = Array.isArray(data) ? data : [];
+      document.getElementById('adm-stat-users').textContent = adminUsersCache.length;
+      const totalBal = adminUsersCache.reduce((s, u) => s + Number(u.balance || 0), 0);
+      document.getElementById('adm-stat-balance').textContent = fmtMoney(totalBal);
+      renderAdminUsersCashflow();
+    }
+
+    function renderAdminUsersCashflow() {
+      const q = (document.getElementById('adm-user-search')?.value || '').trim().toLowerCase();
+      const tbody = document.getElementById('adm-users-cashflow-tbody');
+      if (!tbody) return;
+      const list = adminUsersCache.filter(u => !q || String(u.email || '').toLowerCase().includes(q) || String(u.username || '').toLowerCase().includes(q));
+      tbody.innerHTML = list.map(u => `
+        <tr>
+          <td class="p-2 font-mono text-cyan-300">${escapeHtml(u.email || '')}</td>
+          <td class="p-2 text-white">${escapeHtml(u.username || '')}</td>
+          <td class="p-2 font-mono font-bold text-emerald-400">${fmtMoney(u.balance)}</td>
+        </tr>
+      `).join('') || '<tr><td colspan="3" class="p-2.5 text-slate-500">Không có người dùng.</td></tr>';
+    }
+
+    async function loadAdminLists() {
+      if (!isAdminLoggedIn()) return;
+      const { data: accs } = await sb.from('accounts').select('*').order('created_at', { ascending: false }).limit(50);
+      dbAccounts = Array.isArray(accs) ? accs : [];
+      document.getElementById('adm-total-acc-count').textContent = dbAccounts.length;
+      document.getElementById('adm-list-acc-count').textContent = dbAccounts.length;
+      document.getElementById('adm-accounts-list').innerHTML = dbAccounts.map(a => `
+        <div class="flex items-center justify-between bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs">
+          <div><strong class="text-white">${escapeHtml(a.title || '')}</strong> <span class="text-slate-400 font-mono">(${escapeHtml(a.kind || '')} • ${fmtMoney(a.price)})</span></div>
+          <button type="button" onclick="deleteAdminAcc('${escapeHtml(a.id)}')" class="text-rose-400 hover:text-rose-300 font-bold">Xóa</button>
+        </div>
+      `).join('') || '<div class="text-xs text-slate-500">Chưa có acc.</div>';
+
+      const { data: codes } = await sb.from('free_codes').select('*').limit(30);
+      dbFreeCodes = Array.isArray(codes) ? codes : [];
+      document.getElementById('adm-codes-count').textContent = dbFreeCodes.length;
+      document.getElementById('adm-codes-list').innerHTML = dbFreeCodes.map(c => `
+        <div class="flex items-center justify-between bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs font-mono">
+          <span class="text-emerald-300 font-bold">${escapeHtml(c.code)}</span>
+          <span class="text-slate-300">${escapeHtml(c.reward_type)}: ${c.spins}</span>
+        </div>
+      `).join('') || '';
+    }
+
+    async function adminCreateAccount() {
+      if (!isAdminLoggedIn()) return;
+      const kind = document.getElementById('adm-acc-kind').value;
+      const game = document.getElementById('adm-acc-game').value;
+      const price = Number(document.getElementById('adm-acc-price').value || 0);
+      const title = document.getElementById('adm-acc-title').value.trim();
+      const username = document.getElementById('adm-acc-user').value.trim();
+      const password = document.getElementById('adm-acc-pass').value.trim();
+      const cookie = document.getElementById('adm-acc-cookie').value.trim();
+      if (!title || !username) { showToast('Nhập tiêu đề và tài khoản game!'); return; }
+      const { error } = await sb.from('accounts').insert({ kind, game, price, title, username, password, cookie, status: 'AVAILABLE' });
+      if (error) { showToast('Đăng acc lỗi: ' + error.message); return; }
+      showToast('Đã đăng acc lên kho!');
+      loadAdminLists();
+    }
+
+    async function deleteAdminAcc(id) {
+      if (!isAdminLoggedIn() || !id) return;
+      await sb.from('accounts').delete().eq('id', id);
+      loadAdminLists();
+    }
+
+    async function adminCreateFreeCode() {
+      if (!isAdminLoggedIn()) return;
+      const code = document.getElementById('adm-code-name').value.trim().toUpperCase();
+      const reward_type = document.getElementById('adm-code-reward-type').value;
+      const spins = Number(document.getElementById('adm-code-spins').value || 1);
+      const max_uses = Number(document.getElementById('adm-code-max').value || 100);
+      if (!code) { showToast('Nhập mã code!'); return; }
+      const { error } = await sb.from('free_codes').insert({ code, reward_type, spins, max_uses, used_count: 0 });
+      if (error) { showToast('Tạo code lỗi: ' + error.message); return; }
+      showToast('Đã tạo code ' + code);
+      loadAdminLists();
+    }
+
+    function adminAddBoostService() {
+      const game = document.getElementById('adm-boost-game').value.trim() || 'Game';
+      const title = document.getElementById('adm-boost-title').value.trim();
+      const price = Number(document.getElementById('adm-boost-price').value || 0);
+      if (!title) { showToast('Nhập tên gói cày thuê!'); return; }
+      dbBoostServices.push({ game, title, price });
+      document.getElementById('adm-boost-list-count').textContent = dbBoostServices.length;
+      document.getElementById('adm-boost-pkg-count').textContent = dbBoostServices.length;
+      document.getElementById('adm-boost-list').innerHTML = dbBoostServices.map(b => `
+        <div class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs flex justify-between">
+          <span class="text-white font-bold">[${escapeHtml(b.game)}] ${escapeHtml(b.title)}</span>
+          <span class="font-mono text-rose-300">${fmtMoney(b.price)}</span>
+        </div>
+      `).join('');
+      showToast('Đã thêm gói cày thuê!');
+    }
+
     /* ==================== CHAT 1-1 + AI PHẢN HỒI LẦN ĐẦU ==================== */
     function toggleSupportChatDrawer() {
       const drawer = document.getElementById('support-chat-drawer');
       if (!drawer) return;
       drawer.classList.toggle('hidden');
-      if (!drawer.classList.contains('hidden')) {
-        loadSupportMessages();
-        document.getElementById('user-support-input')?.focus();
-      }
+      if (!drawer.classList.contains('hidden')) { loadSupportMessages(); document.getElementById('user-support-input')?.focus(); }
     }
 
     function generateAiHelperReply(userText) {
@@ -675,31 +836,14 @@
       if (q.includes('nạp') || q.includes('qr') || q.includes('card') || q.includes('thẻ')) {
         return 'hiện đang chuyển tin nhắn cho admin vui lòng chờ • Gợi ý AI: Bạn vào mục Nạp tiền để chuyển QR hoặc nạp thẻ.';
       }
-      if (q.includes('cày') || q.includes('đơn') || q.includes('duyệt')) {
-        return 'hiện đang chuyển tin nhắn cho admin vui lòng chờ • Gợi ý AI: Đơn cày thuê thường được duyệt trong 5 - 15 phút.';
-      }
       return 'hiện đang chuyển tin nhắn cho admin vui lòng chờ';
     }
 
     async function loadSupportMessages() {
-      if (!currentUser) {
-        supportMessagesCache = [];
-        renderUserSupportMessages();
-        renderAdminSupportPanel();
-        return;
-      }
-
+      if (!currentUser) { supportMessagesCache = []; renderUserSupportMessages(); renderAdminSupportPanel(); return; }
       const cutoffIso = new Date(Date.now() - CHAT_TTL_MS).toISOString();
-      const { data, error } = await sb
-        .from('support_messages')
-        .select('*')
-        .gte('created_at', cutoffIso)
-        .order('created_at', { ascending: true })
-        .limit(200);
-
-      if (!error) {
-        supportMessagesCache = Array.isArray(data) ? data : [];
-      }
+      const { data, error } = await sb.from('support_messages').select('*').gte('created_at', cutoffIso).order('created_at', { ascending: true }).limit(200);
+      if (!error) supportMessagesCache = Array.isArray(data) ? data : [];
       renderUserSupportMessages();
       renderAdminSupportPanel();
     }
@@ -707,29 +851,15 @@
     function renderUserSupportMessages() {
       const box = document.getElementById('user-support-messages');
       if (!box) return;
-
-      if (!currentUser) {
-        box.innerHTML = '<div class="text-slate-400 text-center py-4">Vui lòng đăng nhập để nhắn riêng với Admin.</div>';
-        return;
-      }
-
+      if (!currentUser) { box.innerHTML = '<div class="text-slate-400 text-center py-4">Vui lòng đăng nhập để nhắn tin riêng với Admin.</div>'; return; }
       const myMsgs = supportMessagesCache.filter(m => m.room_user_id === currentUser.id);
-      if (myMsgs.length === 0) {
-        box.innerHTML = '<div class="text-slate-400 text-center py-4">Chưa có tin nhắn trong 30 phút qua. Hãy nhắn tin đầu tiên!</div>';
-        return;
-      }
-
+      if (myMsgs.length === 0) { box.innerHTML = '<div class="text-slate-400 text-center py-4">Chưa có tin nhắn trong 30 phút qua. Hãy nhắn tin đầu tiên!</div>'; return; }
       box.innerHTML = myMsgs.map(m => {
         const isMe = m.sender_role === 'user' && m.sender_id === currentUser.id;
-        const timeStr = m.created_at ? new Date(m.created_at).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : '';
         return `
           <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
-            <div class="text-[10px] ${isMe ? 'text-cyan-300' : 'text-emerald-300'} font-bold mb-0.5">
-              ${isMe ? 'Bạn' : 'Admin / AI'} • ${escapeHtml(timeStr)}
-            </div>
-            <div class="max-w-[85%] rounded-2xl px-3 py-2 leading-relaxed ${isMe ? 'bg-cyan-600 text-white' : 'bg-emerald-950/80 border border-emerald-500/40 text-emerald-100'}">
-              ${escapeHtml(m.message)}
-            </div>
+            <div class="text-[10px] ${isMe ? 'text-cyan-300' : 'text-emerald-300'} font-bold mb-0.5">${isMe ? 'Bạn' : 'Admin / AI'}</div>
+            <div class="max-w-[85%] rounded-2xl px-3 py-2 leading-relaxed ${isMe ? 'bg-cyan-600 text-white' : 'bg-emerald-950/80 border border-emerald-500/40 text-emerald-100'}">${escapeHtml(m.message)}</div>
           </div>
         `;
       }).join('');
@@ -737,61 +867,22 @@
     }
 
     async function sendUserSupportMessage() {
-      if (!currentUser) {
-        showToast('Vui lòng đăng nhập trước khi nhắn tin!');
-        switchSection('profile');
-        return;
-      }
-
+      if (!currentUser) { showToast('Vui lòng đăng nhập trước khi nhắn tin!'); switchSection('profile'); return; }
       const input = document.getElementById('user-support-input');
       const text = String(input?.value || '').trim();
       if (!text) return;
-
-      const isFirstMessage = supportMessagesCache
-        .filter(m => m.room_user_id === currentUser.id && m.sender_role === 'user').length === 0;
-
-      const { data: inserted, error } = await sb
-        .from('support_messages')
-        .insert({
-          room_user_id: currentUser.id,
-          sender_id: currentUser.id,
-          sender_email: currentUser.email || '',
-          sender_role: 'user',
-          message: text
-        })
-        .select('*')
-        .single();
-
-      if (error) {
-        showToast('Gửi tin nhắn thất bại: ' + error.message);
-        return;
-      }
-
+      const isFirstMessage = supportMessagesCache.filter(m => m.room_user_id === currentUser.id && m.sender_role === 'user').length === 0;
+      const { data: inserted, error } = await sb.from('support_messages').insert({
+        room_user_id: currentUser.id, sender_id: currentUser.id, sender_email: currentUser.email || '', sender_role: 'user', message: text
+      }).select('*').single();
+      if (error) { showToast('Gửi tin nhắn thất bại: ' + error.message); return; }
       input.value = '';
       if (inserted) supportMessagesCache.push(inserted);
-
       if (isFirstMessage) {
         const aiText = generateAiHelperReply(text);
-        let savedAiRow = null;
-        try {
-          const { data: rpcAi } = await sb.rpc('send_first_message_auto_reply', {
-            p_room_user_id: currentUser.id,
-            p_message: aiText
-          });
-          if (rpcAi) savedAiRow = Array.isArray(rpcAi) ? rpcAi[0] : rpcAi;
-        } catch (_) {}
-
-        supportMessagesCache.push(savedAiRow || {
-          id: 'ai-local-' + Date.now(),
-          room_user_id: currentUser.id,
-          sender_id: currentUser.id,
-          sender_email: ADMIN_EMAIL,
-          sender_role: 'admin',
-          message: aiText,
-          created_at: new Date().toISOString()
-        });
+        try { await sb.rpc('send_first_message_auto_reply', { p_room_user_id: currentUser.id, p_message: aiText }); } catch (_) {}
+        supportMessagesCache.push({ id: 'ai-' + Date.now(), room_user_id: currentUser.id, sender_role: 'admin', message: aiText });
       }
-
       renderUserSupportMessages();
       renderAdminSupportPanel();
     }
@@ -805,107 +896,60 @@
 
       const roomMap = new Map();
       for (const m of supportMessagesCache) {
-        const rid = m.room_user_id;
-        if (!rid) continue;
-        if (!roomMap.has(rid)) {
-          roomMap.set(rid, {
-            roomUserId: rid,
-            label: m.sender_role === 'user' ? (m.sender_email || rid) : rid,
-            lastMsg: m.message
-          });
-        } else {
-          const cur = roomMap.get(rid);
-          if (m.sender_role === 'user' && m.sender_email) cur.label = m.sender_email;
-          cur.lastMsg = m.message;
-        }
+        if (!m.room_user_id) continue;
+        if (!roomMap.has(m.room_user_id)) roomMap.set(m.room_user_id, { roomUserId: m.room_user_id, label: m.sender_email || m.room_user_id, lastMsg: m.message });
+        else { const r = roomMap.get(m.room_user_id); if (m.sender_role === 'user' && m.sender_email) r.label = m.sender_email; r.lastMsg = m.message; }
       }
-
       const rooms = Array.from(roomMap.values());
       if (countEl) countEl.textContent = rooms.length;
-
       if (rooms.length === 0) {
         roomListEl.innerHTML = '<div class="text-xs text-slate-500 p-2">Chưa có tin nhắn nào trong 30 phút.</div>';
         if (headerEl) headerEl.textContent = 'Chưa chọn phòng khách nào';
         threadEl.innerHTML = '<div class="text-slate-500">Chưa có tin nhắn.</div>';
         return;
       }
-
-      if (!activeAdminSupportRoomId || !roomMap.has(activeAdminSupportRoomId)) {
-        activeAdminSupportRoomId = rooms[0].roomUserId;
-      }
-
-      roomListEl.innerHTML = rooms.map(r => {
-        const active = r.roomUserId === activeAdminSupportRoomId;
-        return `
-          <button type="button" onclick="selectAdminSupportRoom('${escapeHtml(r.roomUserId)}')" class="w-full text-left p-2 rounded-lg text-xs transition ${active ? 'bg-cyan-500/20 border border-cyan-400/50 text-white' : 'bg-slate-950/70 hover:bg-slate-800/80 text-slate-300 border border-transparent'}">
-            <div class="font-mono font-bold truncate text-cyan-300">${escapeHtml(r.label)}</div>
-            <div class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHtml(r.lastMsg)}</div>
-          </button>
-        `;
-      }).join('');
-
-      const activeRoom = roomMap.get(activeAdminSupportRoomId);
-      if (headerEl) headerEl.textContent = `Đang chat với: ${activeRoom?.label || activeAdminSupportRoomId}`;
-
+      if (!activeAdminSupportRoomId || !roomMap.has(activeAdminSupportRoomId)) activeAdminSupportRoomId = rooms[0].roomUserId;
+      roomListEl.innerHTML = rooms.map(r => `
+        <button type="button" onclick="selectAdminSupportRoom('${escapeHtml(r.roomUserId)}')" class="w-full text-left p-2 rounded-lg text-xs ${r.roomUserId === activeAdminSupportRoomId ? 'bg-cyan-500/20 border border-cyan-400/50 text-white' : 'bg-slate-950/70 text-slate-300'}">
+          <div class="font-mono font-bold truncate text-cyan-300">${escapeHtml(r.label)}</div>
+          <div class="text-[11px] text-slate-400 truncate">${escapeHtml(r.lastMsg)}</div>
+        </button>
+      `).join('');
+      if (headerEl) headerEl.textContent = `Đang chat với: ${roomMap.get(activeAdminSupportRoomId)?.label || activeAdminSupportRoomId}`;
       const msgs = supportMessagesCache.filter(m => m.room_user_id === activeAdminSupportRoomId);
-      threadEl.innerHTML = msgs.map(m => {
-        const isAdminMsg = m.sender_role === 'admin';
-        const timeStr = m.created_at ? new Date(m.created_at).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : '';
-        return `
-          <div class="flex items-start justify-between gap-2 bg-slate-950/90 border border-slate-800 rounded-xl p-2">
-            <div>
-              <span class="text-[10px] font-black ${isAdminMsg ? 'text-emerald-300' : 'text-cyan-300'}">${isAdminMsg ? 'Admin / AI' : escapeHtml(m.sender_email || 'Khách')}</span>
-              <span class="text-[10px] text-slate-500 ml-1">${escapeHtml(timeStr)}</span>
-              <div class="text-slate-100 mt-0.5">${escapeHtml(m.message)}</div>
-            </div>
-            ${m.id && !String(m.id).startsWith('ai-local-') ? `<button type="button" onclick="deleteSupportMessage('${escapeHtml(m.id)}')" class="text-[10px] text-rose-400 hover:text-rose-300 px-1.5 py-0.5 rounded bg-slate-900">Xóa</button>` : ''}
-          </div>
-        `;
-      }).join('');
-      threadEl.scrollTop = threadEl.scrollHeight;
+      threadEl.innerHTML = msgs.map(m => `
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-2">
+          <span class="text-[10px] font-black ${m.sender_role === 'admin' ? 'text-emerald-300' : 'text-cyan-300'}">${m.sender_role === 'admin' ? 'Admin / AI' : escapeHtml(m.sender_email || 'Khách')}</span>
+          <div class="text-slate-100 mt-0.5">${escapeHtml(m.message)}</div>
+        </div>
+      `).join('');
     }
 
-    function selectAdminSupportRoom(roomUserId) {
-      activeAdminSupportRoomId = roomUserId;
-      renderAdminSupportPanel();
-    }
+    function selectAdminSupportRoom(id) { activeAdminSupportRoomId = id; renderAdminSupportPanel(); }
 
     async function sendAdminSupportReply() {
       if (!isAdminLoggedIn() || !activeAdminSupportRoomId) return;
       const input = document.getElementById('adm-support-reply-input');
       const text = String(input?.value || '').trim();
       if (!text) return;
-
       const { error } = await sb.from('support_messages').insert({
-        room_user_id: activeAdminSupportRoomId,
-        sender_id: currentUser.id,
-        sender_email: currentUser.email || ADMIN_EMAIL,
-        sender_role: 'admin',
-        message: text
+        room_user_id: activeAdminSupportRoomId, sender_id: currentUser.id, sender_email: currentUser.email || ADMIN_EMAIL, sender_role: 'admin', message: text
       });
-      if (error) { showToast('Gửi trả lời thất bại: ' + error.message); return; }
+      if (error) { showToast('Gửi thất bại: ' + error.message); return; }
       input.value = '';
       await loadSupportMessages();
     }
 
-    async function deleteSupportMessage(msgId) {
-      if (!isAdminLoggedIn() || !msgId) return;
-      await sb.from('support_messages').delete().eq('id', msgId);
-      await loadSupportMessages();
-    }
-
-    /* ==================== ĐĂNG NHẬP & ĐIỀU HƯỚNG ==================== */
+    /* ==================== ĐIỀU HƯỚNG & AUTH ==================== */
     function setAuthMode(mode) {
       document.getElementById('form-login-box').classList.toggle('hidden', mode !== 'login');
       document.getElementById('form-register-box').classList.toggle('hidden', mode !== 'register');
     }
-
     function updateBankContentBox() {
       const gmail = document.getElementById('bank-gmail')?.value.trim() || 'gmail@gmail.com';
       const el = document.getElementById('bank-note-for-bank');
       if (el) el.textContent = `${gmail} Nap50k`;
     }
-
     async function switchSection(sec) {
       if (sec === 'admin' && !isAdminLoggedIn()) { showToast('Chỉ Admin mới truy cập được!'); return; }
       document.querySelectorAll('.app-section').forEach(el => el.classList.add('hidden'));
@@ -913,10 +957,9 @@
       if (sec === 'home') loadHallLeaderboard();
       if (sec === 'admin') {
         renderSiteMaintenanceUI();
-        await loadSupportMessages();
+        await Promise.all([loadSupportMessages(), loadAdminCashflowData(), loadAdminLists()]);
       }
     }
-
     async function loginSupabase() {
       const email = document.getElementById('login-email').value.trim();
       const password = document.getElementById('login-password').value;
@@ -925,7 +968,6 @@
       await syncProfileFromSupabase(data.user);
       showToast('Đăng nhập thành công!');
     }
-
     async function signupSupabase() {
       const username = document.getElementById('reg-username').value.trim() || 'MinhGamer';
       const email = document.getElementById('reg-email').value.trim();
@@ -934,28 +976,15 @@
       if (error) { showToast('Đăng ký thất bại: ' + error.message); return; }
       showToast('Vui lòng kiểm tra email để xác nhận tài khoản.');
     }
-
     async function logoutSupabase() {
       await sb.auth.signOut();
       await syncProfileFromSupabase(null);
       showToast('Đã đăng xuất.');
     }
-
     async function syncProfileFromSupabase(user) {
       currentUser = user || null;
-      if (!currentUser) {
-        state = makeDefaultState();
-        supportMessagesCache = [];
-        updateUI();
-        return;
-      }
-
-      const { data } = await sb
-        .from('profiles')
-        .select('id, username, email, balance, free_spins, hidden_free_spins, user_data')
-        .eq('id', currentUser.id)
-        .maybeSingle();
-
+      if (!currentUser) { state = makeDefaultState(); supportMessagesCache = []; updateUI(); return; }
+      const { data } = await sb.from('profiles').select('id, username, email, balance, free_spins, hidden_free_spins, user_data').eq('id', currentUser.id).maybeSingle();
       const ud = (data?.user_data && typeof data.user_data === 'object') ? data.user_data : {};
       state = {
         ...makeDefaultState(data?.username || currentUser.email.split('@')[0]),
@@ -964,16 +993,14 @@
         freeSpins: Number(data?.free_spins ?? ud.freeSpins ?? 0),
         hiddenFreeSpins: Number(data?.hidden_free_spins ?? ud.hiddenFreeSpins ?? 0)
       };
-
       const gmailInput = document.getElementById('bank-gmail');
       if (gmailInput) { gmailInput.value = currentUser.email || ''; updateBankContentBox(); }
-
-      await checkMaintenanceStatus(false);
+      await checkMaintenanceStatus();
       await loadSupportMessages();
       await loadHallLeaderboard();
+      if (isAdminLoggedIn()) await Promise.all([loadAdminCashflowData(), loadAdminLists()]);
       updateUI();
     }
-
     function updateUI() {
       renderSiteMaintenanceUI();
       document.getElementById('user-balance').textContent = fmtMoney(state.balance);
@@ -987,15 +1014,9 @@
       const isAdmin = isAdminLoggedIn();
       document.getElementById('nav-admin-pc')?.classList.toggle('hidden', !isAdmin);
       const headerAdminBtn = document.getElementById('header-admin-btn');
-      if (headerAdminBtn) {
-        headerAdminBtn.classList.toggle('hidden', !isAdmin);
-        headerAdminBtn.classList.toggle('inline-flex', isAdmin);
-      }
+      if (headerAdminBtn) { headerAdminBtn.classList.toggle('hidden', !isAdmin); headerAdminBtn.classList.toggle('inline-flex', isAdmin); }
       const profileAdminBtn = document.getElementById('profile-admin-btn');
-      if (profileAdminBtn) {
-        profileAdminBtn.classList.toggle('hidden', !isAdmin);
-        profileAdminBtn.classList.toggle('inline-flex', isAdmin);
-      }
+      if (profileAdminBtn) { profileAdminBtn.classList.toggle('hidden', !isAdmin); profileAdminBtn.classList.toggle('inline-flex', isAdmin); }
 
       document.getElementById('auth-guest-box')?.classList.toggle('hidden', Boolean(currentUser));
       document.getElementById('auth-logged-box')?.classList.toggle('hidden', !currentUser);
@@ -1005,15 +1026,13 @@
       renderUserSupportMessages();
       renderAdminSupportPanel();
     }
-
     function redeemUniversalCode() { showToast('Đã kiểm tra mã code!'); }
     function spinWheel() { showToast('Chúc may mắn lần sau!'); }
 
     document.addEventListener('DOMContentLoaded', async () => {
       lucide.createIcons();
-      await checkMaintenanceStatus(false);
+      await checkMaintenanceStatus();
       await loadHallLeaderboard();
-
       const { data: { session } } = await sb.auth.getSession();
       if (session?.user) await syncProfileFromSupabase(session.user);
       else updateUI();
@@ -1024,8 +1043,8 @@
 
       sb.channel('realtime-shop-sync')
         .on('postgres_changes', { event: '*', schema: 'public', table: 'support_messages' }, () => loadSupportMessages())
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'site_settings' }, () => checkMaintenanceStatus(false))
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'profiles' }, () => loadHallLeaderboard())
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'site_settings' }, () => checkMaintenanceStatus())
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'profiles' }, () => { loadHallLeaderboard(); if (isAdminLoggedIn()) loadAdminCashflowData(); })
         .subscribe();
     });
   </script>
