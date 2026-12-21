@@ -1244,10 +1244,7 @@
       }
 
       const nextClosed = !isSiteClosed;
-      const { error } = await sb
-        .from('site_settings')
-        .update({ is_site_closed: nextClosed, updated_at: new Date().toISOString() })
-        .eq('id', 'main');
+      const { error } = await sb.rpc('admin_set_site_closed', { p_closed: nextClosed });
 
       if (error) {
         showToast('Lỗi cập nhật trạng thái web: ' + error.message);
@@ -1627,18 +1624,17 @@
       }
 
       const completedAt = new Date().toLocaleString('vi-VN');
-      const { data: updatedRow, error } = await sb
-        .from('boost_orders')
-        .update({ status: 'Đã hoàn thành đơn', completed_at: completedAt })
-        .eq('id', orderId)
-        .select('*')
-        .maybeSingle();
+      const { data: rows, error } = await sb.rpc('admin_complete_boost_order', {
+        p_order_id: orderId,
+        p_completed_at: completedAt
+      });
 
       if (error) {
         showToast('Lỗi cập nhật trạng thái đơn: ' + error.message);
         return;
       }
 
+      const updatedRow = Array.isArray(rows) ? rows[0] : rows;
       const orderForWebhook = updatedRow
         ? {
             id: updatedRow.id,
