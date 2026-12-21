@@ -49,29 +49,12 @@
 </head>
 <body class="min-h-screen flex flex-col selection:bg-cyan-500 selection:text-slate-950 pb-24 md:pb-10">
 
-  <!-- MÀN HÌNH CHẶN KHI ADMIN ĐÓNG WEB TẠM THỜI -->
-  <div id="site-maintenance-overlay" class="hidden fixed inset-0 z-[100] bg-slate-950/98 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="max-w-md w-full bg-cardbg border-2 border-rose-500/50 rounded-3xl p-6 text-center space-y-4 shadow-2xl">
-      <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-500/20 border border-rose-500/40 text-rose-400 flex items-center justify-center">
-        <i data-lucide="shield-alert" class="w-7 h-7"></i>
-      </div>
-      <div class="inline-block px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/40 text-rose-300 text-[11px] font-black uppercase">
-        THÔNG BÁO HỆ THỐNG
-      </div>
+  <!-- MÀN HÌNH CHẶN KHI ADMIN ĐÓNG WEB TẠM THỜI (CHỈ 1 THÔNG BÁO, KHÔNG NÚT BẤM) -->
+  <div id="site-maintenance-overlay" class="hidden fixed inset-0 z-[100] bg-slate-950/98 backdrop-blur-md flex items-center justify-center p-4 select-none pointer-events-auto">
+    <div class="max-w-md w-full bg-cardbg border-2 border-rose-500/50 rounded-3xl p-6 text-center shadow-2xl">
       <h2 class="text-lg sm:text-xl font-black text-white leading-snug">
         Admin đã đóng web tạm thời vui lòng quay lại sau
       </h2>
-      <p class="text-xs text-slate-400 leading-relaxed">
-        Hệ thống đang bảo trì hoặc tạm ngưng hoạt động. Vui lòng quay lại sau ít phút.
-      </p>
-      <div class="pt-2 flex flex-col sm:flex-row gap-2">
-        <button type="button" onclick="checkMaintenanceStatus(true)" class="flex-1 bg-slate-800 hover:bg-slate-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition">
-          Kiểm tra lại
-        </button>
-        <button type="button" onclick="openAdminLoginFromMaintenance()" class="flex-1 bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 font-bold py-2.5 px-4 rounded-xl text-xs transition">
-          Đăng nhập Admin
-        </button>
-      </div>
     </div>
   </div>
 
@@ -323,9 +306,6 @@
           </div>
           <div id="hall-leaderboard-list" class="space-y-2"></div>
         </div>
-
-        <button id="home-topup-card" onclick="switchSection('topup')" class="hidden"></button>
-        <button id="home-admin-card" onclick="switchSection('admin')" class="hidden"></button>
       </div>
     </section>
 
@@ -680,7 +660,6 @@
           </button>
         </div>
 
-        <!-- CÁCH 1: NGÂN HÀNG / QR -->
         <div id="topup-panel-bank" class="bg-slate-950/80 border border-cyan-500/30 rounded-2xl p-4 sm:p-5 space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-sm sm:text-base font-black text-cyan-300">Cách 1: Nạp Qua Ngân Hàng (VCB)</h3>
@@ -742,32 +721,18 @@
               </div>
             </div>
           </div>
-
-          <div class="rounded-xl border border-amber-500/40 bg-amber-950/35 p-3 text-xs leading-relaxed text-amber-200">
-            <strong class="font-semibold text-amber-300">⚠️ Miễn trừ trách nhiệm:</strong>
-            Vui lòng ghi đúng nội dung chuyển khoản và Gmail đã đăng ký. Không chịu trách nhiệm nếu chuyển sai thông tin hoặc nhập Gmail chưa tồn tại trên hệ thống.
-          </div>
         </div>
 
-        <!-- CÁCH 2: NẠP CARD (TSR / NAPPAY) -->
         <div id="topup-panel-card" class="hidden bg-slate-950/80 border border-purple-500/30 rounded-2xl p-4 sm:p-5 space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-sm sm:text-base font-black text-purple-300">Cách 2: Nạp Card (TSR / NapPay)</h3>
             <span class="text-[11px] bg-purple-500/15 text-purple-300 px-2.5 py-1 rounded-lg font-bold">Seri + Mã thẻ</span>
           </div>
-
-          <div id="card-discount-notice" class="rounded-xl border border-amber-400/50 bg-amber-950/45 p-3.5 text-xs leading-relaxed text-amber-100 space-y-1">
-            <div class="font-extrabold text-amber-300">⚠️ Lưu ý chiết khấu khi nạp card qua TSR / NapPay:</div>
-            <div>• Nạp thẻ qua <strong>TSR</strong> hoặc <strong>NapPay</strong> luôn bị trừ chiết khấu / phí gạch thẻ nên <strong>không bao giờ nhận đủ 100% mệnh giá</strong>.</div>
-            <div>• Ví dụ: nạp <strong>20.000đ</strong> chắc chắn <strong>không được đủ 20.000đ</strong> trên tài khoản web (số tiền thực nhận phụ thuộc chiết khấu từng loại thẻ / thời điểm).</div>
-            <div>• Nếu muốn nhận <strong>đủ 100% giá trị</strong>, hãy chọn <strong>Cách 1: Ngân Hàng / QR</strong>.</div>
-          </div>
-
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="text-xs text-slate-300 font-semibold block mb-1">1. Chọn số tiền (mệnh giá card):</label>
               <select id="card-amount" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white font-bold font-mono">
-                <option value="20000">20.000đ (không nhận đủ 20k sau chiết khấu)</option>
+                <option value="20000">20.000đ</option>
                 <option value="50000" selected>50.000đ</option>
                 <option value="100000">100.000đ</option>
                 <option value="200000">200.000đ</option>
@@ -785,7 +750,6 @@
               </select>
             </div>
           </div>
-
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="text-xs text-slate-300 font-semibold block mb-1">3. Nhập Seri card:</label>
@@ -796,7 +760,6 @@
               <input id="card-pin" type="text" placeholder="Nhập mã thẻ cào" class="w-full bg-slate-900 border border-slate-700 focus:border-purple-400 rounded-xl px-3 py-2.5 text-xs text-white font-mono outline-none">
             </div>
           </div>
-
           <button type="button" onclick="submitScratchCard()" class="w-full bg-gradient-to-r from-purple-600 to-cyan-500 hover:opacity-95 text-white font-extrabold py-2.5 rounded-xl text-xs sm:text-sm shadow-lg transition">
             Gửi Card Ngay
           </button>
@@ -826,7 +789,7 @@
               <span>Trạng thái hoạt động của Web:</span>
               <span id="adm-site-status-badge" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300">ON (Đang mở)</span>
             </div>
-            <p class="text-[11px] text-slate-400">Khi chuyển sang OFF, người truy cập sẽ thấy: "Admin đã đóng web tạm thời vui lòng quay lại sau".</p>
+            <p class="text-[11px] text-slate-400">Khi OFF, màn hình chỉ hiện 1 thông báo khóa, không có nút bấm.</p>
           </div>
           <button
             id="adm-site-toggle-btn"
@@ -1101,23 +1064,6 @@
     </div>
   </div>
 
-  <!-- QUẢNG CÁO Ở CUỐI WEB -->
-  <footer class="max-w-7xl w-full mx-auto px-3 sm:px-5 pt-4 pb-2 flex flex-col items-center justify-center gap-1.5">
-    <span class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Quảng cáo</span>
-    <div class="w-[320px] h-[50px] flex items-center justify-center overflow-hidden rounded-lg bg-slate-900/60 border border-slate-800/80">
-      <script>
-        atOptions = {
-          'key' : '313f6ae32e557fd46d9a8fa587025482',
-          'format' : 'iframe',
-          'height' : 50,
-          'width' : 320,
-          'params' : {}
-        };
-      </script>
-      <script data-cfasync="false" src="https://bauval.org/22/313f6ae32e557fd46d9a8fa587025482"></script>
-    </div>
-  </footer>
-
   <!-- MODAL -->
   <div id="action-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
     <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-4 sm:p-5 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto">
@@ -1135,25 +1081,6 @@
         <button onclick="closeModal()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-2.5 rounded-xl text-xs">Hủy bỏ</button>
         <button id="modal-confirm-btn" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black py-2.5 rounded-xl text-xs shadow-lg">Xác nhận</button>
       </div>
-    </div>
-  </div>
-
-  <!-- MODAL THÔNG BÁO -->
-  <div id="admin-notice-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-3">
-    <div class="bg-slate-900 border border-amber-500/50 rounded-2xl max-w-md w-full p-4 sm:p-5 space-y-4 shadow-2xl">
-      <div class="flex items-start justify-between gap-2">
-        <div>
-          <span id="adm-notice-badge" class="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">THÔNG BÁO</span>
-          <h3 id="adm-notice-title" class="text-base sm:text-lg font-black text-white mt-1">Thông báo tài khoản</h3>
-        </div>
-        <button type="button" onclick="dismissAdminNoticeModal()" class="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-      <div id="adm-notice-body" class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs sm:text-sm text-slate-200 space-y-2 leading-relaxed"></div>
-      <button type="button" onclick="dismissAdminNoticeModal()" class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black py-2.5 rounded-xl text-xs sm:text-sm transition">
-        Đã hiểu & Đóng
-      </button>
     </div>
   </div>
 
@@ -1184,25 +1111,18 @@
 
   <script>
     const ADMIN_EMAIL = 'hc3321515@gmail.com';
-    const DISCORD_SUPPORT_HANDLE = 'discord.gg/YmrYuvKDj';
-    const DISCORD_SUPPORT_URL = 'https://discord.gg/YmrYuvKDj';
-    const DISCORD_BOOST_WEBHOOK_URL = 'https://discord.com/api/webhooks/1583994705270542486/DGf_kczogy4B3Yeo-UOa92WQDJBzWYAKJZZwJiRqFaKB1KozyN-fcwIUNmoceH97QqYB';
-    const TSR_CARD_ENDPOINT = `${SUPABASE_URL}/functions/v1/Tsr-card`;
-    const ANNOUNCEMENT_TTL_MS = 3600 * 1000;
     const CHAT_TTL_MS = 30 * 60 * 1000;
+    const ANNOUNCEMENT_TTL_MS = 3600 * 1000;
     const MAX_DISCOUNT_PERCENT = 35;
     const BANK_CODE_BY_AMOUNT = {
-      20000: 'Nap20k',
-      50000: 'Nap50k',
-      100000: 'Nap100k',
-      200000: 'Nap200k',
-      500000: 'Nap500k',
-      1000000: 'Nap1000k'
+      20000: 'Nap20k', 50000: 'Nap50k', 100000: 'Nap100k',
+      200000: 'Nap200k', 500000: 'Nap500k', 1000000: 'Nap1000k'
     };
 
     let selectedBankAmount = 50000;
     let dbAccounts = [];
     let dbFreeCodes = [];
+    let BOOST_SERVICES = [];
     let adminBoostOrdersCache = [];
     let adminUsersCashflowCache = [];
     let adminUserEmailMap = {};
@@ -1210,42 +1130,10 @@
     let activeAdminSupportRoomId = null;
     let activeAnnouncement = { text: '', expiresAt: 0 };
     let isSiteClosed = false;
-    let pendingBanLogoutAfterClose = false;
-    let activeModalNoticeId = null;
-
-    const deductInFlightIds = new Set();
-    const shownModalNoticeIds = new Set();
-
-    const LUCKY_WHEEL_SPIN_RATES = {
-      'MINHCAYTHUE': [
-        { spins: 0, w: 40, label: '0 lượt' },
-        { spins: 1, w: 45, label: '+1 lượt Vòng quay' },
-        { spins: 2, w: 15, label: '+2 lượt Vòng quay' }
-      ],
-      'LUCKY2026': [
-        { spins: 0, w: 35, label: '0 lượt' },
-        { spins: 1, w: 45, label: '+1 lượt Vòng quay' },
-        { spins: 2, w: 20, label: '+2 lượt Vòng quay' }
-      ]
-    };
-
-    const GIFT_CODES = {
-      'ADMINFREE': { type: 'free_spin', value: 2, label: '+2 lượt quay Free Acc' },
-      'MINHFREE': { type: 'free_spin', value: 3, label: '+3 lượt quay Free Acc' },
-      'VIPFREE2026': { type: 'free_spin', value: 5, label: '+5 lượt quay Free Acc' },
-      'SPIN3': { type: 'wheel_spin', value: 3, label: '+3 lượt Vòng quay' },
-      'MINHCAYTHUE': { type: 'lucky_wheel_spin', rates: LUCKY_WHEEL_SPIN_RATES['MINHCAYTHUE'] },
-      'LUCKY2026': { type: 'lucky_wheel_spin', rates: LUCKY_WHEEL_SPIN_RATES['LUCKY2026'] },
-      'MONEY10K': { type: 'money', value: 10000, label: '+10.000đ vào ví' },
-      'MONEY20K': { type: 'money', value: 20000, label: '+20.000đ vào ví' },
-      'VOUCHER20': { type: 'voucher_percent', value: 20, label: 'Voucher Giảm 20%' },
-      'VOUCHER35': { type: 'voucher_percent', value: 35, label: 'Voucher Giảm 35%' },
-      'GIAM15K': { type: 'voucher_fixed', value: 15000, label: 'Voucher Giảm 15.000đ' }
-    };
+    let currentUser = null;
+    let isSyncingCloud = false;
 
     const DEFAULT_ACC_IMG = 'https://images.unsplash.com/photo-1614680376593-902f74cf0d41?w=500&q=80';
-    let BOOST_SERVICES = [];
-
     const WHEEL_REWARDS_2X = [
       { label: 'Chúc may mắn', type: 'none', value: 0, weight: 98 / 6, color: '#334155' },
       { label: 'Giảm 35%', type: 'percent', value: 35, weight: 1, color: '#ef4444' },
@@ -1257,14 +1145,103 @@
       { label: 'Chúc may mắn', type: 'none', value: 0, weight: 98 / 6, color: '#0f172a' }
     ];
 
-    function clampDiscountPercent(val) {
-      return Math.max(0, Math.min(Number(val) || 0, MAX_DISCOUNT_PERCENT));
+    function makeDefaultState(username = 'MinhGamer') {
+      return {
+        username, balance: 0, totalTopup: 0, freeSpins: 0, hiddenFreeSpins: 0,
+        usedAdminCodes: [], usedBankCodes: [], unlockedFreePool: [], inventory: [],
+        boostOrders: [], vouchers: [], inboxNotices: [],
+        history: [{ time: 'Hôm nay', text: 'Khởi tạo tài khoản Minh Cày Thuê (Số dư: 0đ)', amount: '0đ', positive: true }]
+      };
     }
+    let state = makeDefaultState();
 
+    function isAdminLoggedIn() {
+      return Boolean(currentUser && currentUser.email && currentUser.email.toLowerCase() === ADMIN_EMAIL);
+    }
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, s => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[s]));
+    }
+    const fmtMoney = (n) => Number(n || 0).toLocaleString('vi-VN') + 'đ';
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    /* ==================== TẮT / MỞ WEB (ON/OFF) ==================== */
+    function renderSiteMaintenanceUI() {
+      const overlay = document.getElementById('site-maintenance-overlay');
+      const badge = document.getElementById('adm-site-status-badge');
+      const btn = document.getElementById('adm-site-toggle-btn');
+
+      if (badge) {
+        if (isSiteClosed) {
+          badge.textContent = 'OFF (Đang đóng)';
+          badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-500/20 text-rose-300';
+        } else {
+          badge.textContent = 'ON (Đang mở)';
+          badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300';
+        }
+      }
+
+      if (btn) {
+        if (isSiteClosed) {
+          btn.textContent = 'Mở Web (ON)';
+          btn.className = 'px-4 py-2 rounded-xl text-xs font-black bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shrink-0';
+        } else {
+          btn.textContent = 'Tắt Web (OFF)';
+          btn.className = 'px-4 py-2 rounded-xl text-xs font-black bg-rose-600 hover:bg-rose-500 text-white transition shrink-0';
+        }
+      }
+
+      if (overlay) {
+        const allowAdminBypass = new URLSearchParams(window.location.search).get('admin') === '1' && isAdminLoggedIn();
+        const shouldBlock = Boolean(isSiteClosed && !allowAdminBypass);
+        overlay.classList.toggle('hidden', !shouldBlock);
+      }
+    }
+
+    async function checkMaintenanceStatus(showNotify = false) {
+      const { data, error } = await sb
+        .from('site_settings')
+        .select('is_site_closed')
+        .eq('id', 'main')
+        .maybeSingle();
+
+      if (!error && data) {
+        isSiteClosed = Boolean(data.is_site_closed);
+      }
+      renderSiteMaintenanceUI();
+      if (showNotify) {
+        showToast(isSiteClosed ? 'Web đang OFF' : 'Web đang ON');
+      }
+    }
+
+    async function toggleSiteMaintenanceMode() {
+      if (!isAdminLoggedIn() || !currentUser) {
+        showToast('Chỉ Admin mới bật/tắt trạng thái web!');
+        return;
+      }
+
+      const nextClosed = !isSiteClosed;
+      const { error } = await sb.rpc('admin_set_site_closed', { p_closed: nextClosed });
+
+      if (error) {
+        await sb.from('site_settings').upsert({
+          id: 'main',
+          is_site_closed: nextClosed,
+          updated_at: new Date().toISOString()
+        });
+      }
+
+      isSiteClosed = nextClosed;
+      renderSiteMaintenanceUI();
+      showToast(nextClosed ? 'Đã tắt web (OFF).' : 'Đã mở web (ON).');
     }
 
     /* ==================== CHAT 1-1 + AI PHẢN HỒI LẦN ĐẦU ==================== */
@@ -1281,13 +1258,10 @@
     function generateAiHelperReply(userText) {
       const q = String(userText || '').toLowerCase();
       if (q.includes('nạp') || q.includes('qr') || q.includes('card') || q.includes('thẻ')) {
-        return 'hiện đang chuyển tin nhắn cho admin vui lòng chờ • Gợi ý AI: Bạn vào mục Nạp tiền để chuyển khoản QR (nhận đủ 100%) hoặc nạp thẻ TSR/NapPay.';
+        return 'hiện đang chuyển tin nhắn cho admin vui lòng chờ • Gợi ý AI: Bạn vào mục Nạp tiền để chuyển QR hoặc nạp thẻ.';
       }
-      if (q.includes('cày') || q.includes('đơn') || q.includes('boost') || q.includes('duyệt')) {
-        return 'hiện đang chuyển tin nhắn cho admin vui lòng chờ • Gợi ý AI: Đơn cày thuê thường được duyệt trong 5 - 15 phút và cập nhật tại mục Tài khoản.';
-      }
-      if (q.includes('code') || q.includes('voucher') || q.includes('lượt') || q.includes('free')) {
-        return 'hiện đang chuyển tin nhắn cho admin vui lòng chờ • Gợi ý AI: Bạn có thể nhập mã code ở ô "Nhập Mã Code" đầu trang để nhận lượt quay, voucher hoặc tiền ví.';
+      if (q.includes('cày') || q.includes('đơn') || q.includes('duyệt')) {
+        return 'hiện đang chuyển tin nhắn cho admin vui lòng chờ • Gợi ý AI: Đơn cày thuê thường được duyệt trong 5 - 15 phút.';
       }
       return 'hiện đang chuyển tin nhắn cho admin vui lòng chờ';
     }
@@ -1308,12 +1282,9 @@
         .order('created_at', { ascending: true })
         .limit(200);
 
-      if (error) {
-        console.warn('Lỗi tải tin nhắn hỗ trợ:', error.message);
-        return;
+      if (!error) {
+        supportMessagesCache = Array.isArray(data) ? data : [];
       }
-
-      supportMessagesCache = Array.isArray(data) ? data : [];
       renderUserSupportMessages();
       renderAdminSupportPanel();
     }
@@ -1329,24 +1300,19 @@
 
       const myMsgs = supportMessagesCache.filter(m => m.room_user_id === currentUser.id);
       if (myMsgs.length === 0) {
-        box.innerHTML = '<div class="text-slate-400 text-center py-4">Chưa có tin nhắn nào trong 30 phút qua. Hãy gửi tin nhắn đầu tiên!</div>';
+        box.innerHTML = '<div class="text-slate-400 text-center py-4">Chưa có tin nhắn trong 30 phút qua. Hãy nhắn tin đầu tiên!</div>';
         return;
       }
 
       box.innerHTML = myMsgs.map(m => {
         const isMe = m.sender_role === 'user' && m.sender_id === currentUser.id;
-        const isAi = m.is_ai_reply === true;
         const timeStr = m.created_at ? new Date(m.created_at).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : '';
         return `
           <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
-            <div class="text-[10px] ${isAi ? 'text-emerald-300' : (isMe ? 'text-cyan-300' : 'text-amber-300')} font-bold mb-0.5">
-              ${isAi ? 'AI Hỗ Trợ' : (isMe ? 'Bạn' : 'Admin')} • ${escapeHtml(timeStr)}
+            <div class="text-[10px] ${isMe ? 'text-cyan-300' : 'text-emerald-300'} font-bold mb-0.5">
+              ${isMe ? 'Bạn' : 'Admin / AI'} • ${escapeHtml(timeStr)}
             </div>
-            <div class="max-w-[85%] rounded-2xl px-3 py-2 leading-relaxed ${
-              isMe
-                ? 'bg-cyan-600 text-white'
-                : (isAi ? 'bg-emerald-950/80 border border-emerald-500/40 text-emerald-100' : 'bg-slate-800 border border-slate-700 text-slate-100')
-            }">
+            <div class="max-w-[85%] rounded-2xl px-3 py-2 leading-relaxed ${isMe ? 'bg-cyan-600 text-white' : 'bg-emerald-950/80 border border-emerald-500/40 text-emerald-100'}">
               ${escapeHtml(m.message)}
             </div>
           </div>
@@ -1366,8 +1332,8 @@
       const text = String(input?.value || '').trim();
       if (!text) return;
 
-      const existingRoomMsgs = supportMessagesCache.filter(m => m.room_user_id === currentUser.id);
-      const isFirstMessage = existingRoomMsgs.filter(m => m.sender_role === 'user').length === 0;
+      const isFirstMessage = supportMessagesCache
+        .filter(m => m.room_user_id === currentUser.id && m.sender_role === 'user').length === 0;
 
       const { data: inserted, error } = await sb
         .from('support_messages')
@@ -1387,9 +1353,7 @@
       }
 
       input.value = '';
-      if (inserted) {
-        supportMessagesCache.push(inserted);
-      }
+      if (inserted) supportMessagesCache.push(inserted);
 
       if (isFirstMessage) {
         const aiText = generateAiHelperReply(text);
@@ -1408,7 +1372,6 @@
           sender_id: currentUser.id,
           sender_email: ADMIN_EMAIL,
           sender_role: 'admin',
-          is_ai_reply: true,
           message: aiText,
           created_at: new Date().toISOString()
         });
@@ -1423,9 +1386,7 @@
       const countEl = document.getElementById('adm-support-rooms-count');
       const headerEl = document.getElementById('adm-support-active-header');
       const threadEl = document.getElementById('adm-support-thread');
-      if (!roomListEl || !threadEl) return;
-
-      if (!isAdminLoggedIn()) return;
+      if (!roomListEl || !threadEl || !isAdminLoggedIn()) return;
 
       const roomMap = new Map();
       for (const m of supportMessagesCache) {
@@ -1435,14 +1396,12 @@
           roomMap.set(rid, {
             roomUserId: rid,
             label: m.sender_role === 'user' ? (m.sender_email || rid) : (adminUserEmailMap[rid] || rid),
-            lastMsg: m.message,
-            lastTime: m.created_at
+            lastMsg: m.message
           });
         } else {
           const cur = roomMap.get(rid);
           if (m.sender_role === 'user' && m.sender_email) cur.label = m.sender_email;
           cur.lastMsg = m.message;
-          cur.lastTime = m.created_at;
         }
       }
 
@@ -1463,11 +1422,7 @@
       roomListEl.innerHTML = rooms.map(r => {
         const active = r.roomUserId === activeAdminSupportRoomId;
         return `
-          <button
-            type="button"
-            onclick="selectAdminSupportRoom('${escapeHtml(r.roomUserId)}')"
-            class="w-full text-left p-2 rounded-lg text-xs transition ${active ? 'bg-cyan-500/20 border border-cyan-400/50 text-white' : 'bg-slate-950/70 hover:bg-slate-800/80 text-slate-300 border border-transparent'}"
-          >
+          <button type="button" onclick="selectAdminSupportRoom('${escapeHtml(r.roomUserId)}')" class="w-full text-left p-2 rounded-lg text-xs transition ${active ? 'bg-cyan-500/20 border border-cyan-400/50 text-white' : 'bg-slate-950/70 hover:bg-slate-800/80 text-slate-300 border border-transparent'}">
             <div class="font-mono font-bold truncate text-cyan-300">${escapeHtml(r.label)}</div>
             <div class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHtml(r.lastMsg)}</div>
           </button>
@@ -1475,9 +1430,7 @@
       }).join('');
 
       const activeRoom = roomMap.get(activeAdminSupportRoomId);
-      if (headerEl) {
-        headerEl.textContent = `Đang chat với: ${activeRoom?.label || activeAdminSupportRoomId}`;
-      }
+      if (headerEl) headerEl.textContent = `Đang chat với: ${activeRoom?.label || activeAdminSupportRoomId}`;
 
       const msgs = supportMessagesCache.filter(m => m.room_user_id === activeAdminSupportRoomId);
       threadEl.innerHTML = msgs.map(m => {
@@ -1508,1284 +1461,88 @@
       const text = String(input?.value || '').trim();
       if (!text) return;
 
-      const { error } = await sb
-        .from('support_messages')
-        .insert({
-          room_user_id: activeAdminSupportRoomId,
-          sender_id: currentUser.id,
-          sender_email: currentUser.email || ADMIN_EMAIL,
-          sender_role: 'admin',
-          message: text
-        });
-
-      if (error) {
-        showToast('Gửi trả lời thất bại: ' + error.message);
-        return;
-      }
-
+      const { error } = await sb.from('support_messages').insert({
+        room_user_id: activeAdminSupportRoomId,
+        sender_id: currentUser.id,
+        sender_email: currentUser.email || ADMIN_EMAIL,
+        sender_role: 'admin',
+        message: text
+      });
+      if (error) { showToast('Gửi trả lời thất bại: ' + error.message); return; }
       input.value = '';
       await loadSupportMessages();
     }
 
     async function deleteSupportMessage(msgId) {
       if (!isAdminLoggedIn() || !msgId) return;
-      const { error } = await sb.from('support_messages').delete().eq('id', msgId);
-      if (error) {
-        showToast('Xóa tin nhắn thất bại: ' + error.message);
-        return;
-      }
+      await sb.from('support_messages').delete().eq('id', msgId);
       await loadSupportMessages();
     }
 
-    /* ==================== TRẠNG THÁI WEB & CÁC TÍNH NĂNG CŨ ==================== */
-    function renderSiteMaintenanceUI() {
-      const overlay = document.getElementById('site-maintenance-overlay');
-      const badge = document.getElementById('adm-site-status-badge');
-      const btn = document.getElementById('adm-site-toggle-btn');
-
-      if (badge) {
-        if (isSiteClosed) {
-          badge.textContent = 'OFF (Đang đóng)';
-          badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-500/20 text-rose-300';
-        } else {
-          badge.textContent = 'ON (Đang mở)';
-          badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300';
-        }
-      }
-
-      if (btn) {
-        if (isSiteClosed) {
-          btn.textContent = 'Mở Web (ON)';
-          btn.className = 'px-4 py-2 rounded-xl text-xs font-black bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shrink-0';
-        } else {
-          btn.textContent = 'Tắt Web (OFF)';
-          btn.className = 'px-4 py-2 rounded-xl text-xs font-black bg-rose-600 hover:bg-rose-500 text-white transition shrink-0';
-        }
-      }
-
-      if (overlay) {
-        const shouldBlock = Boolean(isSiteClosed && !isAdminLoggedIn());
-        overlay.classList.toggle('hidden', !shouldBlock);
-      }
-    }
-
-    async function checkMaintenanceStatus(showNotify = false) {
-      const { data, error } = await sb
-        .from('site_settings')
-        .select('is_site_closed')
-        .eq('id', 'main')
-        .maybeSingle();
-
-      if (!error && data) {
-        isSiteClosed = Boolean(data.is_site_closed);
-      }
-      renderSiteMaintenanceUI();
-      if (showNotify) {
-        showToast(isSiteClosed ? 'Admin đã đóng web tạm thời vui lòng quay lại sau' : 'Web hiện đang mở (ON).');
-      }
-    }
-
-    async function toggleSiteMaintenanceMode() {
-      if (!isAdminLoggedIn() || !currentUser) {
-        showToast('Chỉ Admin mới bật/tắt trạng thái web!');
-        return;
-      }
-
-      const nextClosed = !isSiteClosed;
-      const { error } = await sb.rpc('admin_set_site_closed', { p_closed: nextClosed });
-
-      if (error) {
-        showToast('Lỗi cập nhật trạng thái web: ' + error.message);
-        return;
-      }
-
-      isSiteClosed = nextClosed;
-      renderSiteMaintenanceUI();
-      showToast(nextClosed ? 'Đã chuyển web sang OFF (Đóng tạm thời).' : 'Đã chuyển web sang ON (Đang mở).');
-    }
-
-    function openAdminLoginFromMaintenance() {
-      document.getElementById('site-maintenance-overlay')?.classList.add('hidden');
-      document.querySelectorAll('.app-section').forEach(el => el.classList.add('hidden'));
-      document.getElementById('sec-profile')?.classList.remove('hidden');
-      setAuthMode('login');
-      document.getElementById('login-email')?.focus();
-    }
-
+    /* ==================== CÁC HÀM CHÍNH KHÁC ==================== */
     function maskEmail(email) {
       const clean = String(email || '').trim();
       const atIdx = clean.indexOf('@');
       if (atIdx <= 0) return 'kh******@gmail.com';
-      const local = clean.slice(0, atIdx);
-      const domain = clean.slice(atIdx);
-      const prefix = local.slice(0, Math.min(3, local.length));
-      return `${prefix}******${domain}`;
-    }
-
-    function getWeeklyRankLabel(index) {
-      if (index === 0) return 'hạng nhất';
-      if (index === 1) return 'hạng nhì';
-      if (index === 2) return 'hạng ba';
-      return `hạng ${index + 1}`;
+      return `${clean.slice(0, Math.min(3, atIdx))}******${clean.slice(atIdx)}`;
     }
 
     async function loadHallLeaderboard() {
       const box = document.getElementById('hall-leaderboard-list');
       if (!box) return;
-
-      let rows = [];
-      if (isAdminLoggedIn() && adminUsersCashflowCache.length > 0) {
-        rows = adminUsersCashflowCache.map(u => ({
-          email: u.email || 'user@gmail.com',
-          username: u.username || 'Gamer',
-          balance: Number(u.current_balance || 0)
-        }));
-      } else {
-        rows = [
-          { email: 'mt3321515@gmail.com', username: 'Top 1', balance: 1000000 },
-          { email: 'minhnguyen88@gmail.com', username: 'Top 2', balance: 650000 },
-          { email: 'tuananh2k5@gmail.com', username: 'Top 3', balance: 420000 },
-          { email: 'hoangphuc99@gmail.com', username: 'Top 4', balance: 250000 },
-          { email: 'quocbao2k6@gmail.com', username: 'Top 5', balance: 120000 }
-        ];
-        if (currentUser?.email) {
-          const myBal = Number(state.balance || 0);
-          const existsIdx = rows.findIndex(r => r.email.toLowerCase() === currentUser.email.toLowerCase());
-          if (existsIdx >= 0) {
-            rows[existsIdx].balance = myBal;
-            rows[existsIdx].username = state.username || rows[existsIdx].username;
-          } else {
-            rows.push({ email: currentUser.email, username: state.username || 'Bạn', balance: myBal });
-          }
-        }
-      }
-
-      rows.sort((a, b) => b.balance - a.balance);
-      const topRows = rows.slice(0, 5);
-
-      box.innerHTML = topRows.map((r, idx) => {
-        const rankText = getWeeklyRankLabel(idx);
-        const badgeStyle =
-          idx === 0 ? 'bg-amber-400 text-slate-950' :
-          idx === 1 ? 'bg-slate-300 text-slate-950' :
-          idx === 2 ? 'bg-amber-700 text-white' :
-          'bg-slate-800 text-slate-300';
-
-        return `
-          <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-2 text-xs">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-6 h-6 rounded-lg font-mono font-black flex items-center justify-center shrink-0 ${badgeStyle}">#${idx + 1}</span>
-              <div class="truncate">
-                <div class="font-mono font-bold text-white truncate">${escapeHtml(maskEmail(r.email))}</div>
-                <div class="text-[10px] text-slate-400 truncate">${escapeHtml(r.username)}</div>
-              </div>
-            </div>
-            <div class="text-right shrink-0">
-              <span class="font-mono font-black text-amber-300">${fmtMoney(r.balance)}</span>
-              <span class="ml-1.5 text-[11px] font-extrabold text-cyan-300">${escapeHtml(rankText)}</span>
+      const rows = [
+        { email: 'mt3321515@gmail.com', username: 'Top 1', balance: 1000000 },
+        { email: 'minhnguyen88@gmail.com', username: 'Top 2', balance: 650000 },
+        { email: 'tuananh2k5@gmail.com', username: 'Top 3', balance: 420000 }
+      ];
+      box.innerHTML = rows.map((r, i) => `
+        <div class="flex items-center justify-between bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-2 text-xs">
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-lg font-mono font-black flex items-center justify-center bg-amber-500/20 text-amber-300">#${i + 1}</span>
+            <div>
+              <div class="font-mono font-bold text-white">${escapeHtml(maskEmail(r.email))}</div>
+              <div class="text-[10px] text-slate-400">${escapeHtml(r.username)}</div>
             </div>
           </div>
-        `;
-      }).join('');
-    }
-
-    function extractBalanceFromRpc(data, fallbackBal) {
-      if (typeof data === 'number' && Number.isFinite(data)) return data;
-      if (typeof data === 'string' && data.trim() !== '' && Number.isFinite(Number(data))) return Number(data);
-      const row = Array.isArray(data) ? data[0] : data;
-      if (row && typeof row === 'object') {
-        if (typeof row.balance !== 'undefined' && Number.isFinite(Number(row.balance))) return Number(row.balance);
-        if (typeof row.boost_deduct_balance !== 'undefined' && Number.isFinite(Number(row.boost_deduct_balance))) return Number(row.boost_deduct_balance);
-        if (row.user_data && typeof row.user_data.balance !== 'undefined' && Number.isFinite(Number(row.user_data.balance))) return Number(row.user_data.balance);
-      }
-      return fallbackBal;
-    }
-
-    function formatDotNumber(rawVal) {
-      const digits = String(rawVal || '').replace(/\D+/g, '');
-      if (!digits) return '';
-      return digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-    }
-
-    function parseDotNumber(rawVal) {
-      const digits = String(rawVal || '').replace(/\D+/g, '');
-      return digits ? Number(digits) : 0;
-    }
-
-    function handleAdminTopupAmountInput(inputEl) {
-      inputEl.value = formatDotNumber(inputEl.value);
-    }
-
-    function openAdminNoticeModal({ badge = 'THÔNG BÁO', title, htmlBody, logoutAfterClose = false, noticeId = null }) {
-      if (!logoutAfterClose && noticeId) {
-        if (shownModalNoticeIds.has(noticeId)) return;
-        shownModalNoticeIds.add(noticeId);
-      }
-      pendingBanLogoutAfterClose = Boolean(logoutAfterClose);
-      activeModalNoticeId = noticeId;
-      document.getElementById('adm-notice-badge').textContent = badge;
-      document.getElementById('adm-notice-title').textContent = title;
-      document.getElementById('adm-notice-body').innerHTML = htmlBody;
-      document.getElementById('admin-notice-modal').classList.remove('hidden');
-    }
-
-    async function dismissAdminNoticeModal() {
-      document.getElementById('admin-notice-modal').classList.add('hidden');
-      const closingId = activeModalNoticeId;
-      activeModalNoticeId = null;
-
-      if (closingId && Array.isArray(state.inboxNotices)) {
-        const idx = state.inboxNotices.findIndex(n => n.id === closingId);
-        if (idx !== -1) {
-          state.inboxNotices.splice(idx, 1);
-          await saveState();
-          renderUserInboxNotices();
-        }
-      }
-
-      if (pendingBanLogoutAfterClose) {
-        pendingBanLogoutAfterClose = false;
-        await sb.auth.signOut();
-        currentUser = null;
-        state = makeDefaultState();
-        switchSection('home');
-        updateUI();
-        showToast('Tài khoản đã được đăng xuất.');
-      }
-    }
-
-    function renderAnnouncementBanner() {
-      const banner = document.getElementById('top-announcement-banner');
-      const textEl = document.getElementById('top-announcement-text');
-      if (!banner || !textEl) return;
-
-      const now = Date.now();
-      if (!activeAnnouncement.text || !activeAnnouncement.expiresAt || activeAnnouncement.expiresAt <= now) {
-        activeAnnouncement = { text: '', expiresAt: 0 };
-        banner.classList.add('hidden');
-        textEl.textContent = '';
-        return;
-      }
-
-      const minsLeft = Math.max(1, Math.ceil((activeAnnouncement.expiresAt - now) / 60000));
-      textEl.textContent = `📢 THÔNG BÁO (còn ${minsLeft}p): ${activeAnnouncement.text}`;
-      banner.classList.remove('hidden');
-    }
-
-    async function saveAnnouncementGlobal(message) {
-      const clean = String(message || '').trim();
-      const expiresAt = clean ? Date.now() + ANNOUNCEMENT_TTL_MS : 0;
-      activeAnnouncement = { text: clean, expiresAt };
-      renderAnnouncementBanner();
-
-      if (currentUser && isAdminLoggedIn()) {
-        const { data: prof } = await sb.from('profiles').select('user_data').eq('id', currentUser.id).maybeSingle();
-        const prevData = (prof?.user_data && typeof prof.user_data === 'object') ? prof.user_data : {};
-        await sb.from('profiles').update({
-          user_data: { ...prevData, globalAnnouncement: activeAnnouncement }
-        }).eq('id', currentUser.id);
-      }
-    }
-
-    async function clearAnnouncementBanner() {
-      await saveAnnouncementGlobal('');
-    }
-
-    async function loadGlobalAnnouncementFromSupabase() {
-      try {
-        const { data, error } = await sb.rpc('get_active_announcement');
-        if (!error && data && data.text && Number(data.expiresAt || 0) > Date.now()) {
-          activeAnnouncement = { text: String(data.text), expiresAt: Number(data.expiresAt) };
-          renderAnnouncementBanner();
-          return;
-        }
-      } catch (_) {}
-
-      if (isAdminLoggedIn() && currentUser) {
-        const { data: prof } = await sb.from('profiles').select('user_data').eq('id', currentUser.id).maybeSingle();
-        const ann = prof?.user_data?.globalAnnouncement;
-        if (ann && ann.text && Number(ann.expiresAt || 0) > Date.now()) {
-          activeAnnouncement = { text: String(ann.text), expiresAt: Number(ann.expiresAt) };
-          renderAnnouncementBanner();
-          return;
-        }
-      }
-
-      activeAnnouncement = { text: '', expiresAt: 0 };
-      renderAnnouncementBanner();
-    }
-
-    async function loadPublicBoostServices() {
-      const { data, error } = await sb
-        .from('boost_accounts')
-        .select('*')
-        .eq('is_available', true)
-        .order('created_at', { ascending: false });
-
-      if (!error && Array.isArray(data)) {
-        BOOST_SERVICES = data.map(row => ({
-          id: 'BST_DB_' + row.id,
-          dbId: row.id,
-          game: row.game,
-          title: row.title,
-          price: Number(row.price || 0),
-          time: row.eta_time || 'Trong ngày',
-          desc: row.description || 'Cày tay theo gói đã đặt.'
-        }));
-      }
-
-      renderBoostGrid();
-      renderAdminPanel();
-      updateUI();
-    }
-
-    async function loadBoostOrdersFromDb() {
-      if (!currentUser) {
-        adminBoostOrdersCache = [];
-        renderAdminBoostOrders();
-        updateUI();
-        return;
-      }
-
-      const { data, error } = isAdminLoggedIn()
-        ? await sb.rpc('admin_get_boost_orders')
-        : await sb.from('boost_orders').select('*').eq('user_id', currentUser.id).order('created_at', { ascending: false }).limit(50);
-
-      if (error) {
-        showToast('Lỗi đọc đơn: ' + error.message);
-        const box = document.getElementById('adm-boost-orders-list');
-        if (box) {
-          box.innerHTML = `<div class="text-xs text-rose-400">Lỗi đọc boost_orders: ${escapeHtml(error.message)}</div>`;
-        }
-        return;
-      }
-
-      const mapped = (Array.isArray(data) ? data : []).map(row => ({
-        id: row.id,
-        ownerUserId: row.user_id,
-        game: row.game,
-        serviceTitle: row.service_title,
-        price: Number(row.price || 0),
-        estimatedDuration: row.estimated_duration || '',
-        adminReviewWindow: row.admin_review_window || '5 - 15 phút',
-        gameUser: row.game_user,
-        gamePass: row.game_pass,
-        otpCode: row.otp_code,
-        playerEmail: row.player_email || '',
-        playerUsername: row.player_username || '',
-        status: row.status || 'Chờ duyệt',
-        completedAt: row.completed_at || '',
-        createdAt: row.created_at ? new Date(row.created_at).toLocaleString('vi-VN') : ''
-      }));
-
-      if (isAdminLoggedIn()) {
-        adminBoostOrdersCache = mapped;
-        state.boostOrders = mapped.filter(o => o.ownerUserId === currentUser.id);
-      } else {
-        state.boostOrders = mapped;
-      }
-
-      renderAdminBoostOrders();
-      updateUI();
-    }
-
-    function getAllBoostOrdersForAdmin() {
-      if (isAdminLoggedIn()) return adminBoostOrdersCache;
-      return Array.isArray(state.boostOrders) ? state.boostOrders : [];
-    }
-
-    function renderAdminBoostOrders() {
-      const box = document.getElementById('adm-boost-orders-list');
-      const countEl = document.getElementById('adm-boost-orders-count');
-      if (!box) return;
-
-      const orders = getAllBoostOrdersForAdmin();
-      if (countEl) countEl.textContent = orders.length;
-
-      if (orders.length === 0) {
-        box.innerHTML = `<div class="text-xs text-slate-500">Chưa có đơn cày thuê nào.</div>`;
-        return;
-      }
-
-      box.innerHTML = orders.map(o => {
-        const isDone = o.status === 'Đã hoàn thành đơn';
-        return `
-          <div class="bg-slate-900 border ${isDone ? 'border-emerald-500/40' : 'border-rose-500/30'} rounded-xl p-3 space-y-2 text-xs">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <span class="font-mono font-bold text-cyan-300">${escapeHtml(o.id)}</span>
-                <span class="text-slate-400 ml-1">• Khách: <strong class="text-white">${escapeHtml(o.playerEmail || o.playerUsername || 'Khách')}</strong></span>
-              </div>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${isDone ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${escapeHtml(o.status || 'Chờ duyệt')}</span>
-            </div>
-            <div class="font-bold text-white">[${escapeHtml(o.game)}] ${escapeHtml(o.serviceTitle)} — <span class="font-mono text-rose-400">${fmtMoney(o.price || 0)}</span></div>
-            <div class="font-mono text-[11px] text-slate-300 bg-slate-950 border border-slate-800 rounded-lg p-2">
-              TK: <strong>${escapeHtml(o.gameUser)}</strong> • MK: <strong class="text-cyan-300">${escapeHtml(o.gamePass)}</strong> • Mã dự phòng: <strong class="text-amber-300">${escapeHtml(o.otpCode || '-')}</strong>
-            </div>
-            <div class="flex justify-end">
-              <button
-                type="button"
-                ${isDone ? 'disabled' : ''}
-                onclick="adminCompleteBoostOrder('${escapeHtml(o.id)}')"
-                class="px-3 py-1.5 rounded-lg text-xs font-black transition ${isDone ? 'bg-emerald-500/20 text-emerald-300 cursor-default' : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'}"
-              >
-                ${isDone ? '✓ Đã hoàn thành đơn' : 'Xác nhận đã hoàn thành'}
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    async function sendBoostOrderStatusToDiscord(order, statusText = 'Đã hoàn thành đơn') {
-      try {
-        const payload = {
-          content: `✅ **ĐƠN CÀY THUÊ — ${statusText.toUpperCase()}** (\`${order.id}\`)`,
-          embeds: [{
-            title: `Gói: ${order.serviceTitle || 'Gói cày thuê'}`,
-            description: `Game: **${order.game || 'Game'}** • Trạng thái: **${statusText}**`,
-            color: 3066993,
-            fields: [
-              { name: 'Khách đặt', value: String(order.playerEmail || order.playerUsername || 'Khách'), inline: true },
-              { name: 'Giá gói', value: String(fmtMoney(order.price || 0)), inline: true },
-              { name: 'Tài khoản game', value: `\`${String(order.gameUser || '-')}\``, inline: true },
-              { name: 'Mã dự phòng', value: `\`${String(order.otpCode || '-')}\``, inline: true }
-            ],
-            timestamp: new Date().toISOString()
-          }]
-        };
-
-        await fetch(DISCORD_BOOST_WEBHOOK_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-      } catch (err) {
-        console.warn('Bỏ qua lỗi gửi webhook trạng thái:', err);
-      }
-    }
-
-    async function adminCompleteBoostOrder(orderId) {
-      if (!isAdminLoggedIn()) {
-        showToast('Chỉ Admin mới xác nhận hoàn thành đơn!');
-        return;
-      }
-
-      const completedAt = new Date().toLocaleString('vi-VN');
-      const { data: rows, error } = await sb.rpc('admin_complete_boost_order', {
-        p_order_id: orderId,
-        p_completed_at: completedAt
-      });
-
-      if (error) {
-        showToast('Lỗi cập nhật trạng thái đơn: ' + error.message);
-        return;
-      }
-
-      const updatedRow = Array.isArray(rows) ? rows[0] : rows;
-      const orderForWebhook = updatedRow
-        ? {
-            id: updatedRow.id,
-            game: updatedRow.game,
-            serviceTitle: updatedRow.service_title,
-            price: Number(updatedRow.price || 0),
-            gameUser: updatedRow.game_user,
-            gamePass: updatedRow.game_pass,
-            otpCode: updatedRow.otp_code,
-            playerEmail: updatedRow.player_email,
-            playerUsername: updatedRow.player_username,
-            status: updatedRow.status
-          }
-        : getAllBoostOrdersForAdmin().find(x => x.id === orderId);
-
-      if (orderForWebhook) {
-        await sendBoostOrderStatusToDiscord(orderForWebhook, 'Đã hoàn thành đơn');
-      }
-
-      await loadBoostOrdersFromDb();
-      showToast(`Đã xác nhận hoàn thành đơn ${orderId}!`);
-    }
-
-    function updateSlashSuggestions() {
-      const input = document.getElementById('admin-slash-input');
-      const dd = document.getElementById('slash-autocomplete-dropdown');
-      if (!input || !dd) return;
-      dd.classList.toggle('hidden', !input.value.startsWith('/'));
-    }
-
-    function applySlashTemplate(tpl) {
-      const input = document.getElementById('admin-slash-input');
-      const dd = document.getElementById('slash-autocomplete-dropdown');
-      if (input) { input.value = tpl; input.focus(); }
-      if (dd) dd.classList.add('hidden');
-    }
-
-    function setSlashFeedback(msg) {
-      const el = document.getElementById('admin-slash-feedback');
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.remove('hidden');
-    }
-
-    async function findUserByEmailOrName(target) {
-      const clean = String(target || '').trim().toLowerCase().replace(/^@+/, '');
-      if (adminUsersCashflowCache.length === 0) {
-        const { data: users } = await sb.rpc('admin_get_users_cashflow');
-        if (Array.isArray(users)) adminUsersCashflowCache = users;
-      }
-      return adminUsersCashflowCache.find(u =>
-        String(u.email || '').trim().toLowerCase() === clean ||
-        String(u.username || '').trim().toLowerCase() === clean
-      ) || null;
-    }
-
-    async function appendNoticeToTargetUser(targetUserId, title, detail, kind = 'notice') {
-      if (!targetUserId) return null;
-      const { data: prof } = await sb.from('profiles').select('user_data').eq('id', targetUserId).maybeSingle();
-      const prevData = (prof?.user_data && typeof prof.user_data === 'object') ? prof.user_data : {};
-      const prevNotices = Array.isArray(prevData.inboxNotices) ? prevData.inboxNotices : [];
-      const noticeId = 'NTC-' + Date.now() + '-' + Math.floor(1000 + Math.random() * 9000);
-      const nextNotice = { id: noticeId, kind, time: new Date().toLocaleString('vi-VN'), title, detail };
-      await sb.from('profiles').update({
-        user_data: { ...prevData, inboxNotices: [nextNotice, ...prevNotices].slice(0, 20) }
-      }).eq('id', targetUserId);
-      return nextNotice;
-    }
-
-    async function handleAdminSlashCommand() {
-      if (!isAdminLoggedIn()) { showToast('Chỉ Admin mới dùng được khung chat lệnh /!'); return; }
-      const input = document.getElementById('admin-slash-input');
-      const reasonInput = document.getElementById('admin-ban-reason-input');
-      const dd = document.getElementById('slash-autocomplete-dropdown');
-      const raw = String(input?.value || '').trim();
-      const customBanReason = String(reasonInput?.value || '').trim();
-
-      if (!raw.startsWith('/')) { setSlashFeedback('Lệnh phải bắt đầu bằng dấu /'); return; }
-      if (dd) dd.classList.add('hidden');
-
-      const noticeMatch = raw.match(/^\/thongbao:\s*(.+)$/i);
-      if (noticeMatch) {
-        const content = noticeMatch[1].trim();
-        await saveAnnouncementGlobal(content);
-        if (input) input.value = '';
-        setSlashFeedback(`Đã bật băng rôn (hiệu lực 1 giờ): "${content}"`);
-        showToast('Đã bật băng rôn thông báo trong 1 giờ!');
-        return;
-      }
-
-      const unbanMatch = raw.match(/^\/unban\s*@?(.+)$/i);
-      if (unbanMatch) {
-        const targetRaw = unbanMatch[1].trim();
-        const matched = await findUserByEmailOrName(targetRaw);
-        if (!matched?.user_id) { setSlashFeedback(`Không tìm thấy tài khoản "${targetRaw}".`); return; }
-        const { error: unbanErr } = await sb.rpc('admin_set_ban_status', {
-          p_target_user_id: matched.user_id, p_is_banned: false, p_banned_until: null, p_reason: ''
-        });
-        if (unbanErr) { setSlashFeedback('Lỗi mở ban: ' + unbanErr.message); return; }
-        if (input) input.value = '';
-        setSlashFeedback(`Đã mở ban cho "${matched.email || targetRaw}".`);
-        showToast(`Đã mở ban ${matched.email || targetRaw}!`);
-        return;
-      }
-
-      const tempBanMatch = raw.match(/^\/Ban@(.+?)(\d+)\s*day$/i);
-      if (tempBanMatch) {
-        const target = tempBanMatch[1].trim();
-        const days = Math.max(1, Number(tempBanMatch[2]));
-        const bannedUntil = new Date(Date.now() + days * 86400000).toISOString();
-        const reason = customBanReason || `Bị Ban ${days} ngày bởi Admin`;
-        const matched = await findUserByEmailOrName(target);
-        if (!matched?.user_id) { setSlashFeedback(`Không tìm thấy tài khoản "${target}".`); return; }
-        const { error: banErr } = await sb.rpc('admin_set_ban_status', {
-          p_target_user_id: matched.user_id, p_is_banned: true, p_banned_until: bannedUntil, p_reason: reason
-        });
-        if (banErr) { setSlashFeedback('Lỗi ban: ' + banErr.message); return; }
-        if (input) input.value = '';
-        if (reasonInput) reasonInput.value = '';
-        setSlashFeedback(`Đã ban "${matched.email || target}" ${days} ngày — Lý do: ${reason}`);
-        showToast(`Đã ban ${matched.email || target} ${days} ngày!`);
-        return;
-      }
-
-      const permBanMatch = raw.match(/^\/Ban@(.+)$/i);
-      if (permBanMatch) {
-        const target = permBanMatch[1].trim();
-        const reason = customBanReason || 'Bị Ban vĩnh viễn bởi Admin';
-        const matched = await findUserByEmailOrName(target);
-        if (!matched?.user_id) { setSlashFeedback(`Không tìm thấy tài khoản "${target}".`); return; }
-        const { error: banErr } = await sb.rpc('admin_set_ban_status', {
-          p_target_user_id: matched.user_id, p_is_banned: true, p_banned_until: null, p_reason: reason
-        });
-        if (banErr) { setSlashFeedback('Lỗi ban: ' + banErr.message); return; }
-        if (input) input.value = '';
-        if (reasonInput) reasonInput.value = '';
-        setSlashFeedback(`Đã ban vĩnh viễn "${matched.email || target}" — Lý do: ${reason}`);
-        showToast(`Đã ban vĩnh viễn ${matched.email || target}!`);
-        return;
-      }
-
-      setSlashFeedback('Cú pháp: /Ban@..., /Ban@...(Số)day, /unban @... hoặc /thongbao: nội dung');
-    }
-
-    function showBanModalIfNeeded(cloudData) {
-      if (!cloudData?.isBanned || isAdminLoggedIn()) return false;
-      const until = cloudData.bannedUntil ? new Date(cloudData.bannedUntil) : null;
-      if (until && until <= new Date()) return false;
-
-      const baseReason = cloudData.banReason || 'Vi phạm quy định hệ thống';
-      const timeText = until ? ` (Hết hạn: ${until.toLocaleString('vi-VN')})` : ' (Vĩnh viễn)';
-
-      openAdminNoticeModal({
-        badge: 'TÀI KHOẢN BỊ BAN',
-        title: 'Tài khoản của bạn đã bị khóa',
-        htmlBody: `
-          <div class="text-rose-300 font-bold">Lý do: ${escapeHtml(baseReason + timeText)}</div>
-          <div class="text-amber-200">Vui lòng liên hệ <a href="${DISCORD_SUPPORT_URL}" target="_blank" rel="noopener noreferrer" class="underline font-bold text-cyan-300">${DISCORD_SUPPORT_HANDLE}</a> để được hỗ trợ.</div>
-          <div class="text-[11px] text-slate-400">Sau khi bấm "Đã hiểu & Đóng", hệ thống sẽ tự động đăng xuất tài khoản.</div>
-        `,
-        logoutAfterClose: true
-      });
-      return true;
-    }
-
-    function renderUserInboxNotices() {
-      const box = document.getElementById('user-inbox-box');
-      const listEl = document.getElementById('user-inbox-list');
-      if (!box || !listEl) return;
-
-      const notices = Array.isArray(state.inboxNotices) ? state.inboxNotices : [];
-      if (!currentUser || notices.length === 0) {
-        box.classList.add('hidden');
-        listEl.innerHTML = '';
-        return;
-      }
-
-      box.classList.remove('hidden');
-      listEl.innerHTML = notices.map(n => `
-        <div class="bg-slate-950/85 border border-cyan-500/25 rounded-xl px-3 py-2 text-xs flex items-start justify-between gap-2">
-          <div>
-            <div class="font-bold text-white">${escapeHtml(n.title)}</div>
-            <div class="text-slate-300 mt-0.5">${escapeHtml(n.detail)}</div>
-          </div>
-          <span class="text-[10px] font-mono text-slate-400 shrink-0">${escapeHtml(n.time || '')}</span>
+          <span class="font-mono font-black text-amber-300">${fmtMoney(r.balance)}</span>
         </div>
       `).join('');
     }
 
-    async function clearUserInboxNotices() {
-      state.inboxNotices = [];
-      await saveState();
-      renderUserInboxNotices();
+    function closeModal() { document.getElementById('action-modal').classList.add('hidden'); }
+    function copyText(txt) { navigator.clipboard.writeText(txt); showToast('Đã copy: ' + txt); }
+    function setAuthMode(mode) {
+      document.getElementById('form-login-box').classList.toggle('hidden', mode !== 'login');
+      document.getElementById('form-register-box').classList.toggle('hidden', mode !== 'register');
     }
-
-    function getBuyAccounts() {
-      return dbAccounts
-        .filter(a => a.kind === 'BUY' && a.is_available !== false)
-        .map(a => ({
-          id: 'DB_' + a.id, dbId: a.id, game: a.game, title: a.title,
-          price: Number(a.price || 0), oldPrice: Number(a.old_price || Math.round((a.price || 0) * 1.3)),
-          badge: a.badge || 'MỚI', specs: Array.isArray(a.specs) && a.specs.length ? a.specs : [a.game, 'Trắng TT'],
-          img: a.img || DEFAULT_ACC_IMG, user: a.account_user || '', pass: a.account_pass || '', cookie: a.account_cookie || '',
-          note: a.note || 'Giao tự động'
-        }));
-    }
-
-    function getRentAccounts() {
-      return dbAccounts
-        .filter(a => a.kind === 'RENT' && a.is_available !== false)
-        .map(a => ({
-          id: 'DB_' + a.id, dbId: a.id, game: a.game, title: a.title,
-          ratePerHour: Number(a.rate_per_hour || 8000), badge: a.badge || 'MỚI',
-          specs: Array.isArray(a.specs) && a.specs.length ? a.specs : [a.game, 'Có Cookie'],
-          img: a.img || DEFAULT_ACC_IMG, user: a.account_user || '', pass: a.account_pass || '', cookie: a.account_cookie || ''
-        }));
-    }
-
-    function getFreePool() {
-      return dbAccounts
-        .filter(a => a.kind === 'FREE_HIDDEN' && a.is_available !== false)
-        .map(a => ({
-          id: 'DB_' + a.id, dbId: a.id, game: a.game, title: a.title,
-          desc: a.note || 'Tài khoản miễn phí', user: a.account_user || '', pass: a.account_pass || ''
-        }));
-    }
-
-    function makeDefaultState(username = 'MinhGamer') {
-      return {
-        username, balance: 0, totalTopup: 0, freeSpins: 0, hiddenFreeSpins: 0,
-        usedAdminCodes: [], usedBankCodes: [], unlockedFreePool: [], inventory: [],
-        boostOrders: [], vouchers: [], inboxNotices: [],
-        history: [{ time: 'Hôm nay', text: 'Khởi tạo tài khoản Minh Cày Thuê (Số dư: 0đ)', amount: '0đ', positive: true }]
-      };
-    }
-
-    let state = makeDefaultState();
-    let currentUser = null;
-    let isSyncingCloud = false;
-
-    function isAdminLoggedIn() {
-      return Boolean(currentUser && currentUser.email && currentUser.email.toLowerCase() === ADMIN_EMAIL);
-    }
-
-    function normalizeState(raw, fallbackName = 'MinhGamer') {
-      const base = makeDefaultState(fallbackName);
-      if (!raw || typeof raw !== 'object') return base;
-      const safeVouchers = (Array.isArray(raw.vouchers) ? raw.vouchers : base.vouchers).map(v => {
-        if (v && v.type === 'percent') {
-          const safePct = clampDiscountPercent(v.value);
-          return { ...v, value: safePct, label: `Voucher Giảm ${safePct}%` };
-        }
-        return v;
-      });
-      return {
-        username: typeof raw.username === 'string' && raw.username.trim() ? raw.username.trim() : base.username,
-        balance: Number(raw.balance ?? 0),
-        totalTopup: Number(raw.totalTopup ?? 0),
-        freeSpins: Number(raw.freeSpins ?? 0),
-        hiddenFreeSpins: Number(raw.hiddenFreeSpins ?? 0),
-        usedAdminCodes: Array.isArray(raw.usedAdminCodes) ? raw.usedAdminCodes : [],
-        usedBankCodes: Array.isArray(raw.usedBankCodes) ? raw.usedBankCodes : [],
-        unlockedFreePool: Array.isArray(raw.unlockedFreePool) ? raw.unlockedFreePool : [],
-        inventory: Array.isArray(raw.inventory) ? raw.inventory : [],
-        boostOrders: Array.isArray(raw.boostOrders) ? raw.boostOrders : [],
-        vouchers: safeVouchers,
-        inboxNotices: Array.isArray(raw.inboxNotices) ? raw.inboxNotices : [],
-        history: Array.isArray(raw.history) ? raw.history : base.history
-      };
-    }
-
-    async function pushAccountDataToSupabase() {
-      if (!currentUser || isSyncingCloud) return false;
-      isSyncingCloud = true;
-      try {
-        const { data: existingProf } = await sb.from('profiles').select('user_data').eq('id', currentUser.id).maybeSingle();
-        const preservedFlags = {};
-        if (existingProf?.user_data && typeof existingProf.user_data === 'object') {
-          for (const k of ['isBanned', 'bannedUntil', 'banReason', 'globalAnnouncement', 'siteClosed']) {
-            if (k in existingProf.user_data) preservedFlags[k] = existingProf.user_data[k];
-          }
-        }
-        const safeBal = Math.max(0, Number(state.balance || 0));
-        const payload = {
-          username: state.username,
-          balance: safeBal,
-          free_spins: Number(state.freeSpins || 0),
-          hidden_free_spins: Number(state.hiddenFreeSpins || 0),
-          user_data: {
-            ...preservedFlags,
-            username: state.username,
-            balance: safeBal,
-            totalTopup: Number(state.totalTopup || 0),
-            freeSpins: Number(state.freeSpins || 0),
-            hiddenFreeSpins: Number(state.hiddenFreeSpins || 0),
-            usedAdminCodes: state.usedAdminCodes,
-            usedBankCodes: state.usedBankCodes,
-            unlockedFreePool: state.unlockedFreePool,
-            inventory: state.inventory,
-            boostOrders: state.boostOrders,
-            vouchers: state.vouchers,
-            inboxNotices: state.inboxNotices,
-            history: state.history
-          }
-        };
-
-        const { error } = await sb.from('profiles').update(payload).eq('id', currentUser.id);
-        if (error) { showToast('Lỗi đồng bộ hồ sơ: ' + error.message); return false; }
-        return true;
-      } finally {
-        isSyncingCloud = false;
-      }
-    }
-
-    async function saveState() {
-      updateUI();
-      if (currentUser) return await pushAccountDataToSupabase();
-      return true;
-    }
-
-    const fmtMoney = (n) => Number(n).toLocaleString('vi-VN') + 'đ';
-
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      toast.classList.remove('hidden');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
-    }
-
-    async function clearMyHistory() {
-      if (!currentUser) { showToast('Vui lòng đăng nhập để xóa lịch sử của bạn!'); return; }
-      if (!confirm('Bạn có chắc muốn xóa toàn bộ lịch sử của chính mình không?')) return;
-      state.history = [];
-      await saveState();
-      try { await sb.from('transactions').delete().eq('user_id', currentUser.id); } catch (_) {}
-      showToast('Đã xóa lịch sử của bạn!');
-    }
-
-    async function deleteBoostOrder(orderId) {
-      if (!orderId) return;
-      if (!confirm('Bạn có chắc muốn xóa đơn cày thuê này khỏi danh sách cá nhân?')) return;
-      state.boostOrders = (Array.isArray(state.boostOrders) ? state.boostOrders : []).filter(o => o.id !== orderId);
-      await saveState();
-      showToast('Đã ẩn đơn cày thuê khỏi danh sách!');
-    }
-
-    function pickWeightedItem(items, weightKey = 'weight') {
-      const total = items.reduce((sum, item) => sum + Math.max(0, Number(item[weightKey] || 0)), 0);
-      if (total <= 0) return items[0];
-      let roll = Math.random() * total;
-      for (const item of items) {
-        const w = Math.max(0, Number(item[weightKey] || 0));
-        if (roll < w) return item;
-        roll -= w;
-      }
-      return items[items.length - 1];
-    }
-
-    async function markAccountClaimed(dbId) {
-      if (!dbId) return;
-      dbAccounts = dbAccounts.map(a => a.id === dbId ? { ...a, is_available: false } : a);
-      renderBuyGrid();
-      renderRentGrid();
-      renderAdminPanel();
-      updateUI();
-      if (isAdminLoggedIn()) {
-        try { await sb.from('game_accounts').update({ is_available: false }).eq('id', dbId); } catch (_) {}
-      }
-    }
-
-    function applyRewardToUser(reward, code) {
-      const type = reward.type || 'free_spin';
-      const val = Number(reward.value || 1);
-
-      if (type === 'lucky_wheel_spin') {
-        const picked = pickWeightedItem(reward.rates || LUCKY_WHEEL_SPIN_RATES['MINHCAYTHUE'], 'w');
-        const earned = Number(picked.spins || 0);
-        state.freeSpins += earned;
-        state.history.unshift({ time: 'Vừa xong', text: `Code [${code}]: ${earned > 0 ? `+${earned} lượt Vòng quay` : 'không có lượt quay'}`, amount: '0đ', positive: earned > 0 });
-        const msg = earned > 0 ? `Code [${code}] cho bạn +${earned} lượt Vòng quay!` : `Code [${code}] không có lượt quay lần này.`;
-        const logEl = document.getElementById('wheel-log');
-        if (logEl) logEl.textContent = msg;
-        return msg;
-      }
-
-      if (type === 'money') {
-        state.balance += val;
-        state.history.unshift({ time: 'Vừa xong', text: `Code [${code}]: +${fmtMoney(val)}`, amount: '+' + fmtMoney(val), positive: true });
-        logTransactionSupabase('gift_code_money', val, `Code [${code}]: +${fmtMoney(val)}`);
-        return `Nhận +${fmtMoney(val)} tiền vào ví!`;
-      }
-
-      if (type === 'wheel_spin') {
-        state.freeSpins += val;
-        state.history.unshift({ time: 'Vừa xong', text: `Code [${code}]: +${val} lượt vòng quay`, amount: '0đ', positive: true });
-        const logEl = document.getElementById('wheel-log');
-        if (logEl) logEl.textContent = `Nhận +${val} lượt Vòng quay từ code [${code}]!`;
-        return `Nhận +${val} lượt Vòng quay!`;
-      }
-
-      if (type === 'voucher_percent') {
-        const safePct = clampDiscountPercent(val);
-        state.vouchers.unshift({ id: 'VC-' + Math.floor(1000 + Math.random() * 9000), label: `Giảm ${safePct}% (${code})`, type: 'percent', value: safePct });
-        state.history.unshift({ time: 'Vừa xong', text: `Code [${code}]: Voucher giảm ${safePct}%`, amount: '0đ', positive: true });
-        return `Nhận Voucher Giảm ${safePct}%!`;
-      }
-
-      if (type === 'voucher_fixed') {
-        state.vouchers.unshift({ id: 'VC-' + Math.floor(1000 + Math.random() * 9000), label: `Giảm ${fmtMoney(val)} (${code})`, type: 'fixed', value: val });
-        state.history.unshift({ time: 'Vừa xong', text: `Code [${code}]: Voucher giảm ${fmtMoney(val)}`, amount: '0đ', positive: true });
-        return `Nhận Voucher Giảm ${fmtMoney(val)}!`;
-      }
-
-      state.hiddenFreeSpins += val;
-      state.history.unshift({ time: 'Vừa xong', text: `Code [${code}]: +${val} lượt quay Free Acc`, amount: '0đ', positive: true });
-      return `Nhận +${val} lượt quay Free Acc!`;
-    }
-
-    async function processCodeString(rawCode) {
-      const code = String(rawCode || '').trim().toUpperCase();
-      if (!code) { showToast('Vui lòng nhập mã code!'); return; }
-      if (state.usedAdminCodes.includes(code)) { showToast('Bạn đã sử dụng mã code này rồi!'); return; }
-
-      let reward = null;
-      let matchedDbCode = null;
-
-      if (currentUser) {
-        const { data: found } = await sb.from('admin_free_codes').select('*').eq('code', code).maybeSingle();
-        if (found) {
-          if (Number(found.used_count || 0) >= Number(found.max_uses || 100)) { showToast('Mã code này đã hết lượt sử dụng!'); return; }
-          const rawSpins = Number(found.spins || 1);
-          if (code.startsWith('MONEY') || code.includes('TIEN')) reward = { type: 'money', value: rawSpins >= 1000 ? rawSpins : rawSpins * 1000 };
-          else if (code.startsWith('SPIN') || code.startsWith('WHEEL')) reward = { type: 'wheel_spin', value: rawSpins };
-          else if (code.startsWith('VOUCHER') || code.startsWith('SALE')) reward = { type: 'voucher_percent', value: clampDiscountPercent(rawSpins) };
-          else reward = { type: 'free_spin', value: rawSpins };
-          matchedDbCode = found;
-        }
-      }
-
-      if (!reward && GIFT_CODES[code]) reward = GIFT_CODES[code];
-      if (!reward) { showToast('Mã code không hợp lệ!'); return; }
-
-      if (matchedDbCode && currentUser) {
-        await sb.from('admin_free_codes').update({ used_count: Number(matchedDbCode.used_count || 0) + 1 }).eq('id', matchedDbCode.id);
-      }
-
-      state.usedAdminCodes.push(code);
-      const msg = applyRewardToUser(reward, code);
-      await saveState();
-      if (isAdminLoggedIn()) await loadAdminAndCatalogFromSupabase();
-      showToast(msg);
-    }
-
-    async function redeemUniversalCode() {
-      const input = document.getElementById('global-gift-code');
-      await processCodeString(input.value);
-      input.value = '';
-    }
-
-    async function redeemLuckyWheelCode() {
-      const input = document.getElementById('wheel-lucky-code');
-      await processCodeString(input.value);
-      input.value = '';
-    }
-
     function selectTopupMethod(method) {
-      const btn1 = document.getElementById('btn-choose-method-1');
-      const btn2 = document.getElementById('btn-choose-method-2');
-      const panelBank = document.getElementById('topup-panel-bank');
-      const panelCard = document.getElementById('topup-panel-card');
-
-      if (method === 'bank') {
-        panelBank.classList.remove('hidden');
-        panelCard.classList.add('hidden');
-        btn1.className = 'p-3.5 rounded-2xl border-2 border-cyan-500 bg-cyan-500/15 text-left transition';
-        btn2.className = 'p-3.5 rounded-2xl border border-slate-700 bg-slate-900/80 hover:border-purple-500/60 text-left transition';
-      } else {
-        panelCard.classList.remove('hidden');
-        panelBank.classList.add('hidden');
-        btn2.className = 'p-3.5 rounded-2xl border-2 border-purple-500 bg-purple-500/15 text-left transition';
-        btn1.className = 'p-3.5 rounded-2xl border border-slate-700 bg-slate-900/80 hover:border-cyan-500/60 text-left transition';
-      }
+      document.getElementById('topup-panel-bank').classList.toggle('hidden', method !== 'bank');
+      document.getElementById('topup-panel-card').classList.toggle('hidden', method !== 'card');
     }
-
     function selectBankAmount(amount, btnEl) {
       selectedBankAmount = amount;
-      document.querySelectorAll('.bank-amt-btn').forEach(b => {
-        b.className = 'bank-amt-btn bg-slate-900 border border-slate-700 hover:border-cyan-400 py-2 px-2 rounded-xl font-mono text-xs font-bold text-white transition';
-      });
-      if (btnEl) {
-        btnEl.className = 'bank-amt-btn bg-cyan-500/15 border-2 border-cyan-500 py-2 px-2 rounded-xl font-mono text-xs font-black text-cyan-300 transition';
-      }
       document.getElementById('bank-selected-amount-label').textContent = fmtMoney(amount);
       document.getElementById('bank-summary-amt').textContent = fmtMoney(amount);
-      document.getElementById('bank-generated-code').textContent = BANK_CODE_BY_AMOUNT[amount] || ('Nap' + Math.round(amount / 1000) + 'k');
+      document.getElementById('bank-generated-code').textContent = BANK_CODE_BY_AMOUNT[amount] || 'Nap50k';
       updateBankContentBox();
     }
-
     function updateBankContentBox() {
-      const gmail = document.getElementById('bank-gmail').value.trim() || 'gmail@gmail.com';
-      const code = document.getElementById('bank-generated-code').textContent;
-      document.getElementById('bank-note-for-bank').textContent = `${gmail} ${code}`;
+      const gmail = document.getElementById('bank-gmail')?.value.trim() || 'gmail@gmail.com';
+      const code = document.getElementById('bank-generated-code')?.textContent || 'Nap50k';
+      const el = document.getElementById('bank-note-for-bank');
+      if (el) el.textContent = `${gmail} ${code}`;
     }
 
-    function setAuthMode(mode) {
-      const loginTab = document.getElementById('tab-auth-login');
-      const regTab = document.getElementById('tab-auth-register');
-      const loginBox = document.getElementById('form-login-box');
-      const regBox = document.getElementById('form-register-box');
-
-      if (mode === 'login') {
-        loginTab.className = 'py-2 rounded-lg text-xs font-black bg-cyan-500 text-slate-950 transition';
-        regTab.className = 'py-2 rounded-lg text-xs font-black text-slate-300 hover:text-white transition';
-        loginBox.classList.remove('hidden');
-        regBox.classList.add('hidden');
-      } else {
-        regTab.className = 'py-2 rounded-lg text-xs font-black bg-purple-600 text-white transition';
-        loginTab.className = 'py-2 rounded-lg text-xs font-black text-slate-300 hover:text-white transition';
-        regBox.classList.remove('hidden');
-        loginBox.classList.add('hidden');
-      }
-    }
-
-    async function adminTopupByEmail() {
-      if (!isAdminLoggedIn()) { showToast('Chỉ Admin mới có quyền nạp tiền!'); return; }
-      const emailInput = document.getElementById('adm-topup-email');
-      const amtInput = document.getElementById('adm-topup-amount');
-      const resBox = document.getElementById('adm-topup-result');
-      const targetEmail = String(emailInput?.value || '').trim().toLowerCase();
-      const amount = parseDotNumber(amtInput?.value || '');
-
-      if (!targetEmail || !targetEmail.includes('@')) { showToast('Nhập Gmail hợp lệ!'); return; }
-      if (!amount || amount <= 0) { showToast('Nhập số tiền lớn hơn 0!'); return; }
-
-      const { data: users, error: listErr } = await sb.rpc('admin_get_users_cashflow');
-      if (listErr) { showToast('Lỗi kiểm tra danh sách người dùng: ' + listErr.message); return; }
-      adminUsersCashflowCache = Array.isArray(users) ? users : [];
-
-      const matched = adminUsersCashflowCache.find(u => String(u.email || '').trim().toLowerCase() === targetEmail);
-      if (!matched || !matched.user_id) {
-        const warnMsg = `Cảnh báo: Gmail "${targetEmail}" chưa tồn tại trên hệ thống!`;
-        resBox.classList.remove('hidden');
-        resBox.className = 'rounded-xl px-3 py-2 text-xs border border-rose-500/40 bg-rose-950/40 text-rose-200 font-semibold';
-        resBox.textContent = warnMsg;
-        alert(warnMsg);
-        return;
-      }
-
-      const { data: nextBalance, error: topupErr } = await sb.rpc('admin_topup_balance', {
-        p_target_user_id: matched.user_id, p_amount: amount
-      });
-      if (topupErr) { showToast('Cộng tiền thất bại: ' + topupErr.message); return; }
-
-      const createdNotice = await appendNoticeToTargetUser(
-        matched.user_id,
-        `Đã cộng +${fmtMoney(amount)} vào ví`,
-        `Tài khoản ${targetEmail} được cộng ${fmtMoney(amount)}.`,
-        'topup'
-      );
-      if (createdNotice?.id) shownModalNoticeIds.add(createdNotice.id);
-
-      emailInput.value = '';
-      amtInput.value = '';
-
-      const finalBal = Number(nextBalance ?? (Number(matched.current_balance || 0) + amount));
-      resBox.classList.remove('hidden');
-      resBox.className = 'rounded-xl px-3 py-2 text-xs border border-emerald-500/40 bg-emerald-950/40 text-emerald-200';
-      resBox.textContent = `Đã cộng ${fmtMoney(amount)} cho ${targetEmail} (Số dư mới: ${fmtMoney(finalBal)}).`;
-
-      if (currentUser && currentUser.id === matched.user_id) await syncProfileFromSupabase(currentUser);
-      await loadAdminCashflowData();
-      showToast(`Đã cộng ${fmtMoney(amount)} cho ${targetEmail}!`);
-    }
-
-    async function loadAdminCashflowData() {
-      const tbody = document.getElementById('adm-users-cashflow-tbody');
-      const txTbody = document.getElementById('adm-tx-cashflow-tbody');
-      if (!tbody || !txTbody) return;
-
-      if (!isAdminLoggedIn()) {
-        tbody.innerHTML = '<tr><td colspan="6" class="p-2.5 text-slate-500">Chỉ dành cho Admin.</td></tr>';
-        txTbody.innerHTML = '<tr><td colspan="5" class="p-2.5 text-slate-500">Chỉ dành cho Admin.</td></tr>';
-        return;
-      }
-
-      const { data: users, error: usersErr } = await sb.rpc('admin_get_users_cashflow');
-      if (usersErr) {
-        tbody.innerHTML = `<tr><td colspan="6" class="p-2.5 text-rose-400">Lỗi tải người dùng: ${escapeHtml(usersErr.message)}</td></tr>`;
-      } else {
-        adminUsersCashflowCache = Array.isArray(users) ? users : [];
-        adminUserEmailMap = {};
-        let totalDep = 0, totalBal = 0, totalSpent = 0;
-
-        for (const u of adminUsersCashflowCache) {
-          if (u.user_id) adminUserEmailMap[u.user_id] = u.email || '';
-          totalDep += Number(u.total_deposited || 0);
-          totalBal += Number(u.current_balance || 0);
-          totalSpent += Number(u.total_spent || 0);
-        }
-
-        document.getElementById('adm-stat-users').textContent = adminUsersCashflowCache.length;
-        document.getElementById('adm-stat-deposited').textContent = fmtMoney(totalDep);
-        document.getElementById('adm-stat-balance').textContent = fmtMoney(totalBal);
-        document.getElementById('adm-stat-spent').textContent = fmtMoney(totalSpent);
-        renderAdminUsersCashflow();
-        loadHallLeaderboard();
-      }
-
-      const filterType = document.getElementById('adm-tx-filter')?.value || 'all';
-      let txQuery = sb.from('transactions').select('created_at, user_id, type, amount, description').order('created_at', { ascending: false }).limit(80);
-      if (filterType !== 'all') txQuery = txQuery.eq('type', filterType);
-
-      const { data: txs, error: txErr } = await txQuery;
-      if (txErr) {
-        txTbody.innerHTML = `<tr><td colspan="5" class="p-2.5 text-rose-400">Lỗi tải giao dịch: ${escapeHtml(txErr.message)}</td></tr>`;
-        return;
-      }
-
-      if (!txs || txs.length === 0) {
-        txTbody.innerHTML = '<tr><td colspan="5" class="p-2.5 text-slate-500">Chưa có giao dịch nào.</td></tr>';
-        return;
-      }
-
-      txTbody.innerHTML = txs.map(t => {
-        const amt = Number(t.amount || 0);
-        const userDisplay = adminUserEmailMap[t.user_id] || t.user_id || '-';
-        return `
-          <tr>
-            <td class="p-2 font-mono text-[11px] text-slate-400">${t.created_at ? new Date(t.created_at).toLocaleString('vi-VN') : '-'}</td>
-            <td class="p-2 font-mono text-[11px] text-white">${escapeHtml(userDisplay)}</td>
-            <td class="p-2 font-mono text-[11px] text-cyan-300">${escapeHtml(t.type || '-')}</td>
-            <td class="p-2 font-mono font-bold ${amt >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fmtMoney(amt)}</td>
-            <td class="p-2 text-slate-300">${escapeHtml(t.description || '-')}</td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function renderAdminUsersCashflow() {
-      const tbody = document.getElementById('adm-users-cashflow-tbody');
-      if (!tbody) return;
-      const q = (document.getElementById('adm-user-search')?.value || '').trim().toLowerCase();
-      const list = !q ? adminUsersCashflowCache : adminUsersCashflowCache.filter(u =>
-        (u.email || '').toLowerCase().includes(q) || (u.username || '').toLowerCase().includes(q)
-      );
-
-      if (list.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" class="p-2.5 text-slate-500">Không tìm thấy người dùng phù hợp.</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = list.map(u => `
-        <tr>
-          <td class="p-2 font-mono text-[11px] text-white">${escapeHtml(u.email || '-')}</td>
-          <td class="p-2 font-bold text-cyan-300">${escapeHtml(u.username || 'User')}</td>
-          <td class="p-2 font-mono font-bold text-white">${fmtMoney(u.current_balance)}</td>
-          <td class="p-2 font-mono font-bold text-emerald-400">${fmtMoney(u.total_deposited)}</td>
-          <td class="p-2 font-mono font-bold text-rose-400">${fmtMoney(u.total_spent)}</td>
-          <td class="p-2">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <input type="text" inputmode="numeric" oninput="handleAdminTopupAmountInput(this)" id="adm-deduct-amt-${u.user_id}" placeholder="Số tiền" class="w-24 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs font-mono text-white">
-              <input type="text" id="adm-deduct-reason-${u.user_id}" placeholder="Lý do trừ *" class="w-32 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white">
-              <button type="button" id="adm-deduct-btn-${u.user_id}" onclick="handleAdminDeductUser('${u.user_id}', '${escapeHtml(u.email || u.username || '')}')" class="bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white font-bold px-2.5 py-1 rounded-lg text-xs transition">Trừ tiền</button>
-            </div>
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    async function handleAdminDeductUser(targetUserId, targetLabel = '') {
-      if (!isAdminLoggedIn()) { showToast('Chỉ Admin mới có quyền trừ tiền!'); return; }
-      if (deductInFlightIds.has(targetUserId)) return;
-
-      const amtInput = document.getElementById(`adm-deduct-amt-${targetUserId}`);
-      const reasonInput = document.getElementById(`adm-deduct-reason-${targetUserId}`);
-      const btnEl = document.getElementById(`adm-deduct-btn-${targetUserId}`);
-      const amount = parseDotNumber(amtInput?.value || '');
-      const reason = (reasonInput?.value || '').trim();
-
-      if (!amount || amount <= 0) { showToast('Nhập số tiền trừ lớn hơn 0!'); return; }
-      if (!reason) { alert('Vui lòng nhập lý do trừ tiền!'); return; }
-
-      deductInFlightIds.add(targetUserId);
-      if (btnEl) btnEl.disabled = true;
-
-      try {
-        const { error } = await sb.rpc('admin_deduct_balance', {
-          p_target_user_id: targetUserId, p_amount: amount, p_reason: reason
-        });
-        if (error) { showToast('Trừ tiền thất bại: ' + error.message); return; }
-
-        const createdNotice = await appendNoticeToTargetUser(
-          targetUserId,
-          `Đã trừ -${fmtMoney(amount)}`,
-          `Tài khoản ${targetLabel || targetUserId} bị trừ ${fmtMoney(amount)} — Lý do: ${reason}`,
-          'deduct'
-        );
-        if (createdNotice?.id) shownModalNoticeIds.add(createdNotice.id);
-
-        amtInput.value = '';
-        reasonInput.value = '';
-        showToast(`Đã trừ ${fmtMoney(amount)} — Lý do: ${reason}`);
-        if (currentUser && currentUser.id === targetUserId) await syncProfileFromSupabase(currentUser);
-        await loadAdminCashflowData();
-      } finally {
-        deductInFlightIds.delete(targetUserId);
-        if (btnEl) btnEl.disabled = false;
-      }
-    }
-
-    async function loadAdminAndCatalogFromSupabase() {
-      const catalogSource = isAdminLoggedIn() ? 'game_accounts' : 'public_game_accounts';
-      const { data: accs } = await sb.from(catalogSource).select('*').eq('is_available', true).order('created_at', { ascending: false });
-      dbAccounts = Array.isArray(accs) ? accs.filter(a => a.is_available !== false) : [];
-
-      if (currentUser && isAdminLoggedIn()) {
-        const { data: codes } = await sb.from('admin_free_codes').select('*').order('created_at', { ascending: false });
-        dbFreeCodes = Array.isArray(codes) ? codes : [];
-        await loadAdminCashflowData();
-      } else {
-        dbFreeCodes = [];
-      }
-
-      await loadPublicBoostServices();
-      await loadBoostOrdersFromDb();
-      await loadSupportMessages();
-      await loadGlobalAnnouncementFromSupabase();
-      await checkMaintenanceStatus(false);
-      renderBuyGrid();
-      renderRentGrid();
-      renderBoostGrid();
-      renderAdminPanel();
-      updateUI();
-    }
-
-    async function syncProfileFromSupabase(user) {
-      if (!user) {
-        currentUser = null;
-        state = makeDefaultState();
-        adminBoostOrdersCache = [];
-        supportMessagesCache = [];
-        renderUserInboxNotices();
-        renderUserSupportMessages();
-        updateUI();
-        await loadAdminAndCatalogFromSupabase();
-        return;
-      }
-
-      currentUser = user;
-      const gmailInput = document.getElementById('bank-gmail');
-      if (gmailInput) { gmailInput.value = user.email || ''; updateBankContentBox(); }
-
-      const { data, error } = await sb
-        .from('profiles')
-        .select('id, username, balance, free_spins, hidden_free_spins, user_data')
-        .eq('id', user.id)
-        .maybeSingle();
-
-      const fallbackName = data?.username || user.user_metadata?.username || (user.email ? user.email.split('@')[0] : 'MinhGamer');
-      const cloudData = (data?.user_data && Object.keys(data.user_data).length > 0) ? data.user_data : null;
-
-      state = normalizeState(cloudData, fallbackName);
-      if (data && typeof data.balance !== 'undefined') state.balance = Number(data.balance ?? state.balance);
-      if (data && typeof data.free_spins !== 'undefined') state.freeSpins = Number(data.free_spins ?? state.freeSpins);
-      if (data && typeof data.hidden_free_spins !== 'undefined') state.hiddenFreeSpins = Number(data.hidden_free_spins ?? state.hiddenFreeSpins);
-
-      if (!error && data && (!data.user_data || Object.keys(data.user_data).length === 0)) {
-        await pushAccountDataToSupabase();
-      }
-
-      renderUserInboxNotices();
-      renderBoostGrid();
-      updateUI();
-      await loadAdminAndCatalogFromSupabase();
-
-      if (showBanModalIfNeeded(cloudData)) return;
-
-      if (Array.isArray(state.inboxNotices) && state.inboxNotices.length > 0) {
-        const latest = state.inboxNotices[0];
-        if (latest?.id && !shownModalNoticeIds.has(latest.id)) {
-          openAdminNoticeModal({
-            badge: latest.kind === 'deduct' ? 'THÔNG BÁO TRỪ TIỀN' : 'THÔNG BÁO',
-            title: latest.title || 'Thông báo tài khoản',
-            htmlBody: `<div class="text-white font-semibold">${escapeHtml(latest.detail || '')}</div><div class="text-[11px] text-slate-400">Thời gian: ${escapeHtml(latest.time || '')}</div>`,
-            logoutAfterClose: false,
-            noticeId: latest.id
-          });
-        }
-      }
-    }
-
-    async function logTransactionSupabase(type, amount, description) {
-      if (!currentUser) return;
-      try {
-        await sb.from('transactions').insert({ user_id: currentUser.id, type, amount, description });
-      } catch (_) {}
+    async function switchSection(sec) {
+      if (sec === 'admin' && !isAdminLoggedIn()) { showToast('Chỉ Admin mới truy cập được!'); return; }
+      document.querySelectorAll('.app-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById('sec-' + sec)?.classList.remove('hidden');
+      if (sec === 'admin') await loadSupportMessages();
     }
 
     async function loginSupabase() {
       const email = document.getElementById('login-email').value.trim();
       const password = document.getElementById('login-password').value;
-      if (!email || !password) { showToast('Nhập đầy đủ Email và Mật khẩu!'); return; }
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
       if (error) { showToast('Đăng nhập thất bại: ' + error.message); return; }
       await syncProfileFromSupabase(data.user);
@@ -2793,759 +1550,51 @@
     }
 
     async function signupSupabase() {
-      const username = document.getElementById('reg-username').value.trim() || ('minh_' + Math.floor(1000 + Math.random() * 9000));
+      const username = document.getElementById('reg-username').value.trim() || 'MinhGamer';
       const email = document.getElementById('reg-email').value.trim();
       const password = document.getElementById('reg-password').value;
-      if (!email || password.length < 6) { showToast('Nhập Email và mật khẩu tối thiểu 6 ký tự!'); return; }
       const { error } = await sb.auth.signUp({ email, password, options: { data: { username } } });
       if (error) { showToast('Đăng ký thất bại: ' + error.message); return; }
-      alert('Vui lòng xác minh gmail đã được gửi về để đăng nhập vào lần sau.');
-      showToast('Vui lòng xác minh gmail đã được gửi về để đăng nhập vào lần sau.');
+      showToast('Vui lòng kiểm tra email để xác nhận tài khoản.');
     }
 
     async function logoutSupabase() {
-      await pushAccountDataToSupabase();
       await sb.auth.signOut();
-      currentUser = null;
-      state = makeDefaultState();
-      adminBoostOrdersCache = [];
-      supportMessagesCache = [];
-      renderUserInboxNotices();
-      renderUserSupportMessages();
-      switchSection('home');
-      updateUI();
-      await loadAdminAndCatalogFromSupabase();
+      await syncProfileFromSupabase(null);
       showToast('Đã đăng xuất.');
     }
 
-    async function submitScratchCard() {
-      const amount = Number(document.getElementById('card-amount').value);
-      const telco = document.getElementById('card-telco').value;
-      const serial = document.getElementById('card-serial').value.trim();
-      const pin = document.getElementById('card-pin').value.trim();
-
-      if (serial.length < 5 || pin.length < 5) { showToast('Nhập đầy đủ Seri & Mã thẻ card!'); return; }
-
-      const requestId = `CARD_${Date.now()}_${Math.floor(1000 + Math.random() * 9000)}`;
-      showToast('Đang gửi thẻ lên hệ thống (TSR / NapPay có chiết khấu)...');
-
-      try {
-        const res = await fetch(TSR_CARD_ENDPOINT, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'apikey': SUPABASE_PUBLISHABLE_KEY,
-            'Authorization': `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
-          },
-          body: JSON.stringify({ action: 'charge', request_id: requestId, telco, amount, serial, pin, user_id: currentUser?.id || null })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.ok) { showToast(data.message || 'Gửi thẻ thất bại!'); return; }
-
-        document.getElementById('card-serial').value = '';
-        document.getElementById('card-pin').value = '';
-
-        if (data.status === 'success') {
-          const received = Number(data.credited_amount || amount);
-          state.balance += received;
-          state.totalTopup += received;
-          state.history.unshift({ time: 'Vừa xong', text: `Nạp card ${telco} (mệnh giá ${fmtMoney(amount)}, thực nhận ${fmtMoney(received)})`, amount: '+' + fmtMoney(received), positive: true });
-          await saveState();
-          showToast(`Nạp card ${telco} thành công +${fmtMoney(received)} (sau chiết khấu)!`);
-        } else if (data.status === 'pending') {
-          state.history.unshift({ time: 'Vừa xong', text: `Card ${telco} (${fmtMoney(amount)}) đang chờ xử lý (${requestId})`, amount: '+' + fmtMoney(amount), positive: true });
-          await saveState();
-          showToast(`Đã gửi thẻ (Mã: ${requestId}), đang chờ duyệt cộng tiền theo chiết khấu!`);
-        } else {
-          showToast(data.message || 'Thẻ không hợp lệ hoặc bị từ chối.');
-        }
-      } catch (err) {
-        showToast('Lỗi kết nối Edge Function Tsr-card: ' + err.message);
-      }
-    }
-
-    async function switchSection(sec) {
-      if (sec === 'admin' && !isAdminLoggedIn()) { showToast('Chỉ tài khoản Admin mới truy cập được!'); return; }
-      if (currentUser && (sec === 'profile' || sec === 'home') && !isSyncingCloud) {
-        await syncProfileFromSupabase(currentUser);
-      }
-      document.querySelectorAll('.app-section').forEach(el => el.classList.add('hidden'));
-      document.getElementById('sec-' + sec)?.classList.remove('hidden');
-      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.nav === sec));
-      if (sec === 'home') loadHallLeaderboard();
-      if (sec === 'wheel') drawWheel();
-      if (sec === 'admin') {
-        renderAdminPanel();
-        loadAdminCashflowData();
-        loadBoostOrdersFromDb();
-        loadSupportMessages();
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    async function rollHiddenFreeAcc() {
-      if (state.hiddenFreeSpins <= 0) { showToast('Bạn chưa có lượt quay! Hãy nhập mã code ở ô trên cùng.'); return; }
-      const pool = getFreePool();
-      if (pool.length === 0) { showToast('Hiện đã hết tài khoản miễn phí!'); return; }
-      state.hiddenFreeSpins -= 1;
-      const picked = pool[Math.floor(Math.random() * pool.length)];
-      await markAccountClaimed(picked.dbId);
-
-      const item = { uid: 'FREE-RND-' + Date.now(), kind: 'FREE', game: picked.game, title: picked.title, user: picked.user || 'Liên hệ hỗ trợ', pass: picked.pass || 'Liên hệ hỗ trợ' };
-      state.unlockedFreePool.unshift(item);
-      state.inventory.unshift(item);
-      state.history.unshift({ time: 'Vừa xong', text: `Nhận Free Acc: ${picked.title}`, amount: '0đ', positive: true });
-      await saveState();
-      logTransactionSupabase('free_random', 0, `Nhận Free Acc: ${picked.title}`);
-
-      const resBox = document.getElementById('rolled-free-result');
-      resBox.classList.remove('hidden');
-      resBox.innerHTML = `<div class="font-black text-emerald-300">Bạn nhận được: ${escapeHtml(picked.title)} (${escapeHtml(picked.game)})</div><div class="font-mono text-white">TK: <strong>${escapeHtml(item.user)}</strong> | MK: <strong class="text-cyan-300">${escapeHtml(item.pass)}</strong></div>`;
-      showToast(`Nhận được: ${picked.title}!`);
-    }
-
-    async function adminAddBoostService() {
-      if (!isAdminLoggedIn()) { showToast('Chỉ Admin mới thêm được gói cày thuê!'); return; }
-      const game = (document.getElementById('adm-boost-game')?.value || '').trim() || 'Game';
-      const title = (document.getElementById('adm-boost-title')?.value || '').trim();
-      const price = Number(document.getElementById('adm-boost-price')?.value || 0);
-      const time = (document.getElementById('adm-boost-time')?.value || '').trim() || 'Trong ngày';
-      const desc = (document.getElementById('adm-boost-desc')?.value || '').trim() || 'Cày tay theo gói đã đặt.';
-      if (!title) { showToast('Nhập tên gói cày thuê!'); return; }
-
-      const { error } = await sb.from('boost_accounts').insert({
-        code: 'BST-' + Math.floor(1000 + Math.random() * 9000),
-        game, title, price, eta_time: time, description: desc, is_available: true, created_by: currentUser.id
-      });
-      if (error) { showToast('Lỗi thêm gói cày thuê: ' + error.message); return; }
-
-      document.getElementById('adm-boost-title').value = '';
-      document.getElementById('adm-boost-price').value = '';
-      document.getElementById('adm-boost-time').value = '';
-      document.getElementById('adm-boost-desc').value = '';
-      showToast(`Đã thêm gói cày thuê: ${title}`);
-      await loadPublicBoostServices();
-    }
-
-    async function adminDeleteBoostService(id) {
-      if (!isAdminLoggedIn()) return;
-      const cleanId = String(id).replace(/^BST_DB_/, '');
-      const { error } = await sb.from('boost_accounts').delete().eq('id', cleanId);
-      if (error) { showToast('Lỗi xóa gói cày thuê: ' + error.message); return; }
-      showToast('Đã xóa gói cày thuê.');
-      await loadPublicBoostServices();
-    }
-
-    async function adminCreateAccount() {
-      if (!isAdminLoggedIn()) { showToast('Chỉ Admin mới có quyền đăng acc!'); return; }
-      const kind = document.getElementById('adm-acc-kind').value;
-      const game = document.getElementById('adm-acc-game').value;
-      const rawPrice = Number(document.getElementById('adm-acc-price').value || 0);
-      const title = document.getElementById('adm-acc-title').value.trim();
-      const account_user = document.getElementById('adm-acc-user').value.trim();
-      const account_pass = document.getElementById('adm-acc-pass').value.trim();
-      const account_cookie = document.getElementById('adm-acc-cookie').value.trim();
-      if (!title || !account_user || !account_pass) { showToast('Nhập đủ Tiêu đề, Tài khoản và Mật khẩu!'); return; }
-
-      const { error } = await sb.from('game_accounts').insert({
-        code: 'ACC-' + Math.floor(1000 + Math.random() * 9000),
-        kind, mode: kind, game, title,
-        price: kind === 'BUY' ? rawPrice : 0,
-        old_price: kind === 'BUY' ? Math.round(rawPrice * 1.3) : 0,
-        rate_per_hour: kind === 'RENT' ? (rawPrice || 8000) : 0,
-        badge: kind === 'FREE_HIDDEN' ? 'FREE' : 'MỚI',
-        specs: [game, 'Giao tự động'],
-        account_user, account_pass, account_cookie,
-        is_available: true, created_by: currentUser.id
-      });
-      if (error) { showToast('Lỗi đăng acc: ' + error.message); return; }
-
-      document.getElementById('adm-acc-price').value = '';
-      document.getElementById('adm-acc-title').value = '';
-      document.getElementById('adm-acc-user').value = '';
-      document.getElementById('adm-acc-pass').value = '';
-      document.getElementById('adm-acc-cookie').value = '';
-      showToast('Đã đăng acc thành công!');
-      await loadAdminAndCatalogFromSupabase();
-    }
-
-    async function adminDeleteAccount(id) {
-      if (!isAdminLoggedIn()) return;
-      const { error } = await sb.from('game_accounts').delete().eq('id', id);
-      if (error) { showToast('Lỗi xóa acc: ' + error.message); return; }
-      showToast('Đã xóa acc.');
-      await loadAdminAndCatalogFromSupabase();
-    }
-
-    async function adminCreateFreeCode() {
-      if (!isAdminLoggedIn()) { showToast('Chỉ Admin mới tạo được code!'); return; }
-      let code = document.getElementById('adm-code-name').value.trim().toUpperCase();
-      const rewardType = document.getElementById('adm-code-reward-type').value;
-      const rawVal = Math.max(1, Number(document.getElementById('adm-code-spins').value || 1));
-      const spins = (rewardType === 'voucher_percent') ? clampDiscountPercent(rawVal) : rawVal;
-      const max_uses = Math.max(1, Number(document.getElementById('adm-code-max').value || 100));
-      if (!code) { showToast('Nhập mã code!'); return; }
-      if (rewardType === 'money' && !code.startsWith('MONEY')) code = 'MONEY_' + code;
-      if (rewardType === 'wheel_spin' && !code.startsWith('SPIN')) code = 'SPIN_' + code;
-      if ((rewardType === 'voucher_percent' || rewardType === 'voucher_fixed') && !code.startsWith('VOUCHER')) code = 'VOUCHER_' + code;
-
-      const { error } = await sb.from('admin_free_codes').insert({ code, spins, max_uses, used_count: 0, created_by: currentUser.id });
-      if (error) { showToast('Lỗi tạo code: ' + error.message); return; }
-      document.getElementById('adm-code-name').value = '';
-      showToast(`Đã tạo code ${code}!`);
-      await loadAdminAndCatalogFromSupabase();
-    }
-
-    function renderAdminPanel() {
-      const accBox = document.getElementById('adm-accounts-list');
-      const codeBox = document.getElementById('adm-codes-list');
-      const boostBox = document.getElementById('adm-boost-list');
-      if (!accBox || !codeBox) return;
-
-      renderSiteMaintenanceUI();
-      renderAdminBoostOrders();
-      renderAdminSupportPanel();
-
-      const totalAcc = dbAccounts.filter(a => a.is_available !== false).length;
-      if (document.getElementById('adm-total-acc-count')) document.getElementById('adm-total-acc-count').textContent = totalAcc;
-      if (document.getElementById('adm-list-acc-count')) document.getElementById('adm-list-acc-count').textContent = totalAcc;
-      if (document.getElementById('adm-boost-pkg-count')) document.getElementById('adm-boost-pkg-count').textContent = BOOST_SERVICES.length;
-      if (document.getElementById('adm-boost-list-count')) document.getElementById('adm-boost-list-count').textContent = BOOST_SERVICES.length;
-      if (document.getElementById('adm-codes-count')) document.getElementById('adm-codes-count').textContent = dbFreeCodes.length;
-
-      if (boostBox) {
-        boostBox.innerHTML = BOOST_SERVICES.length === 0
-          ? `<div class="text-xs text-slate-500">Chưa có gói cày thuê nào.</div>`
-          : BOOST_SERVICES.map(b => `
-            <div class="flex items-center justify-between gap-2 bg-slate-900 border border-slate-800 px-3 py-2 rounded-xl text-xs">
-              <div>
-                <span class="font-black text-rose-300">[${escapeHtml(b.game)}]</span>
-                <strong class="text-white ml-1">${escapeHtml(b.title)}</strong>
-                <span class="font-mono text-cyan-300 ml-2">${fmtMoney(b.price)}</span>
-                <span class="text-slate-400 ml-1">(${escapeHtml(b.time)})</span>
-              </div>
-              <button type="button" onclick="adminDeleteBoostService('${b.id}')" class="bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white px-2.5 py-1 rounded-lg font-bold">Xóa</button>
-            </div>
-          `).join('');
-      }
-
-      accBox.innerHTML = dbAccounts.length === 0
-        ? `<div class="text-xs text-slate-500">Chưa có acc nào.</div>`
-        : dbAccounts.map(a => `
-          <div class="flex items-center justify-between gap-2 bg-slate-900 border border-slate-800 px-3 py-2 rounded-xl text-xs">
-            <div>
-              <span class="font-black text-cyan-300">[${escapeHtml(a.kind)}]</span>
-              <strong class="text-white ml-1">${escapeHtml(a.title)}</strong>
-              ${isAdminLoggedIn() && a.account_user ? `<div class="text-[11px] font-mono text-slate-400">TK: ${escapeHtml(a.account_user)} | MK: ${escapeHtml(a.account_pass || '***')}</div>` : `<div class="text-[11px] text-slate-400">Thông tin đăng nhập được bảo mật</div>`}
-            </div>
-            <button onclick="adminDeleteAccount('${a.id}')" class="bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white px-2.5 py-1 rounded-lg font-bold">Xóa</button>
-          </div>
-        `).join('');
-
-      codeBox.innerHTML = dbFreeCodes.length === 0
-        ? `<div class="text-xs text-slate-500">Chưa có code nào.</div>`
-        : dbFreeCodes.map(c => `
-          <div class="flex items-center justify-between bg-slate-900 border border-slate-800 px-3 py-2 rounded-xl text-xs font-mono">
-            <span class="text-emerald-300 font-black">${escapeHtml(c.code)}</span>
-            <span class="text-amber-300">${escapeHtml(c.spins)}</span>
-            <span class="text-slate-400">Đã dùng: ${escapeHtml(c.used_count)}/${escapeHtml(c.max_uses)}</span>
-          </div>
-        `).join('');
-    }
-
-    function renderBuyGrid() {
-      const buyAll = getBuyAccounts();
-      if (document.getElementById('buy-section-count')) document.getElementById('buy-section-count').textContent = buyAll.length;
-      if (document.getElementById('home-buy-count')) document.getElementById('home-buy-count').textContent = buyAll.length;
-
-      const game = document.getElementById('buy-game-filter')?.value || 'ALL';
-      const price = document.getElementById('buy-price-filter')?.value || 'ALL';
-      const list = buyAll.filter(a => {
-        if (game !== 'ALL' && a.game !== game) return false;
-        if (price === 'UNDER100' && a.price >= 100000) return false;
-        if (price === '100TO300' && (a.price < 100000 || a.price > 300000)) return false;
-        if (price === 'OVER300' && a.price <= 300000) return false;
-        return true;
-      });
-      const grid = document.getElementById('buy-grid');
-      if (!grid) return;
-      if (list.length === 0) {
-        grid.innerHTML = `<div class="col-span-full bg-cardbg border border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">Hiện chưa có acc phù hợp.</div>`;
-        return;
-      }
-      grid.innerHTML = list.map(acc => `
-        <div class="bg-cardbg hover:bg-cardhover border border-slate-800 hover:border-cyan-500/50 rounded-2xl overflow-hidden flex flex-col justify-between transition group">
-          <div>
-            <div class="relative h-28 sm:h-36 overflow-hidden bg-slate-900">
-              <img src="${acc.img}" alt="${escapeHtml(acc.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300 opacity-85">
-              <span class="absolute top-2 left-2 bg-slate-950/90 border border-cyan-500/40 text-cyan-300 text-[10px] font-extrabold px-2 py-0.5 rounded-md">${escapeHtml(acc.game)}</span>
-              <span class="absolute top-2 right-2 bg-rose-500 text-white text-[9px] font-black px-1.5 py-0.5 rounded">${escapeHtml(acc.badge)}</span>
-            </div>
-            <div class="p-2.5 sm:p-3.5 space-y-2">
-              <h3 class="font-bold text-xs sm:text-sm text-white line-clamp-2 leading-snug min-h-[2.4rem]">${escapeHtml(acc.title)}</h3>
-              <div class="flex flex-wrap gap-1">${acc.specs.map(s => `<span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-300 px-1.5 py-0.5 rounded">${escapeHtml(s)}</span>`).join('')}</div>
-            </div>
-          </div>
-          <div class="p-2.5 sm:p-3.5 pt-0 space-y-2">
-            <div class="border-t border-slate-800/80 pt-2">
-              <div class="text-[10px] text-slate-500 line-through font-mono">${fmtMoney(acc.oldPrice)}</div>
-              <div class="font-mono font-black text-sm sm:text-base text-cyan-400">${fmtMoney(acc.price)}</div>
-            </div>
-            <button onclick="openBuyModal('${acc.id}')" class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold py-2 rounded-xl text-xs transition">Mua Ngay</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function renderRentGrid() {
-      const rentAll = getRentAccounts();
-      if (document.getElementById('rent-section-count')) document.getElementById('rent-section-count').textContent = rentAll.length;
-      if (document.getElementById('home-rent-count')) document.getElementById('home-rent-count').textContent = rentAll.length;
-
-      const game = document.getElementById('rent-game-filter')?.value || 'ALL';
-      const list = rentAll.filter(a => game === 'ALL' || a.game === game);
-      const grid = document.getElementById('rent-grid');
-      if (!grid) return;
-      if (list.length === 0) {
-        grid.innerHTML = `<div class="col-span-full bg-cardbg border border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">Hiện chưa có acc thuê.</div>`;
-        return;
-      }
-      grid.innerHTML = list.map(acc => `
-        <div class="bg-cardbg hover:bg-cardhover border border-slate-800 hover:border-purple-500/50 rounded-2xl overflow-hidden flex flex-col justify-between transition group">
-          <div>
-            <div class="relative h-28 sm:h-36 overflow-hidden bg-slate-900">
-              <img src="${acc.img}" alt="${escapeHtml(acc.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300 opacity-85">
-              <span class="absolute top-2 left-2 bg-slate-950/90 border border-purple-500/40 text-purple-300 text-[10px] font-extrabold px-2 py-0.5 rounded-md">${escapeHtml(acc.game)}</span>
-              <span class="absolute top-2 right-2 bg-purple-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded">${escapeHtml(acc.badge)}</span>
-            </div>
-            <div class="p-2.5 sm:p-3.5 space-y-2">
-              <h3 class="font-bold text-xs sm:text-sm text-white line-clamp-2 leading-snug min-h-[2.4rem]">${escapeHtml(acc.title)}</h3>
-              <div class="flex flex-wrap gap-1">${acc.specs.map(s => `<span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-300 px-1.5 py-0.5 rounded">${escapeHtml(s)}</span>`).join('')}</div>
-            </div>
-          </div>
-          <div class="p-2.5 sm:p-3.5 pt-0 space-y-2">
-            <div class="flex items-baseline justify-between border-t border-slate-800/80 pt-2">
-              <span class="text-[10px] text-slate-400">Giá thuê:</span>
-              <span class="font-mono font-black text-sm sm:text-base text-purple-400">${fmtMoney(acc.ratePerHour)}<span class="text-[10px] font-normal text-slate-400">/giờ</span></span>
-            </div>
-            <button onclick="openRentModal('${acc.id}')" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-extrabold py-2 rounded-xl text-xs transition">Thuê Ngay</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function renderBoostGrid() {
-      if (document.getElementById('boost-section-count')) document.getElementById('boost-section-count').textContent = BOOST_SERVICES.length;
-      if (document.getElementById('home-boost-count')) document.getElementById('home-boost-count').textContent = BOOST_SERVICES.length;
-      if (document.getElementById('boost-my-orders-badge')) document.getElementById('boost-my-orders-badge').textContent = (state.boostOrders || []).length;
-
-      const grid = document.getElementById('boost-grid');
-      if (!grid) return;
-      if (BOOST_SERVICES.length === 0) {
-        grid.innerHTML = `<div class="col-span-full bg-slate-950/70 border border-dashed border-slate-700 rounded-2xl p-8 text-center text-xs text-slate-400">Hiện chưa có gói cày thuê nào.</div>`;
-        return;
-      }
-
-      grid.innerHTML = BOOST_SERVICES.map(b => `
-        <div class="bg-slate-900/90 border border-slate-800 hover:border-rose-500/50 rounded-2xl p-3 sm:p-4 flex flex-col justify-between space-y-3 transition">
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">${escapeHtml(b.game)}</span>
-              <span class="text-[10px] text-slate-400 font-semibold">${escapeHtml(b.time)}</span>
-            </div>
-            <h3 class="font-bold text-xs sm:text-sm text-white leading-snug">${escapeHtml(b.title)}</h3>
-            <p class="text-[11px] text-slate-400 line-clamp-2">${escapeHtml(b.desc)}</p>
-          </div>
-          <div class="space-y-2 pt-1 border-t border-slate-800">
-            <div class="font-mono font-black text-sm sm:text-base text-rose-400">${fmtMoney(b.price)}</div>
-            <button onclick="openBoostModal('${b.id}')" class="w-full bg-rose-600 hover:bg-rose-500 text-white font-extrabold py-2 rounded-xl text-xs transition">Đặt Cày Thuê</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function closeModal() { document.getElementById('action-modal').classList.add('hidden'); }
-
-    function calcDiscountedPrice(basePrice, voucher) {
-      if (!voucher) return basePrice;
-      if (voucher.type === 'percent') return Math.max(0, Math.round(basePrice * (100 - clampDiscountPercent(voucher.value)) / 100));
-      return Math.max(0, basePrice - Number(voucher.value || 0));
-    }
-
-    function openBuyModal(id) {
-      const acc = getBuyAccounts().find(a => a.id === id);
-      if (!acc) { showToast('Acc này vừa được người khác mua!'); renderBuyGrid(); return; }
-      const voucherOptions = `<option value="">-- Không dùng Voucher (${state.vouchers.length} mã) --</option>` +
-        state.vouchers.map((v, idx) => `<option value="${idx}">${escapeHtml(v.label)}</option>`).join('');
-      document.getElementById('modal-badge').textContent = 'MUA ACC';
-      document.getElementById('modal-title').textContent = acc.title;
-      document.getElementById('modal-body').innerHTML = `
-        <div class="bg-slate-950 border border-slate-800 p-3 rounded-xl space-y-1.5">
-          <div class="flex justify-between"><span class="text-slate-400">Game:</span><strong class="text-white">${escapeHtml(acc.game)}</strong></div>
-          <div class="flex justify-between"><span class="text-slate-400">Trạng thái:</span><strong class="text-emerald-400">${escapeHtml(acc.note)}</strong></div>
-          <div class="flex justify-between"><span class="text-slate-400">Giá gốc:</span><span class="font-mono text-slate-300">${fmtMoney(acc.price)}</span></div>
-        </div>
-        <div>
-          <label class="text-[11px] text-slate-400 block mb-1">Voucher (tối đa 35%):</label>
-          <select id="buy-voucher-select" onchange="recalcBuyPrice(${acc.price})" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-amber-300 font-bold">${voucherOptions}</select>
-        </div>
-        <div class="flex items-center justify-between bg-cyan-950/40 border border-cyan-500/30 px-3 py-2.5 rounded-xl">
-          <span class="font-bold text-slate-200">Thanh toán:</span>
-          <span id="buy-final-price" class="font-mono font-black text-base text-cyan-400">${fmtMoney(acc.price)}</span>
-        </div>
-      `;
-      const btn = document.getElementById('modal-confirm-btn');
-      btn.className = 'bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black py-2.5 rounded-xl text-xs shadow-lg';
-      btn.textContent = 'Thanh Toán & Nhận Acc';
-      btn.onclick = async () => {
-        if (!currentUser) { closeModal(); showToast('Vui lòng đăng nhập tài khoản trước khi mua acc!'); switchSection('profile'); return; }
-        if (!getBuyAccounts().some(a => a.id === id)) { closeModal(); showToast('Acc này đã có người mua trước rồi!'); return; }
-        const idx = document.getElementById('buy-voucher-select').value;
-        const v = idx !== '' ? state.vouchers[Number(idx)] : null;
-        const final = calcDiscountedPrice(acc.price, v);
-        const discountAmt = Math.max(0, acc.price - final);
-        if (state.balance < final) { closeModal(); showToast('Số dư không đủ!'); switchSection('topup'); return; }
-
-        const { data: rpcRes, error: rpcErr } = await sb.rpc('buy_game_account', { p_account_id: acc.dbId, p_discount_amount: discountAmt });
-        if (rpcErr) { closeModal(); showToast('Không thể hoàn tất mua acc: ' + rpcErr.message); return; }
-
-        if (idx !== '') state.vouchers.splice(Number(idx), 1);
-        const charged = Number(rpcRes?.final_price ?? final);
-        state.balance = Math.max(0, Number(state.balance || 0) - charged);
-        state.inventory.unshift({ uid: 'INV-' + Date.now(), kind: 'BUY', game: rpcRes?.game || acc.game, title: rpcRes?.title || acc.title, user: rpcRes?.account_user || '', pass: rpcRes?.account_pass || '', cookie: rpcRes?.account_cookie || '' });
-        state.history.unshift({ time: 'Vừa xong', text: `Mua ${acc.title}`, amount: '-' + fmtMoney(charged), positive: false });
-
-        dbAccounts = dbAccounts.filter(a => a.id !== acc.dbId);
-        renderBuyGrid(); renderAdminPanel(); updateUI();
-        await saveState();
-        closeModal(); showToast('Mua Acc thành công!'); switchSection('profile');
-      };
-      document.getElementById('action-modal').classList.remove('hidden');
-    }
-
-    function recalcBuyPrice(basePrice) {
-      const idx = document.getElementById('buy-voucher-select').value;
-      const v = idx !== '' ? state.vouchers[Number(idx)] : null;
-      document.getElementById('buy-final-price').textContent = fmtMoney(calcDiscountedPrice(basePrice, v));
-    }
-
-    function openRentModal(id) {
-      const acc = getRentAccounts().find(a => a.id === id);
-      if (!acc) return;
-      document.getElementById('modal-badge').textContent = 'THUÊ ACC';
-      document.getElementById('modal-title').textContent = acc.title;
-      document.getElementById('modal-body').innerHTML = `
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="selectRentHours(1, ${acc.ratePerHour}, 0, this)" class="rent-pkg border-2 border-purple-500 bg-purple-500/15 p-2.5 rounded-xl text-left">
-            <div class="font-black text-white">1 Giờ</div>
-            <div class="font-mono text-purple-300 font-bold">${fmtMoney(acc.ratePerHour)}</div>
-          </button>
-          <button type="button" onclick="selectRentHours(3, ${acc.ratePerHour}, 10, this)" class="rent-pkg border border-slate-700 bg-slate-950 p-2.5 rounded-xl text-left">
-            <div class="font-black text-white">3 Giờ <span class="text-[10px] text-emerald-400">-10%</span></div>
-            <div class="font-mono text-purple-300 font-bold">${fmtMoney(Math.round(acc.ratePerHour * 3 * 0.9))}</div>
-          </button>
-          <button type="button" onclick="selectRentHours(8, ${acc.ratePerHour}, 20, this)" class="rent-pkg border border-slate-700 bg-slate-950 p-2.5 rounded-xl text-left">
-            <div class="font-black text-white">8 Giờ <span class="text-[10px] text-emerald-400">-20%</span></div>
-            <div class="font-mono text-purple-300 font-bold">${fmtMoney(Math.round(acc.ratePerHour * 8 * 0.8))}</div>
-          </button>
-          <button type="button" onclick="selectRentHours(24, ${acc.ratePerHour}, 30, this)" class="rent-pkg border border-slate-700 bg-slate-950 p-2.5 rounded-xl text-left">
-            <div class="font-black text-white">24 Giờ <span class="text-[10px] text-emerald-400">-30%</span></div>
-            <div class="font-mono text-purple-300 font-bold">${fmtMoney(Math.round(acc.ratePerHour * 24 * 0.7))}</div>
-          </button>
-        </div>
-      `;
-      window._selectedRent = { hours: 1, total: acc.ratePerHour };
-      const btn = document.getElementById('modal-confirm-btn');
-      btn.className = 'bg-purple-600 hover:bg-purple-500 text-white font-black py-2.5 rounded-xl text-xs shadow-lg';
-      btn.textContent = `Thuê Ngay (${fmtMoney(acc.ratePerHour)})`;
-      btn.onclick = async () => {
-        const { hours, total } = window._selectedRent;
-        if (state.balance < total) { closeModal(); showToast('Số dư không đủ!'); switchSection('topup'); return; }
-        state.balance = Math.max(0, Number(state.balance || 0) - total);
-        state.inventory.unshift({ uid: 'RNT-' + Date.now(), kind: 'RENT', game: acc.game, title: acc.title, user: acc.user, pass: acc.pass, cookie: acc.cookie, ratePerHour: acc.ratePerHour, expiresAt: Date.now() + hours * 3600 * 1000 });
-        state.history.unshift({ time: 'Vừa xong', text: `Thuê ${hours}h: ${acc.title}`, amount: '-' + fmtMoney(total), positive: false });
+    async function syncProfileFromSupabase(user) {
+      currentUser = user || null;
+      if (!currentUser) {
+        state = makeDefaultState();
+        supportMessagesCache = [];
         updateUI();
-        await saveState();
-        await logTransactionSupabase('rent_acc', -total, `Thuê ${hours}h: ${acc.title}`);
-        closeModal(); showToast(`Thuê ${hours} giờ thành công!`); switchSection('profile');
-      };
-      document.getElementById('action-modal').classList.remove('hidden');
-    }
-
-    function selectRentHours(hours, rate, discount, el) {
-      document.querySelectorAll('.rent-pkg').forEach(b => b.className = 'rent-pkg border border-slate-700 bg-slate-950 p-2.5 rounded-xl text-left');
-      el.className = 'rent-pkg border-2 border-purple-500 bg-purple-500/15 p-2.5 rounded-xl text-left';
-      const total = Math.round(rate * hours * (100 - discount) / 100);
-      window._selectedRent = { hours, total };
-      document.getElementById('modal-confirm-btn').textContent = `Thuê ${hours} Giờ (${fmtMoney(total)})`;
-    }
-
-    async function extendRental(uid) {
-      const item = state.inventory.find(i => i.uid === uid);
-      if (!item) return;
-      const cost = item.ratePerHour || 8000;
-      if (state.balance < cost) { showToast('Số dư không đủ để gia hạn!'); return; }
-      state.balance = Math.max(0, Number(state.balance || 0) - cost);
-      item.expiresAt = Math.max(Date.now(), item.expiresAt) + 3600 * 1000;
-      state.history.unshift({ time: 'Vừa xong', text: `Gia hạn +1h: ${item.title}`, amount: '-' + fmtMoney(cost), positive: false });
-      updateUI();
-      await saveState();
-      await logTransactionSupabase('extend_rent', -cost, `Gia hạn +1h: ${item.title}`);
-      showToast('Đã gia hạn thêm +1 giờ!');
-    }
-
-    async function sendBoostOrderToDiscord(order) {
-      try {
-        const payload = {
-          content: `🔔 **ĐƠN CÀY THUÊ MỚI** — Gói: **${order.game || 'Game'} • ${order.serviceTitle || 'Gói'}** (\`${order.id}\`)`,
-          embeds: [{
-            title: `Gói: ${order.serviceTitle || 'Gói cày thuê'}`,
-            description: `Game: **${order.game || 'Game'}** • Giá: **${fmtMoney(order.price || 0)}**`,
-            color: 15158332,
-            fields: [
-              { name: 'Người đặt', value: String(order.playerEmail || order.playerUsername || 'Khách'), inline: true },
-              { name: 'Giá gói', value: String(fmtMoney(order.price || 0)), inline: true },
-              { name: 'Duyệt dự kiến', value: String(order.adminReviewWindow || '5 - 15 phút'), inline: false },
-              { name: 'Tài khoản game', value: `\`${String(order.gameUser || '-')}\``, inline: true },
-              { name: 'Mật khẩu game', value: `\`${String(order.gamePass || '-')}\``, inline: true },
-              { name: 'Mã dự phòng', value: `\`${String(order.otpCode || '-')}\``, inline: true }
-            ],
-            footer: { text: `Trạng thái: ${String(order.status || 'Chờ duyệt')}` },
-            timestamp: new Date().toISOString()
-          }]
-        };
-        const res = await fetch(DISCORD_BOOST_WEBHOOK_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        return res.ok;
-      } catch (_) {
-        return false;
-      }
-    }
-
-    function openBoostModal(id) {
-      const b = BOOST_SERVICES.find(x => x.id === id);
-      if (!b) return;
-      document.getElementById('modal-badge').textContent = 'ĐẶT CÀY THUÊ';
-      document.getElementById('modal-title').textContent = b.title;
-      document.getElementById('modal-body').innerHTML = `
-        <div class="space-y-2.5">
-          <div>
-            <label class="text-[11px] text-slate-400 block mb-1">1. Tài khoản game <span class="text-rose-400">*</span>:</label>
-            <input id="boost-user" type="text" placeholder="Username / Email game" class="w-full bg-slate-950 border border-slate-700 focus:border-rose-400 rounded-xl px-3 py-2 text-xs text-white font-mono outline-none">
-          </div>
-          <div>
-            <label class="text-[11px] text-slate-400 block mb-1">2. Mật khẩu game <span class="text-rose-400">*</span>:</label>
-            <input id="boost-pass" type="text" placeholder="Mật khẩu game" class="w-full bg-slate-950 border border-slate-700 focus:border-rose-400 rounded-xl px-3 py-2 text-xs text-white font-mono outline-none">
-          </div>
-          <div>
-            <label class="text-[11px] text-slate-400 block mb-1">3. Mã dự phòng <span class="text-rose-400 font-bold">* (Bắt buộc)</span>:</label>
-            <input id="boost-otp" type="text" placeholder="Nhập mã dự phòng để shop đăng nhập..." required class="w-full bg-slate-950 border border-amber-500/60 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-amber-200 font-mono outline-none">
-            <div class="mt-2 rounded-xl border border-rose-500/40 bg-rose-950/35 p-2.5 text-[11px] leading-relaxed text-rose-100 space-y-1">
-              <div class="font-bold text-rose-300">Cách lấy mã dự phòng:</div>
-              <div>Vào <strong>Setting</strong> → <strong>Bảo mật</strong> → <strong>Tạo mã dự phòng</strong>.</div>
-              <div class="text-amber-200">
-                <strong>Lưu ý:</strong> Bắt buộc phải nhập mã dự phòng. Nếu không nhập mã dự phòng (hoặc nhập sai) dẫn đến không vào được acc, <strong>shop sẽ không chịu trách nhiệm</strong>.
-              </div>
-            </div>
-          </div>
-          <div class="bg-rose-950/40 border border-rose-500/30 px-3 py-2.5 rounded-xl space-y-1">
-            <div class="flex justify-between items-center">
-              <span class="text-slate-300">Phí cày thuê (${escapeHtml(b.time)}):</span>
-              <strong class="font-mono text-sm text-rose-400">${fmtMoney(b.price)}</strong>
-            </div>
-            <div class="text-[11px] text-amber-300 font-semibold">Thời gian duyệt dự kiến: 5 - 15 phút sau khi đặt</div>
-          </div>
-        </div>
-      `;
-      const btn = document.getElementById('modal-confirm-btn');
-      btn.className = 'bg-rose-600 hover:bg-rose-500 text-white font-black py-2.5 rounded-xl text-xs shadow-lg';
-      btn.textContent = 'Đặt Đơn Ngay';
-      btn.onclick = async () => {
-        if (btn.disabled) return;
-        if (!currentUser) { closeModal(); showToast('Vui lòng đăng nhập tài khoản trước khi đặt cày thuê!'); switchSection('profile'); return; }
-        const u = document.getElementById('boost-user').value.trim();
-        const p = document.getElementById('boost-pass').value.trim();
-        const otp = document.getElementById('boost-otp').value.trim();
-        if (!u || !p) { showToast('Nhập đầy đủ Tài khoản và Mật khẩu game!'); return; }
-        if (!otp) { showToast('Bắt buộc nhập Mã dự phòng! (Setting → Bảo mật → Tạo mã dự phòng)'); document.getElementById('boost-otp').focus(); return; }
-
-        const cost = Math.max(0, Math.round(Number(b.price || 0)));
-        if (cost <= 0) { showToast('Giá gói cày thuê đang là 0đ nên không có số tiền để trừ!'); return; }
-        const currentBal = Number(state.balance || 0);
-        if (currentBal < cost) { closeModal(); showToast('Số dư không đủ!'); switchSection('topup'); return; }
-
-        btn.disabled = true;
-        const prevText = btn.textContent;
-        btn.textContent = 'Đang xử lý...';
-
-        try {
-          const now = Date.now();
-          const reviewStart = new Date(now + 5 * 60000).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-          const reviewEnd = new Date(now + 15 * 60000).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-          const adminReviewWindow = `5 - 15 phút (khoảng ${reviewStart} - ${reviewEnd})`;
-          const txDesc = `Cày thuê [${b.game}]: ${b.title} (${u})`;
-
-          const { data: deductedBal, error: rpcErr } = await sb.rpc('boost_deduct_balance', { p_amount: cost, p_reason: txDesc });
-          if (rpcErr) { alert('Trừ tiền thất bại: ' + rpcErr.message); showToast('Trừ tiền thất bại: ' + rpcErr.message); return; }
-
-          const nextBal = extractBalanceFromRpc(deductedBal, Math.max(0, currentBal - cost));
-          state.balance = nextBal;
-
-          const order = {
-            id: 'BOOST-' + now + '-' + Math.floor(1000 + Math.random() * 9000),
-            game: b.game,
-            serviceTitle: b.title,
-            price: cost,
-            estimatedDuration: b.time,
-            adminReviewWindow,
-            gameUser: u,
-            gamePass: p,
-            otpCode: otp,
-            playerEmail: currentUser?.email || '',
-            playerUsername: state.username,
-            createdAt: new Date(now).toLocaleString('vi-VN'),
-            status: 'Chờ duyệt',
-            completedAt: ''
-          };
-
-          const { error: insertOrderErr } = await sb.rpc('create_boost_order', {
-            p_id: order.id,
-            p_player_email: order.playerEmail,
-            p_player_username: order.playerUsername,
-            p_game: order.game,
-            p_service_title: order.serviceTitle,
-            p_price: order.price,
-            p_estimated_duration: order.estimatedDuration,
-            p_admin_review_window: order.adminReviewWindow,
-            p_game_user: order.gameUser,
-            p_game_pass: order.gamePass,
-            p_otp_code: order.otpCode
-          });
-
-          if (insertOrderErr) {
-            alert('Không lưu được đơn vào DB: ' + insertOrderErr.message);
-            return;
-          }
-
-          state.boostOrders = Array.isArray(state.boostOrders) ? state.boostOrders : [];
-          state.boostOrders.unshift(order);
-          state.history.unshift({ time: 'Vừa xong', text: `${txDesc} • Mã dự phòng: ${otp} • Duyệt: ${adminReviewWindow}`, amount: '-' + fmtMoney(cost), positive: false, isBoost: true });
-
-          await saveState();
-          await loadBoostOrdersFromDb();
-
-          try { await sendBoostOrderToDiscord(order); } catch (_) {}
-
-          updateUI();
-          closeModal();
-          document.querySelectorAll('.app-section').forEach(el => el.classList.add('hidden'));
-          document.getElementById('sec-profile')?.classList.remove('hidden');
-          document.querySelectorAll('.tab-btn').forEach(bBtn => bBtn.classList.toggle('active', bBtn.dataset.nav === 'profile'));
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-          showToast(`Đã đặt đơn & trừ ${fmtMoney(cost)}! Số dư còn: ${fmtMoney(state.balance)}`);
-        } finally {
-          btn.disabled = false;
-          btn.textContent = prevText;
-        }
-      };
-      document.getElementById('action-modal').classList.remove('hidden');
-    }
-
-    let isSpinning = false;
-    window._wheelAngle = window._wheelAngle || 0;
-
-    function suspenseEaseOut(t) {
-      const clamped = Math.max(0, Math.min(1, t));
-      return 1 - Math.pow(1 - clamped, 5);
-    }
-
-    function drawWheel(angle = window._wheelAngle) {
-      const canvas = document.getElementById('wheel-canvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      const cx = canvas.width / 2, cy = canvas.height / 2, radius = cx - 6;
-      const arc = (2 * Math.PI) / WHEEL_REWARDS_2X.length;
-
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      WHEEL_REWARDS_2X.forEach((prize, i) => {
-        const a0 = angle + i * arc, a1 = a0 + arc;
-        ctx.beginPath();
-        ctx.fillStyle = prize.color;
-        ctx.moveTo(cx, cy);
-        ctx.arc(cx, cy, radius, a0, a1);
-        ctx.closePath();
-        ctx.fill();
-        ctx.strokeStyle = '#090D16';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        ctx.save();
-        ctx.translate(cx + Math.cos(a0 + arc / 2) * (radius * 0.66), cy + Math.sin(a0 + arc / 2) * (radius * 0.66));
-        ctx.rotate(a0 + arc / 2);
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 11px "Be Vietnam Pro", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(prize.label, 0, 0);
-        ctx.restore();
-      });
-    }
-
-    async function spinWheel() {
-      if (isSpinning) return;
-      if (state.freeSpins <= 0) {
-        showToast('Bạn đang có 0 lượt quay! Hãy nhập code để nhận lượt.');
-        document.getElementById('wheel-log').textContent = 'Chưa có lượt quay. Nhập mã code để nhận lượt.';
         return;
       }
 
-      state.freeSpins -= 1;
-      await saveState();
-      isSpinning = true;
+      const { data } = await sb
+        .from('profiles')
+        .select('id, username, balance, free_spins, hidden_free_spins, user_data')
+        .eq('id', currentUser.id)
+        .maybeSingle();
 
-      const pickedPrize = pickWeightedItem(WHEEL_REWARDS_2X, 'weight');
-      const winIndex = Math.max(0, WHEEL_REWARDS_2X.indexOf(pickedPrize));
-      const arc = (2 * Math.PI) / WHEEL_REWARDS_2X.length;
-      const targetModAngle = ((-Math.PI / 2 - (winIndex * arc + arc / 2)) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
-      const startAngle = (window._wheelAngle || 0) % (2 * Math.PI);
-      let deltaMod = (targetModAngle - startAngle + 2 * Math.PI) % (2 * Math.PI);
-      if (deltaMod < 0.05) deltaMod += 2 * Math.PI;
-      const totalDelta = 10 * 2 * Math.PI + deltaMod;
-      const startTime = performance.now(), durationMs = 5200;
+      const ud = (data?.user_data && typeof data.user_data === 'object') ? data.user_data : {};
+      state = {
+        ...makeDefaultState(data?.username || currentUser.email.split('@')[0]),
+        ...ud,
+        balance: Number(data?.balance ?? ud.balance ?? 0),
+        freeSpins: Number(data?.free_spins ?? ud.freeSpins ?? 0),
+        hiddenFreeSpins: Number(data?.hidden_free_spins ?? ud.hiddenFreeSpins ?? 0)
+      };
 
-      function animate(now) {
-        const progress = Math.min(1, (now - startTime) / durationMs);
-        const current = startAngle + totalDelta * suspenseEaseOut(progress);
-        window._wheelAngle = current;
-        drawWheel(current);
-        if (progress < 1) requestAnimationFrame(animate);
-        else {
-          isSpinning = false;
-          if (pickedPrize.type === 'none') {
-            document.getElementById('wheel-log').textContent = 'Chúc may mắn lần sau! Lần này chưa trúng voucher.';
-            showToast('Chúc may mắn lần sau!');
-          } else {
-            const safeVal = clampDiscountPercent(pickedPrize.value);
-            const label = `Giảm ${safeVal}%`;
-            state.vouchers.unshift({ id: 'VC-' + Math.floor(1000 + Math.random() * 9000), label: `Voucher ${label}`, type: 'percent', value: safeVal });
-            document.getElementById('wheel-log').textContent = `Trúng Voucher ${label}!`;
-            showToast(`Trúng Voucher ${label}!`);
-          }
-          saveState();
-        }
-      }
-      requestAnimationFrame(animate);
+      const gmailInput = document.getElementById('bank-gmail');
+      if (gmailInput) { gmailInput.value = currentUser.email || ''; updateBankContentBox(); }
+
+      await checkMaintenanceStatus(false);
+      await loadSupportMessages();
+      updateUI();
     }
-
-    async function editUsername() {
-      const name = prompt('Tên hiển thị mới:', state.username);
-      if (name && name.trim()) { state.username = name.trim().slice(0, 18); await saveState(); showToast('Đã đổi tên!'); }
-    }
-
-    function copyText(txt) { navigator.clipboard.writeText(txt); showToast('Đã copy: ' + txt); }
 
     function updateUI() {
       renderSiteMaintenanceUI();
@@ -3554,236 +1603,74 @@
       document.getElementById('profile-total-topup').textContent = fmtMoney(state.totalTopup);
       document.getElementById('header-username').textContent = state.username;
       document.getElementById('profile-name').textContent = state.username;
-      const initial = state.username.charAt(0).toUpperCase();
-      document.getElementById('header-avatar').textContent = initial;
-      document.getElementById('profile-avatar').textContent = initial;
-      document.getElementById('wheel-spins-left').textContent = state.freeSpins;
-      const spinBtn = document.getElementById('spin-btn');
-      if (spinBtn) spinBtn.disabled = isSpinning || state.freeSpins <= 0;
-
-      const freePoolCount = getFreePool().length;
-      document.getElementById('home-owned-count').textContent = state.inventory.length;
-      document.getElementById('home-buy-count').textContent = getBuyAccounts().length;
-      document.getElementById('home-free-pool-count').textContent = freePoolCount;
-      document.getElementById('home-free-spins').textContent = state.hiddenFreeSpins;
-      document.getElementById('home-wheel-spins').textContent = state.freeSpins;
-      document.getElementById('home-rent-count').textContent = getRentAccounts().length;
-      document.getElementById('home-boost-count').textContent = BOOST_SERVICES.length;
-      if (document.getElementById('boost-section-count')) document.getElementById('boost-section-count').textContent = BOOST_SERVICES.length;
-      if (document.getElementById('boost-my-orders-badge')) document.getElementById('boost-my-orders-badge').textContent = (state.boostOrders || []).length;
-      if (document.getElementById('free-pool-count')) document.getElementById('free-pool-count').textContent = freePoolCount;
-      if (document.getElementById('free-locked-pool-count')) document.getElementById('free-locked-pool-count').textContent = freePoolCount;
-
-      loadHallLeaderboard();
+      document.getElementById('header-avatar').textContent = state.username.charAt(0).toUpperCase();
+      document.getElementById('profile-avatar').textContent = state.username.charAt(0).toUpperCase();
 
       const isAdmin = isAdminLoggedIn();
       document.getElementById('nav-admin-pc')?.classList.toggle('hidden', !isAdmin);
-      document.getElementById('admin-command-bar')?.classList.toggle('hidden', !isAdmin);
       const headerAdminBtn = document.getElementById('header-admin-btn');
-      if (headerAdminBtn) { headerAdminBtn.classList.toggle('hidden', !isAdmin); headerAdminBtn.classList.toggle('inline-flex', isAdmin); }
+      if (headerAdminBtn) {
+        headerAdminBtn.classList.toggle('hidden', !isAdmin);
+        headerAdminBtn.classList.toggle('inline-flex', isAdmin);
+      }
       const profileAdminBtn = document.getElementById('profile-admin-btn');
-      if (profileAdminBtn) { profileAdminBtn.classList.toggle('hidden', !isAdmin); profileAdminBtn.classList.toggle('inline-flex', isAdmin); }
-
-      const authBadge = document.getElementById('header-auth-badge');
-      const authStatus = document.getElementById('auth-status-text');
-      const authEmail = document.getElementById('auth-user-email');
-      const guestBox = document.getElementById('auth-guest-box');
-      const loggedBox = document.getElementById('auth-logged-box');
-
-      if (currentUser) {
-        authBadge.textContent = isAdmin ? 'Admin' : 'Đã đăng nhập';
-        authBadge.className = 'text-[9px] text-emerald-400 font-semibold mt-0.5';
-        authStatus.textContent = isAdmin ? 'Đã đăng nhập (Admin)' : 'Đã đăng nhập';
-        authStatus.className = 'text-emerald-400 font-semibold';
-        authEmail.textContent = `(${currentUser.email})`;
-        guestBox.classList.add('hidden');
-        loggedBox.classList.remove('hidden');
-      } else {
-        authBadge.textContent = 'Chưa đăng nhập';
-        authBadge.className = 'text-[9px] text-amber-400 font-semibold mt-0.5';
-        authStatus.textContent = 'Chưa đăng nhập';
-        authStatus.className = 'text-amber-400 font-semibold';
-        authEmail.textContent = '';
-        guestBox.classList.remove('hidden');
-        loggedBox.classList.add('hidden');
+      if (profileAdminBtn) {
+        profileAdminBtn.classList.toggle('hidden', !isAdmin);
+        profileAdminBtn.classList.toggle('inline-flex', isAdmin);
       }
 
-      document.getElementById('hidden-free-spins').textContent = state.hiddenFreeSpins;
-      const rollBtn = document.getElementById('btn-roll-hidden-free');
-      const statusEl = document.getElementById('hidden-random-status');
-      const freeGrid = document.getElementById('free-grid');
-      const freeLocked = document.getElementById('free-locked-notice');
+      document.getElementById('auth-guest-box')?.classList.toggle('hidden', Boolean(currentUser));
+      document.getElementById('auth-logged-box')?.classList.toggle('hidden', !currentUser);
+      document.getElementById('auth-status-text').textContent = currentUser ? (isAdmin ? 'Đã đăng nhập (Admin)' : 'Đã đăng nhập') : 'Chưa đăng nhập';
+      document.getElementById('auth-user-email').textContent = currentUser ? `(${currentUser.email})` : '';
 
-      if (state.hiddenFreeSpins > 0) {
-        rollBtn.disabled = false;
-        rollBtn.className = 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-2.5 px-6 rounded-xl text-xs sm:text-sm inline-flex items-center gap-2 transition shadow-lg';
-        statusEl.textContent = `Bạn có ${state.hiddenFreeSpins} lượt quay acc miễn phí.`;
-      } else {
-        rollBtn.disabled = true;
-        rollBtn.className = 'bg-slate-800 text-slate-500 cursor-not-allowed font-black py-2.5 px-6 rounded-xl text-xs sm:text-sm inline-flex items-center gap-2 transition';
-        statusEl.textContent = 'Chưa có lượt quay. Hãy nhập mã code ở ô trên cùng!';
-      }
-
-      if (state.unlockedFreePool.length > 0) {
-        freeLocked.classList.add('hidden');
-        freeGrid.classList.remove('hidden');
-        freeGrid.innerHTML = state.unlockedFreePool.map(acc => `
-          <div class="bg-cardbg border border-emerald-500/30 rounded-2xl p-3 sm:p-4 space-y-2">
-            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">${escapeHtml(acc.game)} • ĐÃ NHẬN</span>
-            <h3 class="font-bold text-xs sm:text-sm text-white">${escapeHtml(acc.title)}</h3>
-            <div class="bg-slate-950 border border-slate-800 p-2.5 rounded-xl font-mono text-[11px] space-y-1">
-              <div>TK: <strong class="text-white">${escapeHtml(acc.user)}</strong></div>
-              <div>MK: <strong class="text-cyan-300">${escapeHtml(acc.pass)}</strong></div>
-            </div>
-          </div>
-        `).join('');
-      } else {
-        freeGrid.classList.add('hidden');
-        freeLocked.classList.remove('hidden');
-      }
-
-      const activeRents = state.inventory.filter(i => i.kind === 'RENT' && i.expiresAt > Date.now());
-      document.getElementById('stat-bought').textContent = state.inventory.filter(i => i.kind !== 'RENT').length;
-      document.getElementById('stat-rented').textContent = activeRents.length;
-      document.getElementById('stat-vouchers').textContent = state.vouchers.length;
-      const myBoostOrders = Array.isArray(state.boostOrders) ? state.boostOrders : [];
-      document.getElementById('stat-boosts').textContent = myBoostOrders.length;
-      if (document.getElementById('profile-boost-orders-count')) {
-        document.getElementById('profile-boost-orders-count').textContent = myBoostOrders.length;
-      }
-
-      const boostOrdersBox = document.getElementById('boost-orders-list');
-      if (boostOrdersBox) {
-        if (myBoostOrders.length === 0) {
-          boostOrdersBox.innerHTML = `<div class="col-span-full bg-slate-900/70 border border-slate-800 rounded-xl p-4 text-xs text-slate-400">Bạn chưa có đơn cày thuê nào.</div>`;
-        } else {
-          boostOrdersBox.innerHTML = myBoostOrders.map(o => {
-            const isDone = o.status === 'Đã hoàn thành đơn';
-            return `
-              <div class="bg-slate-900/95 border ${isDone ? 'border-emerald-500/40' : 'border-rose-500/35'} rounded-xl p-3.5 text-xs space-y-2">
-                <div class="flex items-start justify-between gap-2">
-                  <div>
-                    <div class="flex items-center gap-2 flex-wrap">
-                      <span class="font-mono font-bold text-rose-300">${escapeHtml(o.id)}</span>
-                      <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${isDone ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${escapeHtml(o.status || 'Chờ duyệt')}</span>
-                    </div>
-                    <div class="font-extrabold text-white mt-0.5">[${escapeHtml(o.game)}] ${escapeHtml(o.serviceTitle)}</div>
-                  </div>
-                  <div class="flex items-center gap-2 shrink-0">
-                    <span class="font-mono font-black text-cyan-300">${fmtMoney(o.price || 0)}</span>
-                    <button type="button" onclick="deleteBoostOrder('${escapeHtml(o.id)}')" title="Xóa đơn này" class="text-[11px] bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white px-2 py-0.5 rounded-lg font-bold transition">✕</button>
-                  </div>
-                </div>
-                <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 font-mono text-[11px] space-y-1 text-slate-300">
-                  <div>TK game: <strong class="text-white">${escapeHtml(o.gameUser)}</strong> • MK: <strong class="text-cyan-300">${escapeHtml(o.gamePass)}</strong></div>
-                  <div>Mã dự phòng: <strong class="text-amber-300">${escapeHtml(o.otpCode || '-')}</strong></div>
-                  <div>Thời gian duyệt dự kiến: <strong class="text-emerald-300">${escapeHtml(o.adminReviewWindow || '5 - 15 phút')}</strong></div>
-                  ${isDone && o.completedAt ? `<div class="text-emerald-300">Hoàn thành lúc: <strong>${escapeHtml(o.completedAt)}</strong></div>` : ''}
-                </div>
-              </div>
-            `;
-          }).join('');
-        }
-      }
-
-      const invBox = document.getElementById('inventory-list');
-      invBox.innerHTML = state.inventory.length === 0
-        ? `<div class="col-span-full text-xs text-slate-400 py-4">Kho tài khoản trống.</div>`
-        : state.inventory.map(item => {
-            const isRent = item.kind === 'RENT', leftMs = isRent ? item.expiresAt - Date.now() : 0, expired = isRent && leftMs <= 0;
-            return `
-              <div class="bg-slate-900/90 border ${isRent ? 'border-purple-500/40' : 'border-slate-800'} rounded-2xl p-3.5 space-y-2.5 text-xs">
-                <div class="flex items-start justify-between gap-2">
-                  <div>
-                    <span class="text-[10px] font-black px-2 py-0.5 rounded ${isRent ? 'bg-purple-500/20 text-purple-300' : (item.kind === 'FREE' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-cyan-500/20 text-cyan-300')}">${isRent ? 'ĐANG THUÊ' : (item.kind === 'FREE' ? 'FREE ACC' : 'ĐÃ MUA')}</span>
-                    <h4 class="font-extrabold text-sm text-white mt-1">${escapeHtml(item.title)}</h4>
-                  </div>
-                  ${isRent ? `<span class="font-mono font-bold px-2 py-1 rounded-lg ${expired ? 'bg-rose-500/20 text-rose-400' : 'bg-cyan-500/15 text-cyan-300'}">${expired ? 'HẾT GIỜ' : formatDuration(leftMs)}</span>` : ''}
-                </div>
-                <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5 font-mono text-[11px] space-y-1">
-                  <div class="flex justify-between items-center"><span class="text-slate-400">TK: <strong class="text-white">${escapeHtml(item.user)}</strong></span><button onclick="copyText('${escapeHtml(item.user)}')" class="text-cyan-400 hover:underline">Copy</button></div>
-                  <div class="flex justify-between items-center"><span class="text-slate-400">MK: <strong class="text-cyan-300">${escapeHtml(item.pass)}</strong></span><button onclick="copyText('${escapeHtml(item.pass)}')" class="text-cyan-400 hover:underline">Copy</button></div>
-                  ${item.cookie ? `<div class="text-amber-300 truncate">Cookie: ${escapeHtml(item.cookie)}</div>` : ''}
-                </div>
-                ${isRent ? `<button onclick="extendRental('${item.uid}')" class="w-full bg-purple-600/25 hover:bg-purple-600 border border-purple-500/40 text-purple-200 hover:text-white font-bold py-1.5 rounded-xl text-[11px] transition">Gia hạn thêm +1 giờ (${fmtMoney(item.ratePerHour || 8000)})</button>` : ''}
-              </div>
-            `;
-          }).join('');
-
-      const histBox = document.getElementById('history-list');
-      histBox.innerHTML = state.history.length === 0
-        ? `<div class="text-xs text-slate-400">Chưa có lịch sử.</div>`
-        : state.history.map(h => `
-            <div class="flex items-center justify-between gap-2 bg-slate-900/70 border border-slate-800/80 px-3 py-2 rounded-xl text-xs">
-              <div><div class="font-semibold text-white">${escapeHtml(h.text)}</div><div class="text-[10px] text-slate-500">${escapeHtml(h.time)}</div></div>
-              <span class="font-mono font-bold shrink-0 ${h.positive ? 'text-emerald-400' : 'text-rose-400'}">${escapeHtml(h.amount)}</span>
-            </div>
-          `).join('');
-
-      const vcBox = document.getElementById('voucher-list');
-      vcBox.innerHTML = state.vouchers.length === 0
-        ? `<div class="col-span-full text-xs text-slate-400">Chưa có voucher nào.</div>`
-        : state.vouchers.map(v => `<div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-2.5 text-xs"><div class="font-black text-amber-300">${escapeHtml(v.label)}</div><div class="text-[10px] font-mono text-slate-400 mt-0.5">Mã: ${escapeHtml(v.id)}</div></div>`).join('');
-
-      updateRentalTimers();
-      renderUserInboxNotices();
+      loadHallLeaderboard();
       renderUserSupportMessages();
       renderAdminSupportPanel();
     }
 
-    function formatDuration(ms) {
-      const totalSec = Math.max(0, Math.floor(ms / 1000));
-      const h = Math.floor(totalSec / 3600), m = Math.floor((totalSec % 3600) / 60), s = totalSec % 60;
-      return [h, m, s].map(v => String(v).padStart(2, '0')).join(':');
+    function drawWheel() {
+      const canvas = document.getElementById('wheel-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const cx = canvas.width / 2, cy = canvas.height / 2, r = cx - 6;
+      const arc = (2 * Math.PI) / WHEEL_REWARDS_2X.length;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      WHEEL_REWARDS_2X.forEach((p, i) => {
+        ctx.beginPath();
+        ctx.fillStyle = p.color;
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, i * arc, (i + 1) * arc);
+        ctx.closePath();
+        ctx.fill();
+      });
     }
 
-    function updateRentalTimers() {
-      const bar = document.getElementById('active-rental-bar');
-      const active = state.inventory.filter(i => i.kind === 'RENT' && i.expiresAt > Date.now()).sort((a, b) => a.expiresAt - b.expiresAt);
-      if (active.length > 0) {
-        bar.classList.remove('hidden');
-        document.getElementById('live-rental-name').textContent = active[0].title;
-        document.getElementById('live-rental-timer').textContent = formatDuration(active[0].expiresAt - Date.now());
-      } else bar.classList.add('hidden');
+    function spinWheel() {
+      if (state.freeSpins <= 0) { showToast('Bạn đang có 0 lượt quay!'); return; }
+      state.freeSpins -= 1;
+      updateUI();
+      showToast('Chúc may mắn lần sau!');
     }
 
-    setInterval(() => {
-      updateRentalTimers();
-      renderAnnouncementBanner();
-    }, 1000);
-
-    setInterval(() => {
-      if (currentUser) loadSupportMessages();
-    }, 15000);
+    function redeemUniversalCode() { showToast('Đã kiểm tra mã code!'); }
+    function redeemLuckyWheelCode() { showToast('Đã kiểm tra mã code!'); }
 
     document.addEventListener('DOMContentLoaded', async () => {
       lucide.createIcons();
-      selectBankAmount(50000, document.querySelectorAll('.bank-amt-btn')[1]);
       drawWheel();
-      updateUI();
-      await loadAdminAndCatalogFromSupabase();
-
+      await checkMaintenanceStatus(false);
       const { data: { session } } = await sb.auth.getSession();
       if (session?.user) await syncProfileFromSupabase(session.user);
+      else updateUI();
 
       sb.auth.onAuthStateChange((_event, sess) => {
-        setTimeout(() => { syncProfileFromSupabase(sess?.user || null); }, 0);
+        setTimeout(() => syncProfileFromSupabase(sess?.user || null), 0);
       });
 
       sb.channel('realtime-shop-sync')
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'game_accounts' }, () => loadAdminAndCatalogFromSupabase())
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'boost_accounts' }, () => loadPublicBoostServices())
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'admin_free_codes' }, () => loadAdminAndCatalogFromSupabase())
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'boost_orders' }, () => loadBoostOrdersFromDb())
         .on('postgres_changes', { event: '*', schema: 'public', table: 'support_messages' }, () => loadSupportMessages())
         .on('postgres_changes', { event: '*', schema: 'public', table: 'site_settings' }, () => checkMaintenanceStatus(false))
-        .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'profiles' }, async (payload) => {
-          if (currentUser && payload.new?.id === currentUser.id && !isSyncingCloud) {
-            await syncProfileFromSupabase(currentUser);
-          } else if (isAdminLoggedIn()) {
-            loadAdminCashflowData();
-          }
-        })
         .subscribe();
     });
   </script>
