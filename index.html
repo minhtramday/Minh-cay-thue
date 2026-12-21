@@ -47,7 +47,7 @@
     .tab-btn.active { background: linear-gradient(135deg, #06b6d4, #2563eb); color: #fff; box-shadow: 0 4px 15px rgba(6, 182, 212, 0.35); border-color: transparent; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-cyan-500 selection:text-slate-950 pb-20 md:pb-6">
+<body class="min-h-screen flex flex-col selection:bg-cyan-500 selection:text-slate-950 pb-24 md:pb-10">
 
   <!-- MÀN HÌNH CHẶN KHI ADMIN ĐÓNG WEB TẠM THỜI -->
   <div id="site-maintenance-overlay" class="hidden fixed inset-0 z-[100] bg-slate-950/98 backdrop-blur-md flex items-center justify-center p-4">
@@ -838,6 +838,39 @@
           </button>
         </div>
 
+        <!-- CHAT 1-1 HỖ TRỢ KHÁCH (TỰ XÓA SAU 30 PHÚT) -->
+        <details id="adm-support-chat-panel" class="bg-slate-950/80 border border-cyan-500/40 rounded-xl overflow-hidden" open>
+          <summary class="cursor-pointer px-3.5 py-2.5 text-xs font-extrabold text-cyan-300 flex items-center justify-between hover:bg-slate-900/70">
+            <span>Chat 1-1 Với Khách (Tự xóa sau 30 phút)</span>
+            <span class="text-[11px] font-mono text-cyan-300"><span id="adm-support-rooms-count">0</span> khách</span>
+          </summary>
+          <div class="p-3.5 pt-2.5 space-y-3 border-t border-slate-800/80">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] text-slate-400">Chọn khách hàng để xem & trả lời tin nhắn riêng:</span>
+              <button type="button" onclick="loadSupportMessages()" class="text-[11px] bg-slate-900 hover:bg-slate-800 border border-slate-700 text-cyan-300 px-2.5 py-1 rounded-lg font-bold">Làm mới</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+              <div id="adm-support-room-list" class="md:col-span-4 space-y-1.5 max-h-60 overflow-y-auto bg-slate-900/70 border border-slate-800 rounded-xl p-2">
+                <div class="text-xs text-slate-500 p-2">Chưa có tin nhắn trong 30p.</div>
+              </div>
+              <div class="md:col-span-8 bg-slate-900/70 border border-slate-800 rounded-xl p-3 flex flex-col justify-between space-y-2.5 min-h-[220px]">
+                <div id="adm-support-active-header" class="text-xs font-bold text-amber-300 border-b border-slate-800 pb-1.5">
+                  Chưa chọn phòng khách nào
+                </div>
+                <div id="adm-support-thread" class="space-y-2 max-h-44 overflow-y-auto pr-1 text-xs">
+                  <div class="text-slate-500">Bấm vào 1 khách bên trái để xem tin nhắn.</div>
+                </div>
+                <div class="flex gap-2 pt-1">
+                  <input id="adm-support-reply-input" type="text" maxlength="500" placeholder="Nhập tin nhắn trả lời khách..." class="flex-1 bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2 text-xs text-white outline-none">
+                  <button type="button" onclick="sendAdminSupportReply()" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black px-3.5 py-2 rounded-xl text-xs shrink-0 transition">
+                    Gửi
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+
         <!-- KHU VỰC ĐƠN CÀY THUÊ CHO ADMIN -->
         <details id="adm-boost-orders-panel" class="bg-slate-950/80 border border-rose-500/40 rounded-xl overflow-hidden" open>
           <summary class="cursor-pointer px-3.5 py-2.5 text-xs font-extrabold text-rose-300 flex items-center justify-between hover:bg-slate-900/70">
@@ -1027,6 +1060,47 @@
 
   </main>
 
+  <!-- NÚT NỔI CHAT 1-1 VỚI ADMIN (KHÁCH) -->
+  <button
+    id="floating-support-chat-btn"
+    type="button"
+    onclick="toggleSupportChatDrawer()"
+    class="fixed bottom-20 md:bottom-6 right-4 z-40 flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black px-3.5 py-2.5 rounded-2xl shadow-2xl border border-cyan-300/50 text-xs transition"
+  >
+    <i data-lucide="message-circle" class="w-4 h-4"></i>
+    <span>Nhắn Admin</span>
+  </button>
+
+  <!-- KHUNG CHAT 1-1 RIÊNG TƯ (TỰ XÓA SAU 30 PHÚT + AI PHẢN HỒI LẦN ĐẦU) -->
+  <div id="support-chat-drawer" class="hidden fixed bottom-36 md:bottom-20 right-4 z-50 w-[92vw] max-w-sm bg-slate-900 border border-cyan-500/50 rounded-2xl shadow-2xl overflow-hidden">
+    <div class="bg-slate-950 border-b border-slate-800 px-3.5 py-2.5 flex items-center justify-between gap-2">
+      <div>
+        <div class="text-xs font-black text-cyan-300 flex items-center gap-1.5">
+          <i data-lucide="bot" class="w-3.5 h-3.5 text-emerald-400"></i> Hỗ Trợ 1-1 & AI
+        </div>
+        <div class="text-[10px] text-slate-400">Tin nhắn tự xóa sau 30 phút</div>
+      </div>
+      <button type="button" onclick="toggleSupportChatDrawer()" class="text-slate-400 hover:text-white px-2 py-0.5 rounded bg-slate-800 text-xs font-bold">✕</button>
+    </div>
+
+    <div id="user-support-messages" class="p-3 space-y-2 max-h-64 overflow-y-auto text-xs bg-slate-900/95">
+      <div class="text-slate-400 text-center py-4">Đăng nhập để nhắn tin riêng với Admin.</div>
+    </div>
+
+    <div class="p-2.5 bg-slate-950 border-t border-slate-800 flex items-center gap-2">
+      <input
+        id="user-support-input"
+        type="text"
+        maxlength="500"
+        placeholder="Nhập tin nhắn hỏi Admin..."
+        class="flex-1 bg-slate-900 border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2 text-xs text-white outline-none"
+      />
+      <button type="button" onclick="sendUserSupportMessage()" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black px-3 py-2 rounded-xl text-xs shrink-0 transition">
+        Gửi
+      </button>
+    </div>
+  </div>
+
   <!-- QUẢNG CÁO Ở CUỐI WEB -->
   <footer class="max-w-7xl w-full mx-auto px-3 sm:px-5 pt-4 pb-2 flex flex-col items-center justify-center gap-1.5">
     <span class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Quảng cáo</span>
@@ -1115,6 +1189,7 @@
     const DISCORD_BOOST_WEBHOOK_URL = 'https://discord.com/api/webhooks/1583994705270542486/DGf_kczogy4B3Yeo-UOa92WQDJBzWYAKJZZwJiRqFaKB1KozyN-fcwIUNmoceH97QqYB';
     const TSR_CARD_ENDPOINT = `${SUPABASE_URL}/functions/v1/Tsr-card`;
     const ANNOUNCEMENT_TTL_MS = 3600 * 1000;
+    const CHAT_TTL_MS = 30 * 60 * 1000;
     const MAX_DISCOUNT_PERCENT = 35;
     const BANK_CODE_BY_AMOUNT = {
       20000: 'Nap20k',
@@ -1131,6 +1206,8 @@
     let adminBoostOrdersCache = [];
     let adminUsersCashflowCache = [];
     let adminUserEmailMap = {};
+    let supportMessagesCache = [];
+    let activeAdminSupportRoomId = null;
     let activeAnnouncement = { text: '', expiresAt: 0 };
     let isSiteClosed = false;
     let pendingBanLogoutAfterClose = false;
@@ -1190,6 +1267,277 @@
       }[s]));
     }
 
+    /* ==================== CHAT 1-1 + AI PHẢN HỒI LẦN ĐẦU ==================== */
+    function toggleSupportChatDrawer() {
+      const drawer = document.getElementById('support-chat-drawer');
+      if (!drawer) return;
+      drawer.classList.toggle('hidden');
+      if (!drawer.classList.contains('hidden')) {
+        loadSupportMessages();
+        document.getElementById('user-support-input')?.focus();
+      }
+    }
+
+    function generateAiHelperReply(userText) {
+      const q = String(userText || '').toLowerCase();
+      if (q.includes('nạp') || q.includes('qr') || q.includes('card') || q.includes('thẻ')) {
+        return 'hiện đang chuyển tin nhắn cho admin vui lòng chờ • Gợi ý AI: Bạn vào mục Nạp tiền để chuyển khoản QR (nhận đủ 100%) hoặc nạp thẻ TSR/NapPay.';
+      }
+      if (q.includes('cày') || q.includes('đơn') || q.includes('boost') || q.includes('duyệt')) {
+        return 'hiện đang chuyển tin nhắn cho admin vui lòng chờ • Gợi ý AI: Đơn cày thuê thường được duyệt trong 5 - 15 phút và cập nhật tại mục Tài khoản.';
+      }
+      if (q.includes('code') || q.includes('voucher') || q.includes('lượt') || q.includes('free')) {
+        return 'hiện đang chuyển tin nhắn cho admin vui lòng chờ • Gợi ý AI: Bạn có thể nhập mã code ở ô "Nhập Mã Code" đầu trang để nhận lượt quay, voucher hoặc tiền ví.';
+      }
+      return 'hiện đang chuyển tin nhắn cho admin vui lòng chờ';
+    }
+
+    async function loadSupportMessages() {
+      if (!currentUser) {
+        supportMessagesCache = [];
+        renderUserSupportMessages();
+        renderAdminSupportPanel();
+        return;
+      }
+
+      const cutoffIso = new Date(Date.now() - CHAT_TTL_MS).toISOString();
+      const { data, error } = await sb
+        .from('support_messages')
+        .select('*')
+        .gte('created_at', cutoffIso)
+        .order('created_at', { ascending: true })
+        .limit(200);
+
+      if (error) {
+        console.warn('Lỗi tải tin nhắn hỗ trợ:', error.message);
+        return;
+      }
+
+      supportMessagesCache = Array.isArray(data) ? data : [];
+      renderUserSupportMessages();
+      renderAdminSupportPanel();
+    }
+
+    function renderUserSupportMessages() {
+      const box = document.getElementById('user-support-messages');
+      if (!box) return;
+
+      if (!currentUser) {
+        box.innerHTML = '<div class="text-slate-400 text-center py-4">Vui lòng đăng nhập để nhắn riêng với Admin.</div>';
+        return;
+      }
+
+      const myMsgs = supportMessagesCache.filter(m => m.room_user_id === currentUser.id);
+      if (myMsgs.length === 0) {
+        box.innerHTML = '<div class="text-slate-400 text-center py-4">Chưa có tin nhắn nào trong 30 phút qua. Hãy gửi tin nhắn đầu tiên!</div>';
+        return;
+      }
+
+      box.innerHTML = myMsgs.map(m => {
+        const isMe = m.sender_role === 'user' && m.sender_id === currentUser.id;
+        const isAi = m.is_ai_reply === true;
+        const timeStr = m.created_at ? new Date(m.created_at).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : '';
+        return `
+          <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
+            <div class="text-[10px] ${isAi ? 'text-emerald-300' : (isMe ? 'text-cyan-300' : 'text-amber-300')} font-bold mb-0.5">
+              ${isAi ? 'AI Hỗ Trợ' : (isMe ? 'Bạn' : 'Admin')} • ${escapeHtml(timeStr)}
+            </div>
+            <div class="max-w-[85%] rounded-2xl px-3 py-2 leading-relaxed ${
+              isMe
+                ? 'bg-cyan-600 text-white'
+                : (isAi ? 'bg-emerald-950/80 border border-emerald-500/40 text-emerald-100' : 'bg-slate-800 border border-slate-700 text-slate-100')
+            }">
+              ${escapeHtml(m.message)}
+            </div>
+          </div>
+        `;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function sendUserSupportMessage() {
+      if (!currentUser) {
+        showToast('Vui lòng đăng nhập trước khi nhắn tin!');
+        switchSection('profile');
+        return;
+      }
+
+      const input = document.getElementById('user-support-input');
+      const text = String(input?.value || '').trim();
+      if (!text) return;
+
+      const existingRoomMsgs = supportMessagesCache.filter(m => m.room_user_id === currentUser.id);
+      const isFirstMessage = existingRoomMsgs.filter(m => m.sender_role === 'user').length === 0;
+
+      const { data: inserted, error } = await sb
+        .from('support_messages')
+        .insert({
+          room_user_id: currentUser.id,
+          sender_id: currentUser.id,
+          sender_email: currentUser.email || '',
+          sender_role: 'user',
+          message: text
+        })
+        .select('*')
+        .single();
+
+      if (error) {
+        showToast('Gửi tin nhắn thất bại: ' + error.message);
+        return;
+      }
+
+      input.value = '';
+      if (inserted) {
+        supportMessagesCache.push(inserted);
+      }
+
+      if (isFirstMessage) {
+        const aiText = generateAiHelperReply(text);
+        let savedAiRow = null;
+        try {
+          const { data: rpcAi } = await sb.rpc('send_first_message_auto_reply', {
+            p_room_user_id: currentUser.id,
+            p_message: aiText
+          });
+          if (rpcAi) savedAiRow = Array.isArray(rpcAi) ? rpcAi[0] : rpcAi;
+        } catch (_) {}
+
+        supportMessagesCache.push(savedAiRow || {
+          id: 'ai-local-' + Date.now(),
+          room_user_id: currentUser.id,
+          sender_id: currentUser.id,
+          sender_email: ADMIN_EMAIL,
+          sender_role: 'admin',
+          is_ai_reply: true,
+          message: aiText,
+          created_at: new Date().toISOString()
+        });
+      }
+
+      renderUserSupportMessages();
+      renderAdminSupportPanel();
+    }
+
+    function renderAdminSupportPanel() {
+      const roomListEl = document.getElementById('adm-support-room-list');
+      const countEl = document.getElementById('adm-support-rooms-count');
+      const headerEl = document.getElementById('adm-support-active-header');
+      const threadEl = document.getElementById('adm-support-thread');
+      if (!roomListEl || !threadEl) return;
+
+      if (!isAdminLoggedIn()) return;
+
+      const roomMap = new Map();
+      for (const m of supportMessagesCache) {
+        const rid = m.room_user_id;
+        if (!rid) continue;
+        if (!roomMap.has(rid)) {
+          roomMap.set(rid, {
+            roomUserId: rid,
+            label: m.sender_role === 'user' ? (m.sender_email || rid) : (adminUserEmailMap[rid] || rid),
+            lastMsg: m.message,
+            lastTime: m.created_at
+          });
+        } else {
+          const cur = roomMap.get(rid);
+          if (m.sender_role === 'user' && m.sender_email) cur.label = m.sender_email;
+          cur.lastMsg = m.message;
+          cur.lastTime = m.created_at;
+        }
+      }
+
+      const rooms = Array.from(roomMap.values());
+      if (countEl) countEl.textContent = rooms.length;
+
+      if (rooms.length === 0) {
+        roomListEl.innerHTML = '<div class="text-xs text-slate-500 p-2">Chưa có tin nhắn nào trong 30 phút.</div>';
+        if (headerEl) headerEl.textContent = 'Chưa chọn phòng khách nào';
+        threadEl.innerHTML = '<div class="text-slate-500">Chưa có tin nhắn.</div>';
+        return;
+      }
+
+      if (!activeAdminSupportRoomId || !roomMap.has(activeAdminSupportRoomId)) {
+        activeAdminSupportRoomId = rooms[0].roomUserId;
+      }
+
+      roomListEl.innerHTML = rooms.map(r => {
+        const active = r.roomUserId === activeAdminSupportRoomId;
+        return `
+          <button
+            type="button"
+            onclick="selectAdminSupportRoom('${escapeHtml(r.roomUserId)}')"
+            class="w-full text-left p-2 rounded-lg text-xs transition ${active ? 'bg-cyan-500/20 border border-cyan-400/50 text-white' : 'bg-slate-950/70 hover:bg-slate-800/80 text-slate-300 border border-transparent'}"
+          >
+            <div class="font-mono font-bold truncate text-cyan-300">${escapeHtml(r.label)}</div>
+            <div class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHtml(r.lastMsg)}</div>
+          </button>
+        `;
+      }).join('');
+
+      const activeRoom = roomMap.get(activeAdminSupportRoomId);
+      if (headerEl) {
+        headerEl.textContent = `Đang chat với: ${activeRoom?.label || activeAdminSupportRoomId}`;
+      }
+
+      const msgs = supportMessagesCache.filter(m => m.room_user_id === activeAdminSupportRoomId);
+      threadEl.innerHTML = msgs.map(m => {
+        const isAdminMsg = m.sender_role === 'admin';
+        const timeStr = m.created_at ? new Date(m.created_at).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : '';
+        return `
+          <div class="flex items-start justify-between gap-2 bg-slate-950/90 border border-slate-800 rounded-xl p-2">
+            <div>
+              <span class="text-[10px] font-black ${isAdminMsg ? 'text-emerald-300' : 'text-cyan-300'}">${isAdminMsg ? 'Admin / AI' : escapeHtml(m.sender_email || 'Khách')}</span>
+              <span class="text-[10px] text-slate-500 ml-1">${escapeHtml(timeStr)}</span>
+              <div class="text-slate-100 mt-0.5">${escapeHtml(m.message)}</div>
+            </div>
+            ${m.id && !String(m.id).startsWith('ai-local-') ? `<button type="button" onclick="deleteSupportMessage('${escapeHtml(m.id)}')" class="text-[10px] text-rose-400 hover:text-rose-300 px-1.5 py-0.5 rounded bg-slate-900">Xóa</button>` : ''}
+          </div>
+        `;
+      }).join('');
+      threadEl.scrollTop = threadEl.scrollHeight;
+    }
+
+    function selectAdminSupportRoom(roomUserId) {
+      activeAdminSupportRoomId = roomUserId;
+      renderAdminSupportPanel();
+    }
+
+    async function sendAdminSupportReply() {
+      if (!isAdminLoggedIn() || !activeAdminSupportRoomId) return;
+      const input = document.getElementById('adm-support-reply-input');
+      const text = String(input?.value || '').trim();
+      if (!text) return;
+
+      const { error } = await sb
+        .from('support_messages')
+        .insert({
+          room_user_id: activeAdminSupportRoomId,
+          sender_id: currentUser.id,
+          sender_email: currentUser.email || ADMIN_EMAIL,
+          sender_role: 'admin',
+          message: text
+        });
+
+      if (error) {
+        showToast('Gửi trả lời thất bại: ' + error.message);
+        return;
+      }
+
+      input.value = '';
+      await loadSupportMessages();
+    }
+
+    async function deleteSupportMessage(msgId) {
+      if (!isAdminLoggedIn() || !msgId) return;
+      const { error } = await sb.from('support_messages').delete().eq('id', msgId);
+      if (error) {
+        showToast('Xóa tin nhắn thất bại: ' + error.message);
+        return;
+      }
+      await loadSupportMessages();
+    }
+
+    /* ==================== TRẠNG THÁI WEB & CÁC TÍNH NĂNG CŨ ==================== */
     function renderSiteMaintenanceUI() {
       const overlay = document.getElementById('site-maintenance-overlay');
       const badge = document.getElementById('adm-site-status-badge');
@@ -2361,6 +2709,7 @@
 
       await loadPublicBoostServices();
       await loadBoostOrdersFromDb();
+      await loadSupportMessages();
       await loadGlobalAnnouncementFromSupabase();
       await checkMaintenanceStatus(false);
       renderBuyGrid();
@@ -2375,7 +2724,9 @@
         currentUser = null;
         state = makeDefaultState();
         adminBoostOrdersCache = [];
+        supportMessagesCache = [];
         renderUserInboxNotices();
+        renderUserSupportMessages();
         updateUI();
         await loadAdminAndCatalogFromSupabase();
         return;
@@ -2458,7 +2809,9 @@
       currentUser = null;
       state = makeDefaultState();
       adminBoostOrdersCache = [];
+      supportMessagesCache = [];
       renderUserInboxNotices();
+      renderUserSupportMessages();
       switchSection('home');
       updateUI();
       await loadAdminAndCatalogFromSupabase();
@@ -2525,6 +2878,7 @@
         renderAdminPanel();
         loadAdminCashflowData();
         loadBoostOrdersFromDb();
+        loadSupportMessages();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -2650,6 +3004,7 @@
 
       renderSiteMaintenanceUI();
       renderAdminBoostOrders();
+      renderAdminSupportPanel();
 
       const totalAcc = dbAccounts.filter(a => a.is_available !== false).length;
       if (document.getElementById('adm-total-acc-count')) document.getElementById('adm-total-acc-count').textContent = totalAcc;
@@ -3276,160 +3631,161 @@
           <div class="bg-cardbg border border-emerald-500/30 rounded-2xl p-3 sm:p-4 space-y-2">
             <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">${escapeHtml(acc.game)} • ĐÃ NHẬN</span>
             <h3 class="font-bold text-xs sm:text-sm text-white">${escapeHtml(acc.title)}</h3>
-            <div class="bg-slate-950 border border-slate-800 p-2 rounded-lg font-mono text-[11px] space-y-1">
+            <div class="bg-slate-950 border border-slate-800 p-2.5 rounded-xl font-mono text-[11px] space-y-1">
               <div>TK: <strong class="text-white">${escapeHtml(acc.user)}</strong></div>
-              <div>MK: <strong class="text-emerald-400">${escapeHtml(acc.pass)}</strong></div>
+              <div>MK: <strong class="text-cyan-300">${escapeHtml(acc.pass)}</strong></div>
             </div>
           </div>
         `).join('');
       } else {
-        freeLocked.classList.remove('hidden');
         freeGrid.classList.add('hidden');
+        freeLocked.classList.remove('hidden');
       }
 
-      const boostOrders = Array.isArray(state.boostOrders) ? state.boostOrders : [];
-      if (document.getElementById('profile-boost-orders-count')) document.getElementById('profile-boost-orders-count').textContent = boostOrders.length;
-      const boostOrdersEl = document.getElementById('boost-orders-list');
-      if (boostOrdersEl) {
-        boostOrdersEl.innerHTML = boostOrders.length === 0
-          ? `<div class="col-span-full text-center py-4 text-xs text-slate-500">Chưa có đơn cày thuê nào.</div>`
-          : boostOrders.map(o => {
+      const activeRents = state.inventory.filter(i => i.kind === 'RENT' && i.expiresAt > Date.now());
+      document.getElementById('stat-bought').textContent = state.inventory.filter(i => i.kind !== 'RENT').length;
+      document.getElementById('stat-rented').textContent = activeRents.length;
+      document.getElementById('stat-vouchers').textContent = state.vouchers.length;
+      const myBoostOrders = Array.isArray(state.boostOrders) ? state.boostOrders : [];
+      document.getElementById('stat-boosts').textContent = myBoostOrders.length;
+      if (document.getElementById('profile-boost-orders-count')) {
+        document.getElementById('profile-boost-orders-count').textContent = myBoostOrders.length;
+      }
+
+      const boostOrdersBox = document.getElementById('boost-orders-list');
+      if (boostOrdersBox) {
+        if (myBoostOrders.length === 0) {
+          boostOrdersBox.innerHTML = `<div class="col-span-full bg-slate-900/70 border border-slate-800 rounded-xl p-4 text-xs text-slate-400">Bạn chưa có đơn cày thuê nào.</div>`;
+        } else {
+          boostOrdersBox.innerHTML = myBoostOrders.map(o => {
             const isDone = o.status === 'Đã hoàn thành đơn';
             return `
-              <div class="bg-slate-900 border ${isDone ? 'border-emerald-500/40' : 'border-rose-500/30'} rounded-xl p-3.5 space-y-2 text-xs">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono text-[11px] text-slate-400">${escapeHtml(o.id)} • ${escapeHtml(o.game)}</span>
-                  <div class="flex items-center gap-1.5">
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${isDone ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${escapeHtml(o.status)}</span>
-                    <button type="button" onclick="deleteBoostOrder('${escapeHtml(o.id)}')" class="bg-rose-600/25 hover:bg-rose-600 border border-rose-500/40 text-rose-300 hover:text-white px-2 py-0.5 rounded-lg text-[10px] font-bold transition">Xóa đơn</button>
+              <div class="bg-slate-900/95 border ${isDone ? 'border-emerald-500/40' : 'border-rose-500/35'} rounded-xl p-3.5 text-xs space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="font-mono font-bold text-rose-300">${escapeHtml(o.id)}</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${isDone ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${escapeHtml(o.status || 'Chờ duyệt')}</span>
+                    </div>
+                    <div class="font-extrabold text-white mt-0.5">[${escapeHtml(o.game)}] ${escapeHtml(o.serviceTitle)}</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="font-mono font-black text-cyan-300">${fmtMoney(o.price || 0)}</span>
+                    <button type="button" onclick="deleteBoostOrder('${escapeHtml(o.id)}')" title="Xóa đơn này" class="text-[11px] bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white px-2 py-0.5 rounded-lg font-bold transition">✕</button>
                   </div>
                 </div>
-                <div class="font-bold text-sm text-white">${escapeHtml(o.serviceTitle)} • <span class="font-mono text-rose-400">${fmtMoney(o.price || 0)}</span></div>
-                <div class="text-[11px] text-amber-300">Thời gian duyệt dự kiến: <strong>${escapeHtml(o.adminReviewWindow || '5 - 15 phút')}</strong></div>
-                <div class="bg-slate-950 border border-slate-800 rounded-lg p-2 font-mono text-[11px] space-y-0.5 text-slate-300">
-                  <div>TK: <strong class="text-white">${escapeHtml(o.gameUser)}</strong> • MK: <strong class="text-cyan-300">${escapeHtml(o.gamePass)}</strong></div>
-                  <div>Mã dự phòng: <strong class="text-amber-300">${escapeHtml(o.otpCode || 'Không có')}</strong></div>
+                <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 font-mono text-[11px] space-y-1 text-slate-300">
+                  <div>TK game: <strong class="text-white">${escapeHtml(o.gameUser)}</strong> • MK: <strong class="text-cyan-300">${escapeHtml(o.gamePass)}</strong></div>
+                  <div>Mã dự phòng: <strong class="text-amber-300">${escapeHtml(o.otpCode || '-')}</strong></div>
+                  <div>Thời gian duyệt dự kiến: <strong class="text-emerald-300">${escapeHtml(o.adminReviewWindow || '5 - 15 phút')}</strong></div>
+                  ${isDone && o.completedAt ? `<div class="text-emerald-300">Hoàn thành lúc: <strong>${escapeHtml(o.completedAt)}</strong></div>` : ''}
                 </div>
-                ${isDone ? `<div class="text-[11px] font-bold text-emerald-400">✓ Đã hoàn thành đơn (${escapeHtml(o.completedAt || 'Xong')})</div>` : `<div class="text-[11px] font-semibold text-amber-300">⏳ Chờ Admin xác nhận hoàn thành</div>`}
               </div>
             `;
           }).join('');
+        }
       }
 
-      const activeRentals = state.inventory.filter(i => i.kind === 'RENT' && i.expiresAt > Date.now());
-      document.getElementById('owned-count').textContent = state.inventory.length;
-      document.getElementById('rent-tab-count').textContent = activeRentals.length;
-      document.getElementById('stat-bought').textContent = state.inventory.filter(i => i.kind !== 'RENT').length;
-      document.getElementById('stat-rented').textContent = activeRentals.length;
-      document.getElementById('stat-vouchers').textContent = state.vouchers.length;
-      document.getElementById('stat-boosts').textContent = boostOrders.length;
-
-      const invEl = document.getElementById('inventory-list');
-      invEl.innerHTML = state.inventory.length === 0
-        ? `<div class="col-span-full text-center py-6 text-xs text-slate-500">Chưa có tài khoản nào trong kho.</div>`
+      const invBox = document.getElementById('inventory-list');
+      invBox.innerHTML = state.inventory.length === 0
+        ? `<div class="col-span-full text-xs text-slate-400 py-4">Kho tài khoản trống.</div>`
         : state.inventory.map(item => {
-          const isRent = item.kind === 'RENT';
-          const expired = isRent && item.expiresAt <= Date.now();
-          return `
-            <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[10px] font-black px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300">${escapeHtml(item.kind)} • ${escapeHtml(item.game)}</span>
-                ${isRent && !expired ? `<span class="font-mono text-xs text-amber-400 font-bold rental-countdown" data-exp="${item.expiresAt}">--:--:--</span>` : ''}
-              </div>
-              <div class="font-bold text-xs sm:text-sm text-white">${escapeHtml(item.title)}</div>
-              ${expired ? `<div class="text-xs text-rose-400">Đã hết thời gian thuê.</div>` : `
-                <div class="bg-slate-950 border border-slate-800 p-2.5 rounded-lg space-y-1.5 text-xs font-mono">
-                  <div class="flex justify-between"><span>TK: <strong class="text-white">${escapeHtml(item.user)}</strong></span><button onclick="copyText('${escapeHtml(item.user)}')" class="text-[10px] bg-slate-800 px-2 py-0.5 rounded text-cyan-400">Copy</button></div>
-                  <div class="flex justify-between"><span>MK: <strong class="text-emerald-400">${escapeHtml(item.pass)}</strong></span><button onclick="copyText('${escapeHtml(item.pass)}')" class="text-[10px] bg-slate-800 px-2 py-0.5 rounded text-cyan-400">Copy</button></div>
-                  ${item.cookie ? `<div class="flex justify-between pt-1 border-t border-slate-800"><span class="truncate max-w-[170px] text-purple-300">${escapeHtml(item.cookie)}</span><button onclick="copyText('${escapeHtml(item.cookie)}')" class="text-[10px] bg-purple-600/30 text-purple-300 px-2 py-0.5 rounded">Cookie</button></div>` : ''}
+            const isRent = item.kind === 'RENT', leftMs = isRent ? item.expiresAt - Date.now() : 0, expired = isRent && leftMs <= 0;
+            return `
+              <div class="bg-slate-900/90 border ${isRent ? 'border-purple-500/40' : 'border-slate-800'} rounded-2xl p-3.5 space-y-2.5 text-xs">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="text-[10px] font-black px-2 py-0.5 rounded ${isRent ? 'bg-purple-500/20 text-purple-300' : (item.kind === 'FREE' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-cyan-500/20 text-cyan-300')}">${isRent ? 'ĐANG THUÊ' : (item.kind === 'FREE' ? 'FREE ACC' : 'ĐÃ MUA')}</span>
+                    <h4 class="font-extrabold text-sm text-white mt-1">${escapeHtml(item.title)}</h4>
+                  </div>
+                  ${isRent ? `<span class="font-mono font-bold px-2 py-1 rounded-lg ${expired ? 'bg-rose-500/20 text-rose-400' : 'bg-cyan-500/15 text-cyan-300'}">${expired ? 'HẾT GIỜ' : formatDuration(leftMs)}</span>` : ''}
                 </div>
-              `}
-              ${isRent ? `<button onclick="extendRental('${item.uid}')" class="w-full bg-purple-600/20 hover:bg-purple-600 border border-purple-500/40 text-purple-200 hover:text-white py-1.5 rounded-lg text-xs font-bold transition">+ Gia Hạn 1h (${fmtMoney(item.ratePerHour || 8000)})</button>` : ''}
-            </div>
-          `;
-        }).join('');
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5 font-mono text-[11px] space-y-1">
+                  <div class="flex justify-between items-center"><span class="text-slate-400">TK: <strong class="text-white">${escapeHtml(item.user)}</strong></span><button onclick="copyText('${escapeHtml(item.user)}')" class="text-cyan-400 hover:underline">Copy</button></div>
+                  <div class="flex justify-between items-center"><span class="text-slate-400">MK: <strong class="text-cyan-300">${escapeHtml(item.pass)}</strong></span><button onclick="copyText('${escapeHtml(item.pass)}')" class="text-cyan-400 hover:underline">Copy</button></div>
+                  ${item.cookie ? `<div class="text-amber-300 truncate">Cookie: ${escapeHtml(item.cookie)}</div>` : ''}
+                </div>
+                ${isRent ? `<button onclick="extendRental('${item.uid}')" class="w-full bg-purple-600/25 hover:bg-purple-600 border border-purple-500/40 text-purple-200 hover:text-white font-bold py-1.5 rounded-xl text-[11px] transition">Gia hạn thêm +1 giờ (${fmtMoney(item.ratePerHour || 8000)})</button>` : ''}
+              </div>
+            `;
+          }).join('');
 
-      document.getElementById('voucher-list').innerHTML = state.vouchers.length === 0
-        ? `<div class="col-span-2 text-xs text-slate-500 py-3">Chưa có voucher.</div>`
-        : state.vouchers.map(v => `<div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-2.5"><div class="text-xs font-black text-amber-300">${escapeHtml(v.label)}</div><div class="text-[10px] font-mono text-slate-400">${escapeHtml(v.id)}</div></div>`).join('');
-
-      document.getElementById('history-list').innerHTML = state.history.length === 0
-        ? `<div class="text-xs text-slate-500 py-3">Lịch sử của bạn đang trống.</div>`
+      const histBox = document.getElementById('history-list');
+      histBox.innerHTML = state.history.length === 0
+        ? `<div class="text-xs text-slate-400">Chưa có lịch sử.</div>`
         : state.history.map(h => `
-          <div class="flex items-center justify-between gap-2 bg-slate-900/80 border border-slate-800/80 px-3 py-2 rounded-xl text-xs">
-            <div><div class="text-slate-200 font-medium">${escapeHtml(h.text)}</div><div class="text-[10px] text-slate-500">${escapeHtml(h.time)}</div></div>
-            <span class="font-mono font-bold shrink-0 ${h.positive ? 'text-emerald-400' : 'text-rose-400'}">${escapeHtml(h.amount)}</span>
-          </div>
-        `).join('');
+            <div class="flex items-center justify-between gap-2 bg-slate-900/70 border border-slate-800/80 px-3 py-2 rounded-xl text-xs">
+              <div><div class="font-semibold text-white">${escapeHtml(h.text)}</div><div class="text-[10px] text-slate-500">${escapeHtml(h.time)}</div></div>
+              <span class="font-mono font-bold shrink-0 ${h.positive ? 'text-emerald-400' : 'text-rose-400'}">${escapeHtml(h.amount)}</span>
+            </div>
+          `).join('');
+
+      const vcBox = document.getElementById('voucher-list');
+      vcBox.innerHTML = state.vouchers.length === 0
+        ? `<div class="col-span-full text-xs text-slate-400">Chưa có voucher nào.</div>`
+        : state.vouchers.map(v => `<div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-2.5 text-xs"><div class="font-black text-amber-300">${escapeHtml(v.label)}</div><div class="text-[10px] font-mono text-slate-400 mt-0.5">Mã: ${escapeHtml(v.id)}</div></div>`).join('');
+
+      updateRentalTimers();
+      renderUserInboxNotices();
+      renderUserSupportMessages();
+      renderAdminSupportPanel();
+    }
+
+    function formatDuration(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const h = Math.floor(totalSec / 3600), m = Math.floor((totalSec % 3600) / 60), s = totalSec % 60;
+      return [h, m, s].map(v => String(v).padStart(2, '0')).join(':');
+    }
+
+    function updateRentalTimers() {
+      const bar = document.getElementById('active-rental-bar');
+      const active = state.inventory.filter(i => i.kind === 'RENT' && i.expiresAt > Date.now()).sort((a, b) => a.expiresAt - b.expiresAt);
+      if (active.length > 0) {
+        bar.classList.remove('hidden');
+        document.getElementById('live-rental-name').textContent = active[0].title;
+        document.getElementById('live-rental-timer').textContent = formatDuration(active[0].expiresAt - Date.now());
+      } else bar.classList.add('hidden');
     }
 
     setInterval(() => {
+      updateRentalTimers();
       renderAnnouncementBanner();
-      const now = Date.now();
-      const activeRentals = state.inventory.filter(i => i.kind === 'RENT' && i.expiresAt > now);
-      const bar = document.getElementById('active-rental-bar');
-      if (activeRentals.length > 0) {
-        bar.classList.remove('hidden');
-        const first = activeRentals[0];
-        document.getElementById('live-rental-name').textContent = first.title;
-        const diff = Math.max(0, Math.floor((first.expiresAt - now) / 1000));
-        document.getElementById('live-rental-timer').textContent = `${String(Math.floor(diff / 3600)).padStart(2, '0')}:${String(Math.floor((diff % 3600) / 60)).padStart(2, '0')}:${String(diff % 60).padStart(2, '0')}`;
-      } else bar.classList.add('hidden');
-
-      document.querySelectorAll('.rental-countdown').forEach(el => {
-        const diff = Math.max(0, Math.floor((Number(el.dataset.exp) - now) / 1000));
-        el.textContent = `${String(Math.floor(diff / 3600)).padStart(2, '0')}:${String(Math.floor((diff % 3600) / 60)).padStart(2, '0')}:${String(diff % 60).padStart(2, '0')}`;
-      });
     }, 1000);
 
-    document.getElementById('admin-slash-input')?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') { e.preventDefault(); handleAdminSlashCommand(); }
-    });
+    setInterval(() => {
+      if (currentUser) loadSupportMessages();
+    }, 15000);
 
-    (async () => {
-      renderBuyGrid();
-      renderRentGrid();
-      renderBoostGrid();
-      renderAdminPanel();
-      drawWheel();
-      updateBankContentBox();
-      loadHallLeaderboard();
-      updateUI();
+    document.addEventListener('DOMContentLoaded', async () => {
       lucide.createIcons();
-
-      await checkMaintenanceStatus(false);
+      selectBankAmount(50000, document.querySelectorAll('.bank-amt-btn')[1]);
+      drawWheel();
+      updateUI();
       await loadAdminAndCatalogFromSupabase();
 
       const { data: { session } } = await sb.auth.getSession();
       if (session?.user) await syncProfileFromSupabase(session.user);
 
       sb.auth.onAuthStateChange((_event, sess) => {
-        if (!isSyncingCloud) syncProfileFromSupabase(sess?.user || null);
+        setTimeout(() => { syncProfileFromSupabase(sess?.user || null); }, 0);
       });
 
       sb.channel('realtime-shop-sync')
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'site_settings' }, () => {
-          checkMaintenanceStatus(false);
-        })
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'game_accounts' }, () => {
-          loadAdminAndCatalogFromSupabase();
-        })
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'boost_accounts' }, () => {
-          loadPublicBoostServices();
-        })
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'boost_orders' }, () => {
-          loadBoostOrdersFromDb();
-        })
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'profiles' }, (payload) => {
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'game_accounts' }, () => loadAdminAndCatalogFromSupabase())
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'boost_accounts' }, () => loadPublicBoostServices())
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'admin_free_codes' }, () => loadAdminAndCatalogFromSupabase())
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'boost_orders' }, () => loadBoostOrdersFromDb())
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'support_messages' }, () => loadSupportMessages())
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'site_settings' }, () => checkMaintenanceStatus(false))
+        .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'profiles' }, async (payload) => {
           if (currentUser && payload.new?.id === currentUser.id && !isSyncingCloud) {
-            syncProfileFromSupabase(currentUser);
-          } else {
-            loadGlobalAnnouncementFromSupabase();
-            if (isAdminLoggedIn()) loadAdminCashflowData();
+            await syncProfileFromSupabase(currentUser);
+          } else if (isAdminLoggedIn()) {
+            loadAdminCashflowData();
           }
         })
         .subscribe();
-    })();
+    });
   </script>
 </body>
 </html>
