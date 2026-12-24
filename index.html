@@ -31,54 +31,58 @@
   </script>
   <style>
     body { background-color: #090D16; color: #F8FAFC; overflow-x: hidden; }
-    .glass { background: rgba(17, 24, 39, 0.9); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .glass { background: rgba(17, 24, 39, 0.92); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
     .nav-btn.active { background: linear-gradient(135deg, #e11d48, #9333ea); color: #fff; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col pb-12">
 
-  <!-- HEADER -->
+  <!-- HEADER ĐÃ TỐI ƯU CHO CẢ ĐIỆN THOẠI VÀ MÁY TÍNH -->
   <header class="sticky top-0 z-40 glass border-b border-slate-800">
-    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2 cursor-pointer" onclick="switchTab('boost')">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-rose-500 to-purple-600 flex items-center justify-center shadow-lg">
-          <i data-lucide="swords" class="w-5 h-5 text-white"></i>
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 space-y-2">
+      <!-- Hàng trên: Logo + Số dư + Tài khoản -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 cursor-pointer min-w-0" onclick="switchTab('boost')">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-rose-500 to-purple-600 flex items-center justify-center shadow-lg shrink-0">
+            <i data-lucide="swords" class="w-5 h-5 text-white"></i>
+          </div>
+          <div class="min-w-0">
+            <span class="font-black text-sm sm:text-base text-white block leading-tight whitespace-nowrap">MINH CÀY THUÊ</span>
+            <span class="text-[10px] text-rose-300 font-semibold block whitespace-nowrap">Chuyên Cày Thuê Game</span>
+          </div>
         </div>
-        <div>
-          <span class="font-black text-sm sm:text-base text-white block leading-none">MINH CÀY THUÊ</span>
-          <span class="text-[10px] text-rose-300 font-semibold">Chuyên Cày Thuê Game</span>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button type="button" onclick="switchTab('topup')" class="bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 px-2.5 py-1.5 rounded-xl text-left transition whitespace-nowrap">
+            <div class="text-[9px] text-slate-400 leading-none">Số dư</div>
+            <div id="hdr-balance" class="font-mono font-bold text-xs sm:text-sm text-cyan-400 leading-tight mt-0.5">0đ</div>
+          </button>
+          <button type="button" onclick="switchTab('account')" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 px-2.5 py-2 rounded-xl text-xs font-bold text-white transition max-w-[115px] sm:max-w-[160px] truncate">
+            <span id="hdr-user">Tài khoản</span>
+          </button>
         </div>
       </div>
 
-      <nav class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
-        <button onclick="switchTab('boost')" data-tab="boost" class="nav-btn active px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-200 transition">Cày thuê</button>
-        <button onclick="switchTab('topup')" data-tab="topup" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-cyan-300 transition">Nạp tiền</button>
-        <button onclick="switchTab('orders')" data-tab="orders" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-amber-300 transition">Đơn của tôi (<span id="hdr-order-count">0</span>)</button>
-        <button id="hdr-admin-btn" onclick="switchTab('admin')" data-tab="admin" class="hidden nav-btn px-2.5 py-1.5 rounded-lg text-xs font-black text-amber-300 bg-amber-500/15 border border-amber-500/40 transition">Admin</button>
+      <!-- Hàng dưới: Thanh chuyển tab thoáng, không bị bẻ chữ dọc -->
+      <nav class="flex items-center gap-1.5 bg-slate-950/90 p-1 rounded-xl border border-slate-800 overflow-x-auto">
+        <button type="button" onclick="switchTab('boost')" data-tab="boost" class="nav-btn active flex-1 min-w-[78px] px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-200 transition whitespace-nowrap text-center">Cày thuê</button>
+        <button type="button" onclick="switchTab('topup')" data-tab="topup" class="nav-btn flex-1 min-w-[78px] px-2.5 py-1.5 rounded-lg text-xs font-bold text-cyan-300 transition whitespace-nowrap text-center">Nạp tiền</button>
+        <button type="button" onclick="switchTab('orders')" data-tab="orders" class="nav-btn flex-1 min-w-[104px] px-2.5 py-1.5 rounded-lg text-xs font-bold text-amber-300 transition whitespace-nowrap text-center">Đơn của tôi (<span id="hdr-order-count">0</span>)</button>
+        <button type="button" id="hdr-admin-btn" onclick="switchTab('admin')" data-tab="admin" class="hidden nav-btn min-w-[72px] px-2.5 py-1.5 rounded-lg text-xs font-black text-amber-300 bg-amber-500/15 border border-amber-500/40 transition whitespace-nowrap text-center">Admin</button>
       </nav>
-
-      <div class="flex items-center gap-2">
-        <button onclick="switchTab('topup')" class="bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 px-2.5 py-1.5 rounded-xl text-left transition">
-          <div class="text-[9px] text-slate-400 leading-none">Số dư</div>
-          <div id="hdr-balance" class="font-mono font-bold text-xs sm:text-sm text-cyan-400">0đ</div>
-        </button>
-        <button onclick="switchTab('account')" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 px-2.5 py-1.5 rounded-xl text-xs font-bold text-white transition">
-          <span id="hdr-user">Tài khoản</span>
-        </button>
-      </div>
     </div>
   </header>
 
-  <main class="max-w-6xl w-full mx-auto px-3 sm:px-5 pt-5 flex-1 space-y-5">
+  <main class="max-w-6xl w-full mx-auto px-3 sm:px-5 pt-4 sm:pt-5 flex-1 space-y-5">
 
     <!-- 1. DANH SÁCH GÓI CÀY THUÊ -->
     <section id="tab-boost" class="page-tab space-y-4">
-      <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
+      <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 flex items-center justify-between gap-3">
         <div>
-          <h1 class="text-lg sm:text-xl font-black text-white">Gói Cày Thuê Đang Mở</h1>
-          <p class="text-xs text-slate-400">Chọn gói cày thuê, nhập tài khoản/mật khẩu và mã dự phòng để đặt đơn.</p>
+          <h1 class="text-base sm:text-xl font-black text-white">Gói Cày Thuê Đang Mở</h1>
+          <p class="text-xs text-slate-400 mt-0.5">Chọn gói cày thuê, nhập tài khoản/mật khẩu và mã dự phòng để đặt đơn.</p>
         </div>
-        <span class="text-xs font-mono font-bold bg-rose-500/15 border border-rose-500/40 text-rose-300 px-3 py-1 rounded-full">
+        <span class="text-xs font-mono font-bold bg-rose-500/15 border border-rose-500/40 text-rose-300 px-3 py-1 rounded-full shrink-0 whitespace-nowrap">
           <span id="boost-pkg-count">0</span> gói
         </span>
       </div>
@@ -199,12 +203,11 @@
     <!-- 5. ADMIN CÀY THUÊ -->
     <section id="tab-admin" class="page-tab hidden space-y-4">
       <div class="bg-cardbg border border-amber-500/40 rounded-2xl p-4 sm:p-5 space-y-5">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
           <h2 class="text-lg font-black text-amber-300">Quản Trị Cày Thuê (Admin)</h2>
           <span class="text-xs font-mono text-slate-400">hc3321515@gmail.com</span>
         </div>
 
-        <!-- Cộng tiền theo Gmail -->
         <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
           <div class="text-xs font-extrabold text-emerald-300">Cộng Tiền Nhanh Theo Gmail</div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -214,11 +217,10 @@
           </div>
         </div>
 
-        <!-- Thêm gói cày thuê -->
         <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
           <div class="text-xs font-extrabold text-rose-300">Thêm Gói Cày Thuê</div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <input id="adm-b-game" type="text" placeholder="Game (VD: Blox Fruits)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+            <input id="adm-b-game" type="text" placeholder="Game (VD: Roblox)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
             <input id="adm-b-title" type="text" placeholder="Tên gói cày thuê" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
             <input id="adm-b-price" type="number" placeholder="Giá (VNĐ)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
           </div>
@@ -230,7 +232,6 @@
           <div id="adm-pkg-list" class="space-y-1.5 pt-2"></div>
         </div>
 
-        <!-- Danh sách đơn cày thuê -->
         <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-extrabold text-cyan-300">Đơn Cày Thuê Khách Đặt</span>
@@ -448,7 +449,7 @@
           </div>
           <div class="pt-2 border-t border-slate-800 flex items-center justify-between gap-2">
             <span class="font-mono font-black text-base text-rose-400">${fmtMoney(p.price)}</span>
-            <button type="button" onclick="openBoostModal('${p.id}')" class="bg-rose-600 hover:bg-rose-500 text-white font-black px-3.5 py-2 rounded-xl text-xs">Đặt ngay</button>
+            <button type="button" onclick="openBoostModal('${p.id}')" class="bg-rose-600 hover:bg-rose-500 text-white font-black px-3.5 py-2 rounded-xl text-xs whitespace-nowrap">Đặt ngay</button>
           </div>
         </div>
       `).join('');
