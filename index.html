@@ -37,212 +37,256 @@
 </head>
 <body class="min-h-screen flex flex-col pb-12">
 
-  <!-- HEADER ĐÃ TỐI ƯU CHO CẢ ĐIỆN THOẠI VÀ MÁY TÍNH -->
-  <header class="sticky top-0 z-40 glass border-b border-slate-800">
-    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 space-y-2">
-      <!-- Hàng trên: Logo + Số dư + Tài khoản -->
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2 cursor-pointer min-w-0" onclick="switchTab('boost')">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-rose-500 to-purple-600 flex items-center justify-center shadow-lg shrink-0">
-            <i data-lucide="swords" class="w-5 h-5 text-white"></i>
-          </div>
-          <div class="min-w-0">
-            <span class="font-black text-sm sm:text-base text-white block leading-tight whitespace-nowrap">MINH CÀY THUÊ</span>
-            <span class="text-[10px] text-rose-300 font-semibold block whitespace-nowrap">Chuyên Cày Thuê Game</span>
-          </div>
+  <!-- MÀN HÌNH BẮT BUỘC ĐĂNG NHẬP KHI CHƯA VÀO TÀI KHOẢN -->
+  <div id="auth-gate" class="fixed inset-0 z-50 bg-darkbg flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-cardbg border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center gap-3 pb-3 border-b border-slate-800">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-rose-500 to-purple-600 flex items-center justify-center shrink-0">
+          <i data-lucide="swords" class="w-5 h-5 text-white"></i>
         </div>
-
-        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <button type="button" onclick="switchTab('topup')" class="bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 px-2.5 py-1.5 rounded-xl text-left transition whitespace-nowrap">
-            <div class="text-[9px] text-slate-400 leading-none">Số dư</div>
-            <div id="hdr-balance" class="font-mono font-bold text-xs sm:text-sm text-cyan-400 leading-tight mt-0.5">0đ</div>
-          </button>
-          <button type="button" onclick="switchTab('account')" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 px-2.5 py-2 rounded-xl text-xs font-bold text-white transition max-w-[115px] sm:max-w-[160px] truncate">
-            <span id="hdr-user">Tài khoản</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Hàng dưới: Thanh chuyển tab thoáng, không bị bẻ chữ dọc -->
-      <nav class="flex items-center gap-1.5 bg-slate-950/90 p-1 rounded-xl border border-slate-800 overflow-x-auto">
-        <button type="button" onclick="switchTab('boost')" data-tab="boost" class="nav-btn active flex-1 min-w-[78px] px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-200 transition whitespace-nowrap text-center">Cày thuê</button>
-        <button type="button" onclick="switchTab('topup')" data-tab="topup" class="nav-btn flex-1 min-w-[78px] px-2.5 py-1.5 rounded-lg text-xs font-bold text-cyan-300 transition whitespace-nowrap text-center">Nạp tiền</button>
-        <button type="button" onclick="switchTab('orders')" data-tab="orders" class="nav-btn flex-1 min-w-[104px] px-2.5 py-1.5 rounded-lg text-xs font-bold text-amber-300 transition whitespace-nowrap text-center">Đơn của tôi (<span id="hdr-order-count">0</span>)</button>
-        <button type="button" id="hdr-admin-btn" onclick="switchTab('admin')" data-tab="admin" class="hidden nav-btn min-w-[72px] px-2.5 py-1.5 rounded-lg text-xs font-black text-amber-300 bg-amber-500/15 border border-amber-500/40 transition whitespace-nowrap text-center">Admin</button>
-      </nav>
-    </div>
-  </header>
-
-  <main class="max-w-6xl w-full mx-auto px-3 sm:px-5 pt-4 sm:pt-5 flex-1 space-y-5">
-
-    <!-- 1. DANH SÁCH GÓI CÀY THUÊ -->
-    <section id="tab-boost" class="page-tab space-y-4">
-      <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 flex items-center justify-between gap-3">
         <div>
-          <h1 class="text-base sm:text-xl font-black text-white">Gói Cày Thuê Đang Mở</h1>
-          <p class="text-xs text-slate-400 mt-0.5">Chọn gói cày thuê, nhập tài khoản/mật khẩu và mã dự phòng để đặt đơn.</p>
+          <h1 class="font-black text-base sm:text-lg text-white leading-tight">MINH CÀY THUÊ</h1>
+          <p class="text-xs text-slate-400">Đăng nhập tài khoản để sử dụng dịch vụ</p>
         </div>
-        <span class="text-xs font-mono font-bold bg-rose-500/15 border border-rose-500/40 text-rose-300 px-3 py-1 rounded-full shrink-0 whitespace-nowrap">
-          <span id="boost-pkg-count">0</span> gói
-        </span>
       </div>
-      <div id="boost-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
-    </section>
 
-    <!-- 2. NẠP TIỀN -->
-    <section id="tab-topup" class="page-tab hidden space-y-4">
-      <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-lg font-black text-white">Nạp Tiền Cày Thuê</h2>
-            <p class="text-xs text-slate-400">Chuyển khoản VCB nhận đủ 100% hoặc nạp card TSR/NapPay.</p>
-          </div>
-          <a href="https://discord.gg/YmrYuvKDj" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-cyan-300 hover:underline">Hỗ trợ: discord.gg/YmrYuvKDj</a>
+      <div class="grid grid-cols-2 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
+        <button type="button" id="gate-tab-login" onclick="setGateMode('login')" class="py-2 rounded-lg text-xs font-black bg-cyan-500 text-slate-950 transition">Đăng Nhập</button>
+        <button type="button" id="gate-tab-register" onclick="setGateMode('register')" class="py-2 rounded-lg text-xs font-black text-slate-400 hover:text-white transition">Đăng Ký</button>
+      </div>
+
+      <!-- Form Đăng nhập -->
+      <div id="gate-login-form" class="space-y-3">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Email</label>
+          <input id="gate-login-email" type="email" placeholder="Nhập email của bạn" class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white outline-none">
         </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" id="m-bank-btn" onclick="setTopupMethod('bank')" class="p-3 rounded-xl border-2 border-cyan-500 bg-cyan-500/15 text-left text-xs font-black text-cyan-300">
-            Ngân Hàng / QR (VCB)
-          </button>
-          <button type="button" id="m-card-btn" onclick="setTopupMethod('card')" class="p-3 rounded-xl border border-slate-700 bg-slate-900 text-left text-xs font-black text-white">
-            Nạp Card (TSR / NapPay)
-          </button>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Mật khẩu</label>
+          <input id="gate-login-pass" type="password" placeholder="Nhập mật khẩu" class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white outline-none">
         </div>
+        <button type="button" onclick="doLogin()" class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black py-2.5 rounded-xl text-xs sm:text-sm transition">
+          Đăng Nhập
+        </button>
+      </div>
 
-        <div id="panel-bank" class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3.5">
-          <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
-            <button type="button" onclick="pickBankAmt(20000, this)" class="amt-btn bg-slate-900 border border-slate-700 py-2 rounded-xl font-mono text-xs font-bold text-white">20.000đ</button>
-            <button type="button" onclick="pickBankAmt(50000, this)" class="amt-btn bg-cyan-500/15 border-2 border-cyan-500 py-2 rounded-xl font-mono text-xs font-black text-cyan-300">50.000đ</button>
-            <button type="button" onclick="pickBankAmt(100000, this)" class="amt-btn bg-slate-900 border border-slate-700 py-2 rounded-xl font-mono text-xs font-bold text-white">100.000đ</button>
-            <button type="button" onclick="pickBankAmt(200000, this)" class="amt-btn bg-slate-900 border border-slate-700 py-2 rounded-xl font-mono text-xs font-bold text-white">200.000đ</button>
-            <button type="button" onclick="pickBankAmt(500000, this)" class="amt-btn bg-slate-900 border border-slate-700 py-2 rounded-xl font-mono text-xs font-bold text-white">500.000đ</button>
-            <button type="button" onclick="pickBankAmt(1000000, this)" class="amt-btn bg-slate-900 border border-slate-700 py-2 rounded-xl font-mono text-xs font-bold text-white">1.000.000đ</button>
-          </div>
+      <!-- Form Đăng ký -->
+      <div id="gate-register-form" class="hidden space-y-3">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Email đăng ký</label>
+          <input id="gate-reg-email" type="email" placeholder="Nhập email mới" class="w-full bg-slate-950 border border-slate-700 focus:border-purple-400 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white outline-none">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Mật khẩu (tối thiểu 6 ký tự)</label>
+          <input id="gate-reg-pass" type="password" placeholder="Tạo mật khẩu" class="w-full bg-slate-950 border border-slate-700 focus:border-purple-400 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white outline-none">
+        </div>
+        <button type="button" onclick="doRegister()" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-black py-2.5 rounded-xl text-xs sm:text-sm transition">
+          Tạo Tài Khoản
+        </button>
+      </div>
+    </div>
+  </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div>
-              <label class="text-slate-400 block mb-1">Gmail tài khoản:</label>
-              <input id="bank-gmail" type="email" oninput="refreshBankNote()" placeholder="tenban@gmail.com" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none">
+  <!-- NỘI DUNG CHÍNH (CHỈ HIỆN SAU KHI ĐÃ ĐĂNG NHẬP) -->
+  <div id="app-shell" class="hidden min-h-screen flex flex-col">
+    <header class="sticky top-0 z-40 glass border-b border-slate-800">
+      <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 cursor-pointer min-w-0" onclick="switchTab('boost')">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-rose-500 to-purple-600 flex items-center justify-center shadow-lg shrink-0">
+              <i data-lucide="swords" class="w-5 h-5 text-white"></i>
             </div>
+            <div class="min-w-0">
+              <span class="font-black text-sm sm:text-base text-white block leading-tight whitespace-nowrap">MINH CÀY THUÊ</span>
+              <span class="text-[10px] text-rose-300 font-semibold block whitespace-nowrap">Chuyên Cày Thuê Game</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button type="button" onclick="switchTab('topup')" class="bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 px-2.5 py-1.5 rounded-xl text-left transition whitespace-nowrap">
+              <div class="text-[9px] text-slate-400 leading-none">Số dư</div>
+              <div id="hdr-balance" class="font-mono font-bold text-xs sm:text-sm text-cyan-400 leading-tight mt-0.5">0đ</div>
+            </button>
+            <button type="button" onclick="switchTab('account')" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 px-2.5 py-2 rounded-xl text-xs font-bold text-white transition max-w-[120px] sm:max-w-[170px] truncate">
+              <span id="hdr-user">Tài khoản</span>
+            </button>
+          </div>
+        </div>
+
+        <nav class="flex items-center gap-1.5 bg-slate-950/90 p-1 rounded-xl border border-slate-800 overflow-x-auto">
+          <button type="button" onclick="switchTab('boost')" data-tab="boost" class="nav-btn active flex-1 min-w-[78px] px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-200 transition whitespace-nowrap text-center">Cày thuê</button>
+          <button type="button" onclick="switchTab('topup')" data-tab="topup" class="nav-btn flex-1 min-w-[78px] px-2.5 py-1.5 rounded-lg text-xs font-bold text-cyan-300 transition whitespace-nowrap text-center">Nạp tiền</button>
+          <button type="button" onclick="switchTab('orders')" data-tab="orders" class="nav-btn flex-1 min-w-[104px] px-2.5 py-1.5 rounded-lg text-xs font-bold text-amber-300 transition whitespace-nowrap text-center">Đơn của tôi (<span id="hdr-order-count">0</span>)</button>
+          <button type="button" id="hdr-admin-btn" onclick="switchTab('admin')" data-tab="admin" class="hidden nav-btn min-w-[72px] px-2.5 py-1.5 rounded-lg text-xs font-black text-amber-300 bg-amber-500/15 border border-amber-500/40 transition whitespace-nowrap text-center">Admin</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="max-w-6xl w-full mx-auto px-3 sm:px-5 pt-4 sm:pt-5 flex-1 space-y-5">
+
+      <!-- 1. DANH SÁCH GÓI CÀY THUÊ -->
+      <section id="tab-boost" class="page-tab space-y-4">
+        <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 flex items-center justify-between gap-3">
+          <div>
+            <h1 class="text-base sm:text-xl font-black text-white">Gói Cày Thuê Đang Mở</h1>
+            <p class="text-xs text-slate-400 mt-0.5">Chọn gói cày thuê, nhập tài khoản/mật khẩu và mã dự phòng để đặt đơn.</p>
+          </div>
+          <span class="text-xs font-mono font-bold bg-rose-500/15 border border-rose-500/40 text-rose-300 px-3 py-1 rounded-full shrink-0 whitespace-nowrap">
+            <span id="boost-pkg-count">0</span> gói
+          </span>
+        </div>
+        <div id="boost-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </section>
+
+      <!-- 2. NẠP TIỀN -->
+      <section id="tab-topup" class="page-tab hidden space-y-4">
+        <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <label class="text-slate-400 block mb-1">Nội dung chuyển khoản:</label>
-              <div class="flex items-center justify-between gap-2 bg-slate-900 border border-amber-500/40 rounded-xl px-3 py-2">
-                <code id="bank-note" class="font-mono font-bold text-amber-300 break-all">gmail@gmail.com Nap50k</code>
-                <button type="button" onclick="copyStr(document.getElementById('bank-note').textContent)" class="text-[11px] bg-slate-800 text-cyan-300 px-2 py-0.5 rounded font-bold shrink-0">Copy</button>
+              <h2 class="text-lg font-black text-white">Nạp Tiền Cày Thuê</h2>
+              <p class="text-xs text-slate-400">Chuyển khoản VCB nhận đủ 100% hoặc nạp card TSR/NapPay.</p>
+            </div>
+            <a href="https://discord.gg/YmrYuvKDj" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-cyan-300 hover:underline">Hỗ trợ: discord.gg/YmrYuvKDj</a>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="m-bank-btn" onclick="setTopupMethod('bank')" class="p-3 rounded-xl border-2 border-cyan-500 bg-cyan-500/15 text-left text-xs font-black text-cyan-300">
+              Ngân Hàng / QR (VCB)
+            </button>
+            <button type="button" id="m-card-btn" onclick="setTopupMethod('card')" class="p-3 rounded-xl border border-slate-700 bg-slate-900 text-left text-xs font-black text-white">
+              Nạp Card (TSR / NapPay)
+            </button>
+          </div>
+
+          <div id="panel-bank" class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3.5">
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+              <button type="button" onclick="pickBankAmt(20000, this)" class="amt-btn bg-slate-900 border border-slate-700 py-2 rounded-xl font-mono text-xs font-bold text-white">20.000đ</button>
+              <button type="button" onclick="pickBankAmt(50000, this)" class="amt-btn bg-cyan-500/15 border-2 border-cyan-500 py-2 rounded-xl font-mono text-xs font-black text-cyan-300">50.000đ</button>
+              <button type="button" onclick="pickBankAmt(100000, this)" class="amt-btn bg-slate-900 border border-slate-700 py-2 rounded-xl font-mono text-xs font-bold text-white">100.000đ</button>
+              <button type="button" onclick="pickBankAmt(200000, this)" class="amt-btn bg-slate-900 border border-slate-700 py-2 rounded-xl font-mono text-xs font-bold text-white">200.000đ</button>
+              <button type="button" onclick="pickBankAmt(500000, this)" class="amt-btn bg-slate-900 border border-slate-700 py-2 rounded-xl font-mono text-xs font-bold text-white">500.000đ</button>
+              <button type="button" onclick="pickBankAmt(1000000, this)" class="amt-btn bg-slate-900 border border-slate-700 py-2 rounded-xl font-mono text-xs font-bold text-white">1.000.000đ</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div>
+                <label class="text-slate-400 block mb-1">Gmail tài khoản:</label>
+                <input id="bank-gmail" type="email" oninput="refreshBankNote()" placeholder="tenban@gmail.com" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none">
+              </div>
+              <div>
+                <label class="text-slate-400 block mb-1">Nội dung chuyển khoản:</label>
+                <div class="flex items-center justify-between gap-2 bg-slate-900 border border-amber-500/40 rounded-xl px-3 py-2">
+                  <code id="bank-note" class="font-mono font-bold text-amber-300 break-all">gmail@gmail.com Nap50k</code>
+                  <button type="button" onclick="copyStr(document.getElementById('bank-note').textContent)" class="text-[11px] bg-slate-800 text-cyan-300 px-2 py-0.5 rounded font-bold shrink-0">Copy</button>
+                </div>
               </div>
             </div>
+
+            <div class="text-xs text-slate-300 bg-slate-900 border border-slate-800 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+              <div>VCB • STK: <strong class="font-mono text-cyan-300">1063953042</strong> • Chủ TK: <strong>TRAN TIEN MINH</strong></div>
+              <div>Số tiền: <strong id="bank-amt-text" class="font-mono text-cyan-400">50.000đ</strong></div>
+            </div>
           </div>
 
-          <div class="text-xs text-slate-300 bg-slate-900 border border-slate-800 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
-            <div>VCB • STK: <strong class="font-mono text-cyan-300">1063953042</strong> • Chủ TK: <strong>TRAN TIEN MINH</strong></div>
-            <div>Số tiền: <strong id="bank-amt-text" class="font-mono text-cyan-400">50.000đ</strong></div>
+          <div id="panel-card" class="hidden bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3 text-xs">
+            <div class="rounded-xl border border-amber-500/40 bg-amber-950/35 p-3 text-amber-200">
+              Nạp card qua TSR / NapPay có chiết khấu nên số tiền nhận được có thể thấp hơn mệnh giá thẻ.
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <select id="card-amt" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono">
+                <option value="20000">20.000đ</option>
+                <option value="50000" selected>50.000đ</option>
+                <option value="100000">100.000đ</option>
+                <option value="200000">200.000đ</option>
+              </select>
+              <select id="card-telco" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold">
+                <option value="Viettel">Viettel</option>
+                <option value="Mobifone">Mobifone</option>
+                <option value="Vinaphone">Vinaphone</option>
+                <option value="Garena">Garena</option>
+                <option value="Zing">Zing</option>
+              </select>
+              <input id="card-serial" type="text" placeholder="Số seri thẻ" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono">
+              <input id="card-pin" type="text" placeholder="Mã thẻ cào" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono">
+            </div>
+            <button type="button" onclick="sendCard()" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-black py-2.5 rounded-xl transition">Gửi Card</button>
           </div>
         </div>
+      </section>
 
-        <div id="panel-card" class="hidden bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3 text-xs">
-          <div class="rounded-xl border border-amber-500/40 bg-amber-950/35 p-3 text-amber-200">
-            Nạp card qua TSR / NapPay có chiết khấu nên số tiền nhận được có thể thấp hơn mệnh giá thẻ.
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <select id="card-amt" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono">
-              <option value="20000">20.000đ</option>
-              <option value="50000" selected>50.000đ</option>
-              <option value="100000">100.000đ</option>
-              <option value="200000">200.000đ</option>
-            </select>
-            <select id="card-telco" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold">
-              <option value="Viettel">Viettel</option>
-              <option value="Mobifone">Mobifone</option>
-              <option value="Vinaphone">Vinaphone</option>
-              <option value="Garena">Garena</option>
-              <option value="Zing">Zing</option>
-            </select>
-            <input id="card-serial" type="text" placeholder="Số seri thẻ" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono">
-            <input id="card-pin" type="text" placeholder="Mã thẻ cào" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono">
-          </div>
-          <button type="button" onclick="sendCard()" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-black py-2.5 rounded-xl transition">Gửi Card</button>
+      <!-- 3. ĐƠN CÀY THUÊ CỦA TÔI -->
+      <section id="tab-orders" class="page-tab hidden space-y-3">
+        <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 flex items-center justify-between">
+          <h2 class="text-lg font-black text-white">Đơn Cày Thuê Của Bạn</h2>
+          <button type="button" onclick="loadMyOrders()" class="text-xs bg-slate-900 border border-slate-700 text-cyan-300 px-3 py-1 rounded-lg font-bold">Làm mới</button>
         </div>
-      </div>
-    </section>
+        <div id="my-orders-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </section>
 
-    <!-- 3. ĐƠN CÀY THUÊ CỦA TÔI -->
-    <section id="tab-orders" class="page-tab hidden space-y-3">
-      <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 flex items-center justify-between">
-        <h2 class="text-lg font-black text-white">Đơn Cày Thuê Của Bạn</h2>
-        <button type="button" onclick="loadMyOrders()" class="text-xs bg-slate-900 border border-slate-700 text-cyan-300 px-3 py-1 rounded-lg font-bold">Làm mới</button>
-      </div>
-      <div id="my-orders-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-    </section>
+      <!-- 4. TÀI KHOẢN -->
+      <section id="tab-account" class="page-tab hidden space-y-4">
+        <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-black text-white" id="acc-title">Tài khoản</h2>
+              <p class="text-xs text-slate-400 font-mono" id="acc-email"></p>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] text-slate-400">Số dư hiện tại</div>
+              <div id="acc-balance" class="font-mono font-black text-lg text-cyan-400">0đ</div>
+            </div>
+          </div>
 
-    <!-- 4. TÀI KHOẢN -->
-    <section id="tab-account" class="page-tab hidden space-y-4">
-      <div class="bg-cardbg border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-lg font-black text-white" id="acc-title">Chưa đăng nhập</h2>
-            <p class="text-xs text-slate-400 font-mono" id="acc-email"></p>
-          </div>
-          <div class="text-right">
-            <div class="text-[11px] text-slate-400">Số dư hiện tại</div>
-            <div id="acc-balance" class="font-mono font-black text-lg text-cyan-400">0đ</div>
+            <button type="button" onclick="doLogout()" class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-4 py-2 rounded-xl text-xs">Đăng Xuất</button>
           </div>
         </div>
+      </section>
 
-        <div id="login-box" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <input id="login-email" type="email" placeholder="Email" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
-          <input id="login-pass" type="password" placeholder="Mật khẩu" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
-          <button type="button" onclick="doLogin()" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black py-2 rounded-xl text-xs">Đăng Nhập</button>
-        </div>
+      <!-- 5. ADMIN CÀY THUÊ -->
+      <section id="tab-admin" class="page-tab hidden space-y-4">
+        <div class="bg-cardbg border border-amber-500/40 rounded-2xl p-4 sm:p-5 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <h2 class="text-lg font-black text-amber-300">Quản Trị Cày Thuê (Admin)</h2>
+            <span class="text-xs font-mono text-slate-400">hc3321515@gmail.com</span>
+          </div>
 
-        <div id="logout-box" class="hidden">
-          <button type="button" onclick="doLogout()" class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-4 py-2 rounded-xl text-xs">Đăng Xuất</button>
-        </div>
-      </div>
-    </section>
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
+            <div class="text-xs font-extrabold text-emerald-300">Cộng Tiền Nhanh Theo Gmail</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input id="adm-topup-email" type="email" placeholder="Gmail khách" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
+              <input id="adm-topup-amt" type="number" placeholder="Số tiền (VD: 50000)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
+              <button type="button" onclick="adminTopup()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-2 rounded-xl text-xs">Cộng Tiền</button>
+            </div>
+          </div>
 
-    <!-- 5. ADMIN CÀY THUÊ -->
-    <section id="tab-admin" class="page-tab hidden space-y-4">
-      <div class="bg-cardbg border border-amber-500/40 rounded-2xl p-4 sm:p-5 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
-          <h2 class="text-lg font-black text-amber-300">Quản Trị Cày Thuê (Admin)</h2>
-          <span class="text-xs font-mono text-slate-400">hc3321515@gmail.com</span>
-        </div>
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
+            <div class="text-xs font-extrabold text-rose-300">Thêm Gói Cày Thuê</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input id="adm-b-game" type="text" placeholder="Game (VD: Roblox)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+              <input id="adm-b-title" type="text" placeholder="Tên gói cày thuê" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+              <input id="adm-b-price" type="number" placeholder="Giá (VNĐ)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="adm-b-time" type="text" placeholder="Thời gian dự kiến (VD: 2 - 4h)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+              <input id="adm-b-desc" type="text" placeholder="Mô tả gói" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+            </div>
+            <button type="button" onclick="adminAddPkg()" class="w-full bg-rose-600 hover:bg-rose-500 text-white font-black py-2 rounded-xl text-xs">+ Thêm Gói</button>
+            <div id="adm-pkg-list" class="space-y-1.5 pt-2"></div>
+          </div>
 
-        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
-          <div class="text-xs font-extrabold text-emerald-300">Cộng Tiền Nhanh Theo Gmail</div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <input id="adm-topup-email" type="email" placeholder="Gmail khách" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
-            <input id="adm-topup-amt" type="number" placeholder="Số tiền (VD: 50000)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
-            <button type="button" onclick="adminTopup()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-2 rounded-xl text-xs">Cộng Tiền</button>
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-cyan-300">Đơn Cày Thuê Khách Đặt</span>
+              <button type="button" onclick="loadAdminOrders()" class="text-xs bg-slate-900 border border-slate-700 text-cyan-300 px-2.5 py-1 rounded-lg font-bold">Làm mới</button>
+            </div>
+            <div id="adm-orders-list" class="space-y-2"></div>
           </div>
         </div>
+      </section>
 
-        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
-          <div class="text-xs font-extrabold text-rose-300">Thêm Gói Cày Thuê</div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <input id="adm-b-game" type="text" placeholder="Game (VD: Roblox)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
-            <input id="adm-b-title" type="text" placeholder="Tên gói cày thuê" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
-            <input id="adm-b-price" type="number" placeholder="Giá (VNĐ)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono">
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <input id="adm-b-time" type="text" placeholder="Thời gian dự kiến (VD: 2 - 4h)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
-            <input id="adm-b-desc" type="text" placeholder="Mô tả gói" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
-          </div>
-          <button type="button" onclick="adminAddPkg()" class="w-full bg-rose-600 hover:bg-rose-500 text-white font-black py-2 rounded-xl text-xs">+ Thêm Gói</button>
-          <div id="adm-pkg-list" class="space-y-1.5 pt-2"></div>
-        </div>
-
-        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold text-cyan-300">Đơn Cày Thuê Khách Đặt</span>
-            <button type="button" onclick="loadAdminOrders()" class="text-xs bg-slate-900 border border-slate-700 text-cyan-300 px-2.5 py-1 rounded-lg font-bold">Làm mới</button>
-          </div>
-          <div id="adm-orders-list" class="space-y-2"></div>
-        </div>
-      </div>
-    </section>
-
-  </main>
+    </main>
+  </div>
 
   <!-- MODAL ĐẶT CÀY THUÊ -->
   <div id="boost-modal" class="fixed inset-0 z-50 hidden bg-black/80 flex items-center justify-center p-3">
@@ -282,7 +326,7 @@
   </div>
 
   <!-- TOAST -->
-  <div id="toast" class="fixed bottom-5 right-4 z-50 hidden bg-slate-900 border border-cyan-500/60 text-white px-4 py-2.5 rounded-xl shadow-2xl text-xs font-bold"></div>
+  <div id="toast" class="fixed bottom-5 right-4 z-[60] hidden bg-slate-900 border border-cyan-500/60 text-white px-4 py-2.5 rounded-xl shadow-2xl text-xs font-bold"></div>
 
   <script>
     const ADMIN_EMAIL = 'hc3321515@gmail.com';
@@ -315,7 +359,26 @@
       toast('Đã copy: ' + t);
     }
 
+    function setGateMode(mode) {
+      const isLogin = mode === 'login';
+      document.getElementById('gate-login-form').classList.toggle('hidden', !isLogin);
+      document.getElementById('gate-register-form').classList.toggle('hidden', isLogin);
+      document.getElementById('gate-tab-login').className = isLogin
+        ? 'py-2 rounded-lg text-xs font-black bg-cyan-500 text-slate-950 transition'
+        : 'py-2 rounded-lg text-xs font-black text-slate-400 hover:text-white transition';
+      document.getElementById('gate-tab-register').className = !isLogin
+        ? 'py-2 rounded-lg text-xs font-black bg-purple-600 text-white transition'
+        : 'py-2 rounded-lg text-xs font-black text-slate-400 hover:text-white transition';
+    }
+
+    function applyAuthGate() {
+      const loggedIn = Boolean(currentUser);
+      document.getElementById('auth-gate').classList.toggle('hidden', loggedIn);
+      document.getElementById('app-shell').classList.toggle('hidden', !loggedIn);
+    }
+
     function switchTab(name) {
+      if (!currentUser) { applyAuthGate(); return; }
       if (name === 'admin' && !isAdmin()) { toast('Chỉ Admin mới mở được mục này.'); return; }
       document.querySelectorAll('.page-tab').forEach(el => el.classList.add('hidden'));
       document.getElementById('tab-' + name)?.classList.remove('hidden');
@@ -333,28 +396,23 @@
 
       if (currentUser) {
         document.getElementById('hdr-user').textContent = currentUser.email.split('@')[0];
-        document.getElementById('acc-title').textContent = isAdmin() ? 'Tài khoản Admin' : 'Đã đăng nhập';
+        document.getElementById('acc-title').textContent = isAdmin() ? 'Tài khoản Admin' : 'Tài khoản của bạn';
         document.getElementById('acc-email').textContent = currentUser.email;
-        document.getElementById('login-box').classList.add('hidden');
-        document.getElementById('logout-box').classList.remove('hidden');
-      } else {
-        document.getElementById('hdr-user').textContent = 'Đăng nhập';
-        document.getElementById('acc-title').textContent = 'Chưa đăng nhập';
-        document.getElementById('acc-email').textContent = '';
-        document.getElementById('login-box').classList.remove('hidden');
-        document.getElementById('logout-box').classList.add('hidden');
       }
     }
 
     async function syncUser() {
       const { data: { session } } = await sb.auth.getSession();
       currentUser = session?.user || null;
+      applyAuthGate();
+
       if (currentUser) {
         document.getElementById('bank-gmail').value = currentUser.email || '';
         refreshBankNote();
         const { data: prof } = await sb.from('profiles').select('balance').eq('id', currentUser.id).maybeSingle();
         balance = Number(prof?.balance || 0);
         await loadMyOrders();
+        await loadPackages();
       } else {
         balance = 0;
         myOrders = [];
@@ -363,12 +421,23 @@
     }
 
     async function doLogin() {
-      const email = document.getElementById('login-email').value.trim();
-      const password = document.getElementById('login-pass').value;
+      const email = document.getElementById('gate-login-email').value.trim();
+      const password = document.getElementById('gate-login-pass').value;
+      if (!email || !password) { toast('Nhập đủ Email và Mật khẩu.'); return; }
       const { error } = await sb.auth.signInWithPassword({ email, password });
       if (error) { toast('Đăng nhập lỗi: ' + error.message); return; }
       await syncUser();
       toast('Đăng nhập thành công!');
+    }
+
+    async function doRegister() {
+      const email = document.getElementById('gate-reg-email').value.trim();
+      const password = document.getElementById('gate-reg-pass').value;
+      if (!email || password.length < 6) { toast('Nhập Email và mật khẩu tối thiểu 6 ký tự.'); return; }
+      const { error } = await sb.auth.signUp({ email, password });
+      if (error) { toast('Đăng ký lỗi: ' + error.message); return; }
+      toast('Đã đăng ký! Kiểm tra email xác nhận hoặc đăng nhập.');
+      setGateMode('login');
     }
 
     async function doLogout() {
@@ -404,6 +473,7 @@
     }
 
     async function sendCard() {
+      if (!currentUser) { applyAuthGate(); return; }
       const amount = Number(document.getElementById('card-amt').value);
       const telco = document.getElementById('card-telco').value;
       const serial = document.getElementById('card-serial').value.trim();
@@ -413,7 +483,7 @@
       const res = await fetch(TSR_CARD_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_PUBLISHABLE_KEY, 'Authorization': `Bearer ${SUPABASE_PUBLISHABLE_KEY}` },
-        body: JSON.stringify({ action: 'charge', request_id: 'CARD_' + Date.now(), telco, amount, serial, pin, user_id: currentUser?.id || null })
+        body: JSON.stringify({ action: 'charge', request_id: 'CARD_' + Date.now(), telco, amount, serial, pin, user_id: currentUser.id })
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) { toast(data.message || 'Gửi thẻ thất bại.'); return; }
@@ -456,7 +526,7 @@
     }
 
     function openBoostModal(id) {
-      if (!currentUser) { toast('Vui lòng đăng nhập trước khi đặt.'); switchTab('account'); return; }
+      if (!currentUser) { applyAuthGate(); return; }
       activePkg = packages.find(p => String(p.id) === String(id));
       if (!activePkg) return;
       document.getElementById('bm-title').textContent = `[${activePkg.game}] ${activePkg.title}`;
@@ -645,7 +715,7 @@
     (async function init() {
       lucide.createIcons();
       await syncUser();
-      await loadPackages();
+      sb.auth.onAuthStateChange(() => { syncUser(); });
     })();
   </script>
 </body>
